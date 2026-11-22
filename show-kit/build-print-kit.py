@@ -98,7 +98,7 @@ mini = """<div class="mini">
         <div class="img logo mini__logo" role="img" aria-label="High End Fire Collectables"></div>
         <div class="mini__title">FREE <em>PACK</em></div>
         <div class="mini__sub"><b>Buy a card — even a $1 one.</b><br>
-          Scan, leave a review, then show me the screen.</div>
+          Scan, add your email, leave a review, show me the screen.</div>
         <div class="mini__url">highendfire.com.au/review</div>
       </div>
     </div>"""
@@ -172,13 +172,14 @@ html = f"""<!DOCTYPE html>
     <div class="sign__kicker">{EVENT_LABEL}</div>
     <h1 class="sign__title">FREE<em>BOOSTER PACK</em></h1>
     <p class="sign__sub"><b>Buy a card &mdash; even a $1 one.</b><br>
-       Scan the code, leave a review, grab a free pack.</p>
+       Scan the code, email + review, grab a free pack.</p>
     <div class="img qr sign__qr" role="img" aria-label="Opens highendfire.com.au/review"></div>
     <div class="sign__scan">SCAN TO REVIEW</div>
     <div class="sign__steps">
       <div class="sign__step"><b>1</b>Buy a card</div>
-      <div class="sign__step"><b>2</b>Leave a review</div>
-      <div class="sign__step"><b>3</b>Free pack</div>
+      <div class="sign__step"><b>2</b>Your email</div>
+      <div class="sign__step"><b>3</b>Leave a review</div>
+      <div class="sign__step"><b>4</b>Free pack</div>
     </div>
     <div class="sign__url">highendfire.com.au/review</div>
   </div>

@@ -151,7 +151,7 @@
   .cta{margin-top:.75rem}
   .fineprint{color:var(--text-tertiary);font-size:.76rem;text-align:center;margin-top:.55rem;text-wrap:balance}
   .fineprint a{color:var(--text-secondary)}
-  .linkrow{text-align:center;margin-top:.7rem}
+  .linkrow{text-align:center;margin-top:.7rem;display:flex;flex-direction:column;align-items:center;gap:.1rem}
   .linkrow button{
     background:none;border:none;padding:.35rem;font-family:var(--font-body);
     font-size:.84rem;color:var(--text-secondary);text-decoration:underline;cursor:pointer;
@@ -172,6 +172,7 @@
   .lede{font-family:var(--font-display);font-size:2rem;line-height:1;letter-spacing:.01em;margin-bottom:.3rem}
   .lede--sm{font-size:1.6rem}
   .sub{color:var(--text-secondary);font-size:.92rem;text-wrap:balance;margin-bottom:.85rem}
+  .sub--warn{color:#B3261E;font-weight:500}
 
   /* ── The finish line ─────────────────────────────────────────────
      This panel is not read by the customer. It is read by me, at arm's
@@ -319,7 +320,7 @@
       <img class="pack__mark" src="images/logo-dark-sm.webp" alt="" width="2889" height="1341">
     </div>
 
-    <p class="offer__terms"><b>Any purchase</b> + a quick review.<br>Even a $1 bin card counts.</p>
+    <p class="offer__terms"><b>Any purchase</b> + email + a quick review.<br>Even a $1 bin card counts.</p>
 
     <figure class="proof">
       <img class="proof__photo" src="images/jonathon-vendor-table-sm.webp"
@@ -331,17 +332,65 @@
     </figure>
   </aside>
 
-  <!-- ═══ THE FLOW ═══ Three screens, one at a time, on the customer's phone. -->
+  <!-- ═══ THE FLOW ═══ Three screens, one at a time, on the customer's phone.
+       ORDER: email first, review second, reward last.
+
+       The email is the only thing here I actually keep, and it is the only
+       step that can't be faked by tapping a button and bouncing straight
+       back. So it gets asked while the customer is still standing in front
+       of me with nothing collected yet, and the review — the step that hands
+       control to Google's app and may never come back — goes last, right
+       against the reward screen. -->
   <section class="flow">
 
-    <!-- ── SCREEN A · the ask ────────────────────────────────────── -->
+    <!-- ── SCREEN A · email capture ─────────────────────── -->
     <div id="screenA">
-      <p class="flow__h">THREE STEPS · ABOUT A MINUTE</p>
+      <p class="flow__h">TWO TAPS · ABOUT A MINUTE</p>
 
       <ol class="steps">
-        <li class="step"><span class="step__n">1</span><span class="step__t">Buy any card — <b>even a $1 one</b></span></li>
-        <li class="step step--now"><span class="step__n">2</span><span class="step__t">Leave us a Google review</span></li>
-        <li class="step"><span class="step__n">3</span><span class="step__t">Show me the screen, take your pack</span></li>
+        <li class="step"><span class="step__n">1</span><span class="step__t">Buy any card &mdash; <b>even a $1 one</b></span></li>
+        <li class="step step--now"><span class="step__n">2</span><span class="step__t">Drop your email in</span></li>
+        <li class="step"><span class="step__n">3</span><span class="step__t">Leave us a Google review</span></li>
+        <li class="step"><span class="step__n">4</span><span class="step__t">Show me the screen, take your pack</span></li>
+      </ol>
+
+      <p class="sub">Where should the monthly Collector-Investor Watchlist land?</p>
+
+      <form id="packForm" action="/api/subscribe" method="post" novalidate>
+        <input type="hidden" name="source" value="show-aug26">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="email" name="email" id="packEmail" required
+               placeholder="you@example.com" aria-label="Your email address"
+               autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+      </form>
+
+      <div class="cta">
+        <button type="submit" form="packForm" class="btn btn--primary" id="packSubmit">Next — leave my review →</button>
+        <p class="fineprint">One email a month. No spam, unsubscribe any time.</p>
+      </div>
+
+      <div class="msg" id="packMsg" role="status" aria-live="polite" hidden></div>
+
+      <!-- iPad only. On a phone this whole block is display:none. -->
+      <div class="handoff">
+        <div class="handoff__qr">
+          <img src="images/qr-review.svg" width="104" height="104"
+               alt="QR code that opens this page on your phone">
+        </div>
+        <p class="handoff__t"><b>On the iPad?</b> Scan this to finish the whole thing on your own phone — review and all.</p>
+      </div>
+    </div>
+
+    <!-- ── SCREEN B · the review ───────────────────────── -->
+    <div id="screenB" hidden>
+      <p class="lede">YOU'RE IN 🔥</p>
+      <p class="sub" id="emailConfirm">Email saved. Last thing and the pack is yours.</p>
+
+      <ol class="steps">
+        <li class="step"><span class="step__n">1</span><span class="step__t">Buy any card &mdash; <b>even a $1 one</b></span></li>
+        <li class="step"><span class="step__n">2</span><span class="step__t">Drop your email in</span></li>
+        <li class="step step--now"><span class="step__n">3</span><span class="step__t">Leave us a Google review</span></li>
+        <li class="step"><span class="step__n">4</span><span class="step__t">Show me the screen, take your pack</span></li>
       </ol>
 
       <div class="cta">
@@ -359,47 +408,13 @@
 
       <div class="linkrow">
         <button type="button" id="alreadyBtn">I've already left my review →</button>
-      </div>
-
-      <!-- iPad only. On a phone this whole block is display:none. -->
-      <div class="handoff">
-        <div class="handoff__qr">
-          <img src="images/qr-review.svg" width="104" height="104"
-               alt="QR code that opens this page on your phone">
-        </div>
-        <p class="handoff__t"><b>On the iPad?</b> Scan this to finish the whole thing on your own phone — review and all.</p>
+        <!-- Typos happen, and an address I can't reach is worse than no
+             address. One tap back, with what they typed still in the box. -->
+        <button type="button" id="fixEmailBtn">Typo in my email — fix it →</button>
       </div>
     </div>
 
-    <!-- ── SCREEN B · back from Google, email capture ────────────── -->
-    <div id="screenB" hidden>
-      <p class="lede">NICE ONE 🔥</p>
-      <p class="sub">Last thing — where should the monthly Collector-Investor Watchlist land? Then your pack's yours.</p>
-
-      <form id="packForm" action="/api/subscribe" method="post" novalidate>
-        <input type="hidden" name="source" value="show-aug26">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="email" name="email" id="packEmail" required
-               placeholder="you@example.com" aria-label="Your email address"
-               autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
-      </form>
-
-      <div class="cta">
-        <button type="submit" form="packForm" class="btn btn--primary" id="packSubmit">Get my free pack →</button>
-        <p class="fineprint">One email a month. No spam, unsubscribe any time.</p>
-      </div>
-
-      <div class="msg" id="packMsg" role="status" aria-live="polite" hidden></div>
-
-      <div class="linkrow">
-        <!-- The tab sometimes doesn't open — an old iOS, a blocked pop-up, a
-             fat-fingered tap. Without this the customer is stranded on a
-             screen asking about a review they never got the chance to write. -->
-        <button type="button" id="backToGoogle">Google didn't open — take me there →</button>
-      </div>
-    </div>
-
-    <!-- ── SCREEN C · the finish line ───────────────────────────── -->
+    <!-- ── SCREEN C · the finish line ───────────────────── -->
     <div id="screenC" hidden>
       <div class="done">
         <div class="done__tick" aria-hidden="true">
@@ -411,6 +426,14 @@
         <p class="done__h">SHOW THIS<br>TO JON</p>
         <p class="done__p">Free booster pack — on the house. Thanks for the review, legend.</p>
         <p class="done__stamp">Finished <b id="doneTime">just now</b> · <span id="doneEvent">Card Show</span> · <span id="doneList">High End Fire</span></p>
+      </div>
+
+      <div class="linkrow">
+        <!-- The Google tab sometimes doesn't open — an old iOS, a blocked
+             pop-up, a fat-fingered tap. Without this the customer is holding
+             up a finished screen for a review they never got the chance to
+             write, and neither of us knows. -->
+        <button type="button" id="backToGoogle">Google didn't open — take me there →</button>
       </div>
       <button type="button" class="btn btn--ghost" id="resetBtn">Start again (next person) →</button>
     </div>
@@ -447,6 +470,8 @@
   var email = document.getElementById('packEmail');
   var submit = document.getElementById('packSubmit');
   var msg = document.getElementById('packMsg');
+  var emailConfirm = document.getElementById('emailConfirm');
+  var CONFIRM_DEFAULT = emailConfirm ? emailConfirm.textContent : '';
   var doneTime = document.getElementById('doneTime');
   var doneList = document.getElementById('doneList');
 
@@ -454,13 +479,10 @@
   if (EVENT_LABEL && kicker) kicker.textContent = EVENT_LABEL;
   document.getElementById('doneEvent').textContent = EVENT_LABEL;
 
-  if (GOOGLE_REVIEW_URL) {
-    reviewLink.href = GOOGLE_REVIEW_URL;
-  } else {
-    /* No live link — don't strand anyone on a button that goes nowhere. */
-    reviewLink.hidden = true;
-    document.getElementById('alreadyBtn').hidden = true;
-  }
+  /* No live link — don't strand anyone on a button that goes nowhere. The
+     review screen is skipped entirely and the email alone earns the pack. */
+  if (GOOGLE_REVIEW_URL) reviewLink.href = GOOGLE_REVIEW_URL;
+  var afterEmail = GOOGLE_REVIEW_URL ? 'b' : 'c';
 
   /* Remember where they got to. iOS routinely discards a Safari tab while the
      Google app is in front, so without this the customer comes back from
@@ -490,6 +512,14 @@
     C.hidden = stage !== 'c';
     document.body.setAttribute('data-stage', stage);
 
+    /* Always re-set this line, never only when there's a note to show —
+       otherwise a failed attempt leaves its warning on screen for the next
+       customer, who is then told their email didn't save when it did. */
+    if (stage === 'b' && emailConfirm) {
+      emailConfirm.textContent = state.note || CONFIRM_DEFAULT;
+      emailConfirm.classList.toggle('sub--warn', !!state.note);
+    }
+
     if (stage === 'c') {
       /* Stamped once, at the moment they actually finished — not re-stamped on
          every reload. A screen showing a time from twenty minutes ago is how I
@@ -504,16 +534,28 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* Tapping the review button flips the page to the email step behind their
-     back, so whenever they return from Google — one second later or three
-     minutes later — the next thing to do is already on screen. No "did you
-     do it?" question, because the answer is always yes and asking it just
-     adds a tap. */
+  /* Tapping the review button flips the page to the finish screen behind
+     their back, so whenever they return from Google — one second later or
+     three minutes later — the thing they hold up to me is already on screen.
+     No "did you do it?" question, because the answer is always yes and
+     asking it just adds a tap. */
   reviewLink.addEventListener('click', function () {
-    setTimeout(function () { show('b'); }, 500);
+    setTimeout(function () { show('c'); }, 500);
   });
 
-  document.getElementById('alreadyBtn').addEventListener('click', function () { show('b'); });
+  document.getElementById('alreadyBtn').addEventListener('click', function () { show('c'); });
+
+  /* Back to the email step with the address still in the box. The button has
+     to be re-armed by hand — it was left disabled and reading "Sending…" when
+     the flow moved on. */
+  document.getElementById('fixEmailBtn').addEventListener('click', function () {
+    submit.disabled = false;
+    submit.textContent = 'Next \u2014 leave my review \u2192';
+    msg.hidden = true;
+    show('a');
+    email.focus();
+    email.select();
+  });
 
   document.getElementById('backToGoogle').addEventListener('click', function () {
     if (GOOGLE_REVIEW_URL) window.open(GOOGLE_REVIEW_URL, '_blank', 'noopener');
@@ -525,7 +567,7 @@
     form.reset();
     msg.hidden = true;
     submit.disabled = false;
-    submit.textContent = 'Get my free pack \u2192';
+    submit.textContent = 'Next \u2014 leave my review \u2192';
     show('a');
   });
 
@@ -560,15 +602,18 @@
       })
       .then(function () {
         state.list = 'On the Watchlist \u2713';
-        show('c');
+        state.note = '';
+        show(afterEmail);
       })
       .catch(function () {
         /* Never dead-end someone standing at the table over a failed request.
-           They wrote the review and they've earned the pack, so the finish
-           screen still comes up \u2014 it just doesn't claim they're subscribed.
-           The address gets chased up in the follow-up instead. */
+           Brevo being down is my problem, not theirs \u2014 so they go through to
+           the review either way and the finish screen still comes up. It just
+           doesn't claim they're subscribed, which is my cue to write the
+           address on paper before they walk off. */
         state.list = 'Email didn\u2019t send \u2014 grab it off me';
-        show('c');
+        state.note = 'Couldn\u2019t save that just now \u2014 show Jon this screen and he\u2019ll take it down.';
+        show(afterEmail);
       });
   });
 

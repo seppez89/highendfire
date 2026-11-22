@@ -10,6 +10,10 @@ Built 2026-08-06 for the show on the weekend of 8–9 Aug 2026.
 | `qr-review-print.png` | The QR on its own (300dpi-ish, for a proper printer or a sticker). |
 | `qr-review.svg` / `qr-review-dark.svg` | Vector QR, dark-on-white and white-on-dark. |
 | `build-print-kit.py` | Regenerates all of the above **and** the web copies. Edit `TARGET_URL` / `EVENT_LABEL` at the top and rerun. |
+| `labels/label-4x6-colour.pdf` / `.png` | **The 4×6" shipping label.** Full colour — for inkjet/laser sticker stock or a print shop. |
+| `labels/label-4x6-mono.pdf` / `.png` | Same label, black-on-white — **this is the one to send to a thermal label printer** (Rollo, Zebra, Munbyn). |
+| `labels/label-a4-2up.pdf` | Two colour labels on one **A4 landscape** page with cut lines, for an ordinary printer + scissors. |
+| `build-label.py` | Regenerates the labels. Edit `TARGET_URL` / `EVENT_LABEL` / `STEPS` at the top and rerun. |
 | `../table.html` | The **on-screen** version of the table sign, live at `highendfire.com.au/table`. Prop a phone or tablet on the table and open it. Same QR, same target as the printed sign. |
 | `../review.html` | Where the QR lands. Phone-first: tap through to Google, come back, drop an email, show the finish screen. |
 | `../images/qr-review.svg` / `.png` | Web copies of the QR, written by the build script so the screen sign and the printed sign can never drift apart. |
@@ -28,15 +32,55 @@ screen that has gone to sleep signs nothing, and the paper always works.
 The QR is on a solid white plinth on both. Never put it on the dark background: a code
 on anything other than white is the most common reason a scan fails at a table.
 
+### The 4×6 label (added 2026-09-04)
+
+    pip3 install segno pillow
+    python3 build-label.py
+
+Everything lands in `labels/`. Which file to print:
+
+| You're printing on | Use |
+|---|---|
+| A thermal label printer (Rollo, Zebra, Munbyn) | `label-4x6-mono.pdf` — or the `.png` if the printer's app wants an image |
+| 4×6 colour sticker stock, inkjet or laser | `label-4x6-colour.pdf` |
+| A print shop / Officeworks | `label-4x6-colour.pdf` (300 DPI, exact 100×150 mm) |
+| A normal A4 printer, then cut it out | `label-a4-2up.pdf` — **landscape**, margins None, Background graphics ON |
+
+**Why there's a mono version.** A direct thermal printer has no ink — it burns a
+monochrome image. Feed it the dark design and every solid area comes out as a slow,
+smeary black block that chews the print head. The mono file has no large fills anywhere.
+
+**Why the A4 sheet is landscape.** Two 150 mm labels stacked on a portrait page is
+300 mm on a 297 mm sheet, and the second one silently prints clipped. Landscape gives
+297 mm of width for two 100 mm labels with room for the margin a home printer can't
+print into.
+
+The QR is the same one as the table sign — it points at `highendfire.com.au/review`,
+never at Google, so the Google link can change without reprinting anything. It's
+error-correction H with `border=4`; both rendered files were checked to decode down
+to 25% scale. Never shrink that border and never make the code transparent.
+
 ### `/review` runs on the customer's phone (changed 2026-08-23)
 
 The whole thing now happens on the phone they scanned with — they never touch your iPad:
 
-1. They point their camera at the QR on the sign → `/review` opens in their browser.
-2. They tap **Write my Google review** → Google's review form opens on their phone.
-3. They write it, come back to the tab — the page has already moved on to the email step.
-4. They drop their email → the **SHOW THIS TO JON** screen comes up, stamped with the time.
+1. They point their camera at the QR on the sign or label → `/review` opens in their browser.
+2. **They drop their email in first** and tap Next.
+3. They tap **Write my Google review** → Google's review form opens on their phone.
+4. They write it, come back to the tab — the **SHOW THIS TO JON** screen is already up,
+   stamped with the time.
 5. They hold the phone up, you hand over the pack.
+
+**Email goes first, changed 2026-09-04.** It used to be review-then-email. The email is
+the only thing here you actually keep, and it's the only step that can't be faked by
+tapping a button and bouncing straight back — so it gets asked while the customer is
+still in front of you with nothing collected yet. The review, which hands control to
+Google's app and may never come back, now sits last, right against the reward screen.
+
+If the email fails to save (Brevo down, no signal), they still go through to the review
+and still get the finish screen — but the line on screen turns red and says you'll take
+the address down by hand. That's your cue to write it on paper before they walk off.
+There's also a **"Typo in my email — fix it →"** link on the review screen.
 
 Because it's their device, the page remembers where they were for two hours. iOS drops
 Safari tabs while the Google app is in front, and without that the customer comes back
