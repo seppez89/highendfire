@@ -151,6 +151,9 @@ GUIDES = {
         ("Why some slabs say Enquire",
          "The top-end pieces are sold in conversation, not through the cart. You can ask for more photos or a video, "
          "and payment and delivery are arranged with you directly."),
+        ("Selling a PSA slab?",
+         "I buy PSA, BGS and CGC slabs too, any grade. Send the cert number and get a free written offer "
+         "within 24 hours. <a href=\"/sell-psa-slabs-adelaide\">How selling a slab works</a>."),
     ]),
     "japanese-pokemon-cards": ("Buying Japanese Pokemon cards", [
         ("Why collectors buy Japanese",
@@ -177,6 +180,9 @@ GUIDES = {
         ("What's here",
          "One Piece Card Game is published by Bandai. Its first English set, Romance Dawn, was released in December 2022. "
          "This page holds graded singles and sealed product."),
+        ("Selling One Piece cards?",
+         "I buy One Piece singles, slabs and sealed product from collectors across Australia. "
+         "<a href=\"/sell\">Get a free valuation</a> within 24 hours, no obligation."),
     ]),
 }
 

@@ -2738,6 +2738,8 @@ main > section:not(.hero):not(.page-hero)::before {
 .hero__badge    { animation-delay: 0s; }
 .hero__subtitle { animation-delay: 0.5s; margin-left: 0; margin-right: 0; max-width: 500px; }
 .hero__actions  { animation-delay: 0.62s; justify-content: flex-start; margin-bottom: 0; }
+.hero__sell { margin: 1rem 0 0; font-size: 0.95rem; color: var(--text-secondary); }
+.hero__sell a { color: var(--primary-light); font-weight: 600; }
 
 /* the stage: three real cards from the case, fanned in 3D */
 .hero__stage {
