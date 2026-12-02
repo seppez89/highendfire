@@ -1,6 +1,6 @@
 {
  "source": "shop.html",
- "generated": "2026-11-22",
+ "generated": "2026-12-02",
  "count": 74,
  "products": [
   {
@@ -220,7 +220,7 @@
    "section": "pokemon",
    "set": "",
    "condition": "LIGHTLY PLAYED",
-   "price": 800,
+   "price": 600,
    "rrp": null,
    "stock": 1,
    "sold": false,
@@ -295,7 +295,7 @@
    "section": "pokemon",
    "set": "team-up",
    "condition": "",
-   "price": 500,
+   "price": 695,
    "rrp": null,
    "stock": 1,
    "sold": false,
@@ -550,7 +550,7 @@
    "section": "pokemon",
    "set": "base-set",
    "condition": "",
-   "price": 60,
+   "price": 160,
    "rrp": null,
    "stock": 1,
    "sold": false,
@@ -1105,7 +1105,7 @@
    "section": "pokemon",
    "set": "jungle",
    "condition": "",
-   "price": 40,
+   "price": 90,
    "rrp": null,
    "stock": 1,
    "sold": false,
