@@ -1,6 +1,6 @@
 {
  "source": "shop.html",
- "generated": "2026-12-02",
+ "generated": "2026-12-04",
  "count": 74,
  "products": [
   {
@@ -567,8 +567,8 @@
    "condition": "",
    "price": 500,
    "rrp": null,
-   "stock": 1,
-   "sold": false,
+   "stock": 0,
+   "sold": true,
    "enquiry_only": false,
    "image": "images/products/mewtwo-12-delta-species-raw-1.jpg",
    "url": "https://highendfire.com.au/products/mewtwo-12-delta-species-raw"
