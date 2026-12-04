@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html>
-<head><meta charset="UTF-8"></head>
+<head><meta charset="UTF-8">
+<title>High End Fire Email Signature — Jonathon</title>
+<style>
+  /* Motion: works in Apple Mail, iOS Mail and the browser preview. Gmail/Outlook show the static look (the GIF still plays). */
+  @keyframes fireShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  @keyframes emberPulse { 0%,100%{box-shadow:0 0 8px rgba(224,92,42,0.45)} 50%{box-shadow:0 0 22px rgba(255,140,70,0.9)} }
+  @keyframes slideIn { from{opacity:0;transform:translateX(-12px)} to{opacity:1;transform:translateX(0)} }
+  @keyframes nameGlow { 0%,100%{text-shadow:0 2px 0 rgba(0,0,0,0.8),0 0 14px rgba(224,92,42,0.35)} 50%{text-shadow:0 2px 0 rgba(0,0,0,0.8),0 0 26px rgba(255,140,70,0.85)} }
+</style>
+</head>
 <body style="margin:0;padding:40px 20px;background:#e8e8e8;font-family:Arial,sans-serif;">
 
 <p style="font-family:Arial;font-size:13px;color:#666;max-width:540px;margin-bottom:16px;">
@@ -9,9 +18,12 @@
 
 <!-- ↓↓↓ SIGNATURE STARTS HERE ↓↓↓ -->
 
-<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;font-family:Arial,'Helvetica Neue',sans-serif;background:linear-gradient(135deg,#0A0A0A 0%,#1A1A1A 50%,#0A0A0A 100%);border-radius:18px;max-width:540px;box-shadow:0 20px 60px -10px rgba(224,92,42,0.5),0 10px 30px -5px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.08),inset 0 -1px 0 rgba(0,0,0,0.5);border:1px solid rgba(224,92,42,0.25);">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;font-family:Arial,'Helvetica Neue',sans-serif;background-color:#111111;border-radius:18px;max-width:540px;box-shadow:0 20px 60px -10px rgba(224,92,42,0.5),0 10px 30px -5px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.08),inset 0 -1px 0 rgba(0,0,0,0.5);border:1px solid rgba(224,92,42,0.25);">
   <tr>
-    <td style="padding:28px 32px 24px;">
+    <td style="height:4px;background-color:#E05C2A;background-image:linear-gradient(90deg,#E05C2A,#FFC85A,#FF7040,#E05C2A);background-size:300% 100%;animation:fireShift 3s ease infinite;border-radius:18px 18px 0 0;font-size:0;line-height:0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="padding:24px 32px 24px;background-color:#111111;border-radius:0 0 18px 18px;">
 
       <!-- Brand mark with logo -->
       <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom:20px;">
@@ -25,21 +37,22 @@
       <!-- Main row: photo + name block -->
       <table cellpadding="0" cellspacing="0" border="0" width="100%">
         <tr>
-          <!-- Headshot with baked-in ring and glow -->
-          <td style="vertical-align:middle;width:130px;padding-right:14px;">
-            <img src="https://highendfire.com.au/images/jonathon-headshot-styled.png"
-                 alt="Jonathon"
-                 width="120"
-                 height="120"
-                 style="display:block;" />
+          <!-- Animated photo: card flip, holo foil, fire ring, GEM MINT 10 label (first frame = finished look) -->
+          <td style="vertical-align:middle;width:144px;padding-right:12px;">
+            <a href="https://highendfire.com.au" target="_blank" style="text-decoration:none;">
+              <img src="https://highendfire.com.au/images/email/hef-jonathon-holo-v1.gif"
+                   alt="Jonathon — High End Fire Collectables"
+                   width="144" height="134"
+                   style="width:144px;height:134px;display:block;border:0;" />
+            </a>
           </td>
 
           <!-- Name + title -->
           <td style="vertical-align:middle;">
-            <p style="margin:0;font-family:Impact,'Arial Black','Helvetica Neue',sans-serif;font-size:38px;font-weight:900;line-height:0.95;color:#F5F5F5;letter-spacing:-0.5px;text-shadow:0 2px 0 rgba(0,0,0,0.8),0 4px 20px rgba(224,92,42,0.4);text-transform:uppercase;">JONATHON</p>
-            <table cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;">
+            <p style="margin:0;font-family:Impact,'Arial Black','Helvetica Neue',sans-serif;font-size:38px;font-weight:900;line-height:0.95;color:#F5F5F5;letter-spacing:-0.5px;text-shadow:0 2px 0 rgba(0,0,0,0.8),0 4px 20px rgba(224,92,42,0.4);text-transform:uppercase;animation:slideIn 0.6s ease both,nameGlow 3s ease-in-out 0.6s infinite;">JONATHON</p>
+            <table cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;animation:slideIn 0.6s ease 0.15s both;">
               <tr>
-                <td style="background:linear-gradient(135deg,#E05C2A 0%,#FF7040 100%);padding:7px 16px;border-radius:6px;box-shadow:0 4px 12px rgba(224,92,42,0.5),inset 0 1px 0 rgba(255,255,255,0.25),inset 0 -1px 0 rgba(0,0,0,0.2);">
+                <td style="background-color:#E05C2A;background-image:linear-gradient(135deg,#E05C2A 0%,#FF7040 100%);padding:7px 16px;border-radius:6px;animation:emberPulse 2.4s ease-in-out infinite;box-shadow:0 4px 12px rgba(224,92,42,0.5),inset 0 1px 0 rgba(255,255,255,0.25),inset 0 -1px 0 rgba(0,0,0,0.2);">
                   <span style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;color:#fff;font-weight:800;letter-spacing:0.5px;text-shadow:0 1px 1px rgba(0,0,0,0.3);">Collector</span>
                 </td>
               </tr>
@@ -51,36 +64,36 @@
       <!-- Glowing divider -->
       <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:22px 0 18px;">
         <tr>
-          <td style="height:2px;background:linear-gradient(90deg,transparent 0%,#E05C2A 20%,#FF8C5A 50%,#E05C2A 80%,transparent 100%);box-shadow:0 0 10px rgba(224,92,42,0.6);font-size:0;line-height:0;">&nbsp;</td>
+          <td style="height:2px;background-color:#E05C2A;background-image:linear-gradient(90deg,transparent 0%,#E05C2A 20%,#FFC85A 50%,#E05C2A 80%,transparent 100%);background-size:200% 100%;animation:fireShift 4s ease infinite;box-shadow:0 0 10px rgba(224,92,42,0.6);font-size:0;line-height:0;">&nbsp;</td>
         </tr>
       </table>
 
       <!-- Contact stack -->
       <table cellpadding="0" cellspacing="0" border="0" width="100%">
         <tr>
-          <td style="padding-bottom:8px;">
+          <td style="padding-bottom:8px;animation:slideIn 0.6s ease 0.3s both;">
             <a href="mailto:jonathon@highendfire.com.au" style="color:#F5F5F5;text-decoration:none;font-size:13px;font-weight:600;">
-              <span style="display:inline-block;background:linear-gradient(135deg,#E05C2A,#FF7040);width:22px;height:22px;border-radius:5px;text-align:center;line-height:22px;color:#fff;font-size:11px;margin-right:10px;box-shadow:0 3px 8px rgba(224,92,42,0.5);vertical-align:middle;">&#9993;</span><span style="vertical-align:middle;">jonathon@highendfire.com.au</span>
+              <span style="display:inline-block;background-color:#E05C2A;background-image:linear-gradient(135deg,#E05C2A,#FF7040);width:22px;height:22px;border-radius:5px;text-align:center;line-height:22px;color:#fff;font-size:11px;margin-right:10px;box-shadow:0 3px 8px rgba(224,92,42,0.5);vertical-align:middle;">&#9993;</span><span style="vertical-align:middle;">jonathon@highendfire.com.au</span>
             </a>
           </td>
         </tr>
         <tr>
-          <td style="padding-bottom:4px;">
+          <td style="padding-bottom:4px;animation:slideIn 0.6s ease 0.4s both;">
             <a href="https://highendfire.com.au" style="color:#F5F5F5;text-decoration:none;font-size:13px;font-weight:600;">
-              <span style="display:inline-block;background:linear-gradient(135deg,#E05C2A,#FF7040);width:22px;height:22px;border-radius:5px;text-align:center;line-height:22px;color:#fff;font-size:12px;margin-right:10px;box-shadow:0 3px 8px rgba(224,92,42,0.5);vertical-align:middle;">&#9733;</span><span style="vertical-align:middle;">highendfire.com.au</span>
+              <span style="display:inline-block;background-color:#E05C2A;background-image:linear-gradient(135deg,#E05C2A,#FF7040);width:22px;height:22px;border-radius:5px;text-align:center;line-height:22px;color:#fff;font-size:12px;margin-right:10px;box-shadow:0 3px 8px rgba(224,92,42,0.5);vertical-align:middle;">&#9733;</span><span style="vertical-align:middle;">highendfire.com.au</span>
             </a>
           </td>
         </tr>
       </table>
 
       <!-- Social pill buttons with depth -->
-      <table cellpadding="0" cellspacing="0" border="0" style="margin-top:18px;">
+      <table cellpadding="0" cellspacing="0" border="0" style="margin-top:18px;animation:slideIn 0.6s ease 0.5s both;">
         <tr>
           <td style="padding-right:10px;">
             <a href="https://instagram.com/highendfire_" style="text-decoration:none;">
               <table cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="background:linear-gradient(135deg,#1F1F1F 0%,#2A2A2A 100%);border:1px solid rgba(224,92,42,0.4);border-radius:8px;padding:8px 16px;box-shadow:0 4px 12px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06);">
+                  <td style="background-color:#222222;border:1px solid rgba(224,92,42,0.4);border-radius:8px;padding:8px 16px;box-shadow:0 4px 12px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06);">
                     <span style="font-family:Impact,'Arial Black',sans-serif;font-size:11px;color:#F5F5F5;font-weight:900;letter-spacing:1.5px;">INSTAGRAM</span>
                   </td>
                 </tr>
@@ -91,7 +104,7 @@
             <a href="https://tiktok.com/@highendfire" style="text-decoration:none;">
               <table cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="background:linear-gradient(135deg,#1F1F1F 0%,#2A2A2A 100%);border:1px solid rgba(224,92,42,0.4);border-radius:8px;padding:8px 16px;box-shadow:0 4px 12px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06);">
+                  <td style="background-color:#222222;border:1px solid rgba(224,92,42,0.4);border-radius:8px;padding:8px 16px;box-shadow:0 4px 12px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06);">
                     <span style="font-family:Impact,'Arial Black',sans-serif;font-size:11px;color:#F5F5F5;font-weight:900;letter-spacing:1.5px;">TIKTOK</span>
                   </td>
                 </tr>
