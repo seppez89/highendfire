@@ -10,7 +10,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = 'hef-jonathon-holo.gif'
+OUT = 'hef-jonathon-holo-v2.gif'   # v2: transparent ground, works on white and dark mail
 S = 2; W, H = 150*S, 140*S; PH = 100*S; PX = (W-PH)//2; PY = 5*S
 BG = (17, 17, 17)                       # card ground (signature table is solid #111111)
 ORANGE = (224, 92, 42); HOT = (255, 140, 70); GOLD = (255, 200, 90); WHITE = (255, 255, 255)
@@ -87,7 +87,8 @@ def pt(deg, r=RR):
 
 def frame(face, label=None, ring=0.0, glow=0.0, flip=1.0, flash=0.0, fire=0.0, t=0.0,
           embers=0.0, wave=0.0, sparks=0.0, burn=0.0):
-    c = Image.new('RGBA', (W, H), BG+(255,))
+    c = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    glow = 0  # no soft glow: GIF transparency is on/off, a glow would leave a hard halo
     if glow:
         g = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(g).ellipse((PX-6*S, PY-6*S, PX+PH+6*S, PY+PH+6*S), fill=ORANGE+(int(200*glow),))
@@ -151,7 +152,7 @@ def frame(face, label=None, ring=0.0, glow=0.0, flip=1.0, flash=0.0, fire=0.0, t
             x2 = x-side_*math.cos(ang)*4*S; y2 = y+math.sin(ang)*4*S
             d.line((x2, y2, x, y), fill=[GOLD, HOT, WHITE][k % 3]+(a,), width=int(1.6*S))
         c.alpha_composite(sp)
-    return c.convert('RGB')
+    return c
 
 F = []
 final = frame(photo, {}, ring=1, glow=0.25)
@@ -184,18 +185,44 @@ for k, (sc, rot, dy) in enumerate(slam):                                 # GEM M
                     flash=0.35 if k == 2 else 0), 40))
 F.append((final, 60))
 
-imgs = [f.resize((int(W*0.8), int(H*0.8)), Image.LANCZOS) for f, _ in F]; durs = [d for _, d in F]; w, h = imgs[0].size
+def shrink(f):  # premultiplied resize so edges don't pick up dark fringes
+    return f.convert('RGBa').resize((int(W*0.66), int(H*0.66)), Image.LANCZOS).convert('RGBA')
+imgs = [shrink(f) for f, _ in F]; durs = [d for _, d in F]; w, h = imgs[0].size
+CUT = 110   # alpha below this = transparent
 strip = Image.new('RGB', (w*6, h))
-for k, i in enumerate([0, 10, 23, 31, 45, len(imgs)-6]): strip.paste(imgs[i], (k*w, 0))   # palette sample incl. back, holo, fire, sparks
-gp = strip.quantize(colors=160, method=Image.Quantize.MEDIANCUT)
-pal = gp.getpalette()[:768]
-for i in range(len(pal)//3):  # snap every near-ground entry to the exact card colour so no box shows round the GIF
-    if max(abs(pal[3*i+j]-BG[j]) for j in range(3)) <= 5: pal[3*i:3*i+3] = list(BG)
+for k, i in enumerate([0, 23, 29, 45, 50, len(imgs)-6]): strip.paste(imgs[i].convert('RGB'), (k*w, 0))
+gp = strip.quantize(colors=127, method=Image.Quantize.MEDIANCUT)
+pal = (gp.getpalette()[:381] + [0]*768)[:765] + [255, 0, 255]   # index 255 = transparent
 gp.putpalette(pal)
-q = [im.quantize(palette=gp, dither=Image.Dither.NONE) for im in imgs]
-q[0].save(OUT, save_all=True, append_images=q[1:], duration=durs, loop=0, optimize=True, disposal=1)
-idx = [0, 7, 13, 19, 25, 30, 37, 45, 52, len(imgs)-1]
-sheet = Image.new('RGB', (w*5, h*2), BG)
-for k, i in enumerate(idx): sheet.paste(imgs[i], ((k % 5)*w, (k//5)*h))
+full = []
+for im in imgs:
+    p = im.convert('RGB').quantize(palette=gp, dither=Image.Dither.NONE)
+    hole = im.split()[3].point(lambda v: 255 if v < CUT else 0)
+    p.paste(255, mask=hole); full.append(p)
+# delta encoding: a frame keeps the previous one on screen (disposal 1) and stores only changed
+# pixels, unless some pixel has to turn transparent; then the previous frame clears (disposal 2)
+disp, q = [], [full[0].copy()]
+for i in range(1, len(full)):
+    a, b = full[i-1], full[i]
+    ta = a.point(lambda v: 255 if v == 255 else 0, 'L'); tb = b.point(lambda v: 255 if v == 255 else 0, 'L')
+    becomes_clear = ImageChops.subtract(tb, ta).getbbox() is not None
+    disp.append(2 if becomes_clear else 1)
+    if becomes_clear: q.append(b.copy()); continue
+    same = ImageChops.difference(a.convert('L'), b.convert('L'))
+    eq = Image.eval(ImageChops.difference(a, b).convert('L'), lambda v: 255 if v == 0 else 0)
+    d = b.copy(); d.paste(255, mask=eq); q.append(d)
+disp.append(2)
+for p in q: p.info['transparency'] = 255
+q[0].save(OUT, save_all=True, append_images=q[1:], duration=durs, loop=0, optimize=False, disposal=disp, transparency=255)
+# check sheet: top row on white, bottom row on near-black, as each mail client would show it
+idx = [0, 13, 25, 45, 52]
+sheet = Image.new('RGB', (w*5, h*2), (255, 255, 255)); sheet.paste((24, 24, 24), (0, h, w*5, h*2))
+g = Image.open(OUT); frames = []
+starts = []; tt = 0
+for i in range(g.n_frames): g.seek(i); frames.append(g.convert('RGBA')); starts.append(tt); tt += g.info.get('duration', 0)
+want = [sum(durs[:j]) for j in idx]          # pick the shown frame at each source frame's start time
+idx = [max(k for k, st in enumerate(starts) if st <= t0) for t0 in want]
+for k, i in enumerate(idx):
+    for row in range(2): sheet.paste(frames[i], (k*w, row*h), frames[i])
 sheet.save('frames-sheet.png')
 print(len(imgs), 'frames', sum(durs), 'ms', os.path.getsize(OUT)//1024, 'KB', imgs[0].size)
