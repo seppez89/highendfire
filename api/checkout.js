@@ -73,7 +73,6 @@ const HEARD_ABOUT_OPTIONS = [
   ['instagram', 'Instagram'],
   ['tiktok', 'TikTok'],
   ['youtube', 'YouTube'],
-  ['whatnot', 'Whatnot'],
   ['googlesearch', 'Google search'],
   ['facebook', 'Facebook'],
   ['xtwitter', 'X (Twitter)'],

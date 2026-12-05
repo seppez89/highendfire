@@ -274,14 +274,13 @@ def firstdibs_block(source):
 
 
 def buy_help(sc):
-    """Who's selling, a phone number and the Whatnot door, next to the buy button."""
+    """Who's selling and a phone number, next to the buy button."""
     return f'''            <div class="buy-help">
               <div class="sold-by">
                 <img src="/images/jonathon-headshot.jpg" alt="Jonathon, who runs High End Fire" width="300" height="300" loading="lazy">
                 <span class="sold-by__text"><strong>Sold by Jonathon, Adelaide</strong>Packed and posted by me.</span>
               </div>
               <p>Questions? Text <a href="tel:{sc.PHONE_TEL}">{sc.PHONE}</a></p>
-              <p>Rather bid live? <a href="{sc.WHATNOT}" target="_blank" rel="noopener">Catch us on Whatnot</a></p>
             </div>
 '''
 

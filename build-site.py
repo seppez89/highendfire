@@ -513,7 +513,7 @@ VIDEOS_PAGE = """<!DOCTYPE html>
       <div class="shorts-row">
 {figs}
       </div>
-      <p class="shorts-more">More on <a href="{youtube}" target="_blank" rel="noopener">YouTube</a> / <a href="{tiktok}" target="_blank" rel="noopener">TikTok</a> / <a href="{instagram}" target="_blank" rel="noopener">Instagram</a>. Rather watch live? <a href="{whatnot}" target="_blank" rel="noopener">Catch us on Whatnot</a>.</p>
+      <p class="shorts-more">More on <a href="{youtube}" target="_blank" rel="noopener">YouTube</a> / <a href="{tiktok}" target="_blank" rel="noopener">TikTok</a> / <a href="{instagram}" target="_blank" rel="noopener">Instagram</a></p>
     </div>
   </section>
 
@@ -548,7 +548,7 @@ def videos_page(products, header, footer):
     return VIDEOS_PAGE.format(
         site=SITE, header=header, footer=footer, figs=figs,
         ld=json.dumps(ld, indent=2, ensure_ascii=False).replace("\n", "\n  "),
-        youtube=sc.YOUTUBE, tiktok=sc.TIKTOK, instagram=sc.INSTAGRAM, whatnot=sc.WHATNOT,
+        youtube=sc.YOUTUBE, tiktok=sc.TIKTOK, instagram=sc.INSTAGRAM,
         firstdibs=bpp.firstdibs_block("firstdibs-videos")).replace(
             'href="/videos" class="nav__link"', 'href="/videos" class="nav__link" aria-current="page"')
 

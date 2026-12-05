@@ -3656,7 +3656,7 @@ section[id] { scroll-margin-top: 84px; }
 }
 
 /* ============================================
-   TRUST FIXES: contact bar, Whatnot, first dibs,
+   TRUST FIXES: contact bar, follow along, first dibs,
    Shorts, photo tiles, product-page contact
    ============================================ */
 
@@ -3700,39 +3700,23 @@ a.topbar__item:hover { color: var(--primary-light); }
   .topbar__loc + .topbar__item::before { content: none; }
 }
 
-/* --- "Live on Whatnot" pill in the menu --- */
-.nav__link--whatnot {
-  padding: 6px 12px;
-  border-radius: 100px;
-  border: 1px solid var(--primary);
-  color: var(--primary-light);
-  font-weight: 600;
-  white-space: nowrap;
-}
-.nav__link--whatnot:hover {
-  background: var(--primary);
-  color: #fff;
-}
 @media (max-width: 1100px) and (min-width: 769px) {
   .nav { gap: 18px; }
-}
-@media (max-width: 768px) {
-  .nav__link--whatnot { align-self: flex-start; }
 }
 
 /* Trust badge that links somewhere */
 a.trust-badge--link { color: inherit; text-decoration: none; }
 a.trust-badge--link:hover { border-color: var(--border-hover); }
 
-/* --- Homepage Whatnot section --- */
-.whatnot-section { padding: 80px 0; }
-.whatnot-section__inner {
+/* --- Homepage follow-along section (Instagram, TikTok, first dibs) --- */
+.follow-section { padding: 80px 0; }
+.follow-section__inner {
   display: grid;
   grid-template-columns: 320px 1fr;
   gap: 56px;
   align-items: center;
 }
-.whatnot-section__photo img {
+.follow-section__photo img {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
@@ -3741,19 +3725,18 @@ a.trust-badge--link:hover { border-color: var(--border-hover); }
   border: 1px solid var(--border);
   display: block;
 }
-.whatnot-section__copy p {
+.follow-section__copy p {
   color: var(--text-secondary);
   line-height: 1.7;
   margin-bottom: 14px;
   max-width: 58ch;
 }
-.whatnot-section__copy .section-title { margin: 12px 0 22px; }
-.whatnot-section__rating strong { color: var(--primary-light); font-size: 1.2em; }
-.whatnot-section__cta { margin-top: 24px; }
+.follow-section__copy .section-title { margin: 12px 0 22px; }
+.follow-section__cta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 @media (max-width: 860px) {
-  .whatnot-section { padding: 56px 0; }
-  .whatnot-section__inner { grid-template-columns: 1fr; gap: 28px; }
-  .whatnot-section__photo { max-width: 260px; margin: 0 auto; }
+  .follow-section { padding: 56px 0; }
+  .follow-section__inner { grid-template-columns: 1fr; gap: 28px; }
+  .follow-section__photo { max-width: 260px; margin: 0 auto; }
 }
 
 /* --- Founder photo strip + phone line --- */
@@ -3770,7 +3753,6 @@ a.trust-badge--link:hover { border-color: var(--border-hover); }
 .founder-section__copy .founder-section__phone { color: var(--text); }
 .founder-section__phone a,
 .sell-dealer a[href^="tel:"] { color: var(--primary-light); font-weight: 600; }
-.founder-social--whatnot { border-color: var(--primary); color: var(--primary-light); }
 
 /* --- Stand-in tile for products without our own photo yet --- */
 .product-card__image--tile { cursor: default; }
@@ -3934,7 +3916,7 @@ a.trust-badge--link:hover { border-color: var(--border-hover); }
 .videos-page { padding-top: 132px; }
 @media (max-width: 860px) { .videos-page { padding-top: 112px; } }
 
-/* --- Product page: contact, Whatnot, who's selling, the Shorts --- */
+/* --- Product page: contact, who's selling, the Shorts --- */
 .buy-help {
   margin-top: 14px;
   padding: 14px 16px;

@@ -192,8 +192,6 @@ GUIDES = {
 # ---------------------------------------------------------------------------
 PHONE = "0404 311 791"
 PHONE_TEL = "+61404311791"
-WHATNOT = "https://www.whatnot.com/user/highendfire"
-WHATNOT_RATING = "5.0 on Whatnot, 8 reviews"   # checked 14 Nov 2026
 YOUTUBE = "https://www.youtube.com/@HighEndFire"
 TIKTOK = "https://tiktok.com/@highendfire"
 INSTAGRAM = "https://instagram.com/highendfire_"
