@@ -379,7 +379,7 @@ def category_tiles(members, live):
             continue
         used.add(face["slug"])
         tiles.append(f'''        <a class="cat-tile" href="/{cat["slug"]}">
-          <img class="cat-tile__img" src="{thumb(face)}" alt="" width="390" height="390" loading="lazy">
+          <img class="cat-tile__img" src="{thumb(face)}" alt="{html.escape(face.get("alt") or plain(face["name"]), quote=True)}" width="390" height="390" loading="lazy">
           <span class="cat-tile__body">
             <span class="cat-tile__name">{html.escape(cat["tile"])}</span>
             <span class="cat-tile__count">{len(items)} in stock</span>
@@ -389,7 +389,7 @@ def category_tiles(members, live):
     rest = sorted((p for p in live if thumb(p) and p["slug"] not in used), key=lambda p: -p["price"])
     if rest:
         tiles.append(f'''        <a class="cat-tile cat-tile--all" href="/shop">
-          <img class="cat-tile__img" src="{thumb(rest[0])}" alt="" width="390" height="390" loading="lazy">
+          <img class="cat-tile__img" src="{thumb(rest[0])}" alt="{html.escape(rest[0].get("alt") or plain(rest[0]["name"]), quote=True)}" width="390" height="390" loading="lazy">
           <span class="cat-tile__body">
             <span class="cat-tile__name">Everything</span>
             <span class="cat-tile__count">{len(live)} in stock</span>

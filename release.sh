@@ -14,13 +14,14 @@ cd "$(dirname "$0")"
 PUSH=0; [ "${1:-}" = "--push" ] && PUSH=1
 step() { printf '\n== %s\n' "$*"; }
 
-step "1/7 apply-sales.py";          python3 apply-sales.py
-step "2/7 build-site.py";           python3 build-site.py
-step "3/7 build-product-pages.py";  python3 build-product-pages.py
-step "4/7 build-merchant-feed.py";  python3 build-merchant-feed.py
-step "5/7 build-whatnot-csv.py";    python3 build-whatnot-csv.py
-step "6/7 build-catalogue-json.py"; python3 build-catalogue-json.py
-step "7/7 checks";                  python3 check-shop.py
+step "1/8 apply-sales.py";          python3 apply-sales.py
+step "2/8 build-site.py";           python3 build-site.py
+step "3/8 build-product-pages.py";  python3 build-product-pages.py
+step "4/8 build-merchant-feed.py";  python3 build-merchant-feed.py
+step "5/8 build-whatnot-csv.py";    python3 build-whatnot-csv.py
+step "6/8 build-catalogue-json.py"; python3 build-catalogue-json.py
+step "7/8 update-sitemap.py";       python3 update-sitemap.py
+step "8/8 checks";                  python3 check-shop.py
 
 [ "$PUSH" = 1 ] || { printf '\nRebuild + checks passed. Nothing pushed. Commit, then run: ./release.sh --push\n'; exit 0; }
 
