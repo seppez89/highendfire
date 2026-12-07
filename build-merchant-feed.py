@@ -129,6 +129,8 @@ def build():
             "<g:service>Standard tracked</g:service>"
             "<g:price>10.00 AUD</g:price>"
             "</g:shipping>",
+            "<g:min_handling_time>0</g:min_handling_time>",
+            "<g:max_handling_time>1</g:max_handling_time>",
             f"<g:shipping_weight>{'1.2' if 'booster-box' in slug else ('0.4' if is_sealed else '0.1')} kg</g:shipping_weight>",
         ]
         items.append("    <item>\n      " + "\n      ".join(x) + "\n    </item>")

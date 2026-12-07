@@ -527,6 +527,18 @@ def build():
         meta_desc = (desc_plain[:150].rsplit(" ", 1)[0] + "…") if len(desc_plain) > 155 else desc_plain
         url = f"{SITE}/products/{slug}"
 
+        hidden_price = p["enquiry"] or p["price"] > ENQUIRY_THRESHOLD
+        if p["stock"] <= 0:
+            detail = "Sold. Browse available cards from High End Fire, Adelaide."
+        elif hidden_price:
+            detail = "Available by enquiry. Ask Jonathon for photos, condition details and delivery options."
+        else:
+            detail = f"${p['price']:,} AUD. {p['condition'] + '. ' if p['condition'] else ''}$10 AU shipping; dispatch within 1 business day."
+        # Preserve the exact card/set/number at the start and the full useful buy facts.
+        space = max(0, 158 - len(detail) - 2)
+        short_name = title_shown if len(title_shown) <= space else title_shown[:space-1].rsplit(" ", 1)[0] + "…"
+        meta_desc = short_name + ". " + detail
+
         section = p["section"]
         is_sealed = bool(re.search(r"sealed|booster|elite trainer|bundle|\bETB\b|display box",
                                    p["name"], re.I))
@@ -555,6 +567,12 @@ def build():
                 "@type": "OfferShippingDetails",
                 "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "AU"},
                 "shippingRate": {"@type": "MonetaryAmount", "value": "10", "currency": "AUD"},
+                "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "businessDays": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]},
+                    "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY"},
+                    "transitTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 7, "unitCode": "DAY"},
+                },
             },
             # No change-of-mind returns (see /refund section 4). Australian
             # Consumer Law guarantees for faulty, damaged or not-as-described

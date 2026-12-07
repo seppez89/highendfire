@@ -104,7 +104,7 @@ RAW_FOOTNOTE = ("Every single is photographed so you can see exactly what you're
 # api/checkout.js, which is what the customer is actually charged.
 # ---------------------------------------------------------------------------
 BUYING = [
-    ("Shipping", "$10 AUD tracked Australia Post, usually 3 to 7 business days. "
+    ("Shipping", "Dispatched within 1 business day of cleared payment. $10 AUD tracked Australia Post; transit is usually 3 to 7 business days after dispatch. "
                  "Orders over $100: message us and we'll add Extra Cover. "
                  "International: Standard $50 AUD (10 to 20 days) or Express $80 AUD (3 to 7 days), both tracked."),
     ("Packaging", "Every order is tracked and packed properly. Singles ship sleeved in a toploader inside a rigid mailer."),
@@ -142,7 +142,7 @@ GUIDES = {
          "Japanese and English boxes are not the same size, and pack counts differ from set to set. "
          "If a listing doesn't say how many packs are inside, <a href=\"/#contact\">ask before you buy</a>."),
         ("Shipping",
-         "Flat $10 AUD tracked shipping Australia-wide, and worldwide delivery from $50 AUD."),
+         "Dispatched within 1 business day of cleared payment. Flat $10 AUD tracked shipping Australia-wide; domestic transit is usually 3 to 7 business days after dispatch. Worldwide delivery from $50 AUD."),
     ]),
     "graded-cards": ("Buying PSA graded cards", [
         ("How PSA grades work",
