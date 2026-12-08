@@ -904,7 +904,8 @@
         <h3 id="vhModalTitle">Let's Make Some Shorts 🔥</h3>
         <p class="lead">Tell us a bit about your show. We'll reply within 24 hours with next steps and a quote.</p>
 
-        <form id="vhEnquiryForm" action="https://formsubmit.co/ajax/jonathon@highendfire.com.au" method="POST" novalidate>
+        <form id="vhEnquiryForm" action="/api/enquiry" method="POST" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
           <input type="hidden" name="Form Source" value="Vendor POV Editing Enquiry">
           <input type="hidden" name="_subject" value="🎬 New Vendor POV Editing Enquiry">
           <input type="hidden" name="_template" value="table">
@@ -1053,7 +1054,7 @@
   <script src="js/main.js" defer></script>
   <script src="js/effects.js" defer></script>
   <script>
-    // Enquiry modal: open from any [data-vh-open] button, prefill package, submit via FormSubmit.co AJAX
+    // Enquiry modal: open from any [data-vh-open] button, prefill package, submit to /api/enquiry
     (function () {
       var modal     = document.getElementById('vhModal');
       var closeBtn  = document.getElementById('vhModalClose');
@@ -1119,10 +1120,15 @@
         submitBtn.disabled = true;
         submitBtn.textContent = 'SENDING…';
 
-        fetch(form.action, {
+        var fields = {}, meta = {};
+        new FormData(form).forEach(function (value, key) {
+          if (typeof value !== 'string') return;
+          if (key.charAt(0) === '_') meta[key] = value; else fields[key] = value;
+        });
+        fetch(form.getAttribute('action'), {
           method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' }
+          body: JSON.stringify({ fields: fields, subject: meta._subject, autoresponse: meta._autoresponse, _honey: meta._honey }),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
         })
           .then(function (r) { return r.json(); })
           .then(function (data) {

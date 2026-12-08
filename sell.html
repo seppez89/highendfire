@@ -519,7 +519,8 @@
         <h2>Tell us what you've got</h2>
         <p class="lead">Graded slabs: the cert number is enough to start. Raw cards and collections: a few clear photos. Nothing here commits you to selling.</p>
 
-        <form id="sellForm" action="https://formsubmit.co/jonathon@highendfire.com.au" method="POST" enctype="multipart/form-data" novalidate>
+        <form id="sellForm" action="/api/enquiry" method="POST" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
           <input type="hidden" name="Form Source" value="Sell / Trade-In Form">
           <input type="hidden" name="_subject" value="🔥 New Trade-In / Buyback Submission">
           <input type="hidden" name="_template" value="table">
@@ -983,26 +984,74 @@
           return;
         }
 
-        // Move compressed files into the file input so the browser submits them
-        // (nothing to attach when the seller only gave cert numbers)
-        if (queue.length) try {
-          var dt = new DataTransfer();
-          queue.forEach(function (e) { dt.items.add(e.file); });
-          // Rename the file input so FormSubmit tags attachments cleanly
-          photoInput.name = 'attachment';
-          photoInput.files = dt.files;
-        } catch (err) {
-          setStatus('Your browser blocked the upload. Email jonathon@highendfire.com.au directly.', 'error');
-          return;
-        }
-
         submitBtn.disabled = true;
         var lbl = submitBtn.querySelector('.submit-label');
         if (lbl) lbl.textContent = 'Sending…';
         setStatus('Uploading… please don\'t close this tab.', 'info');
 
-        // Submit using the standard form POST so FormSubmit can accept attachments.
-        form.submit();
+        function fail() {
+          submitBtn.disabled = false;
+          if (lbl) lbl.textContent = 'Get My Free Valuation';
+          setStatus('Sorry, that didn\'t send. Please try again, or email jonathon@highendfire.com.au directly.', 'error');
+        }
+
+        // Collect the form's fields (checkbox groups joined into one line)
+        var fields = {}, meta = {};
+        new FormData(form).forEach(function (value, key) {
+          if (typeof value !== 'string') return;
+          if (key.charAt(0) === '_') { meta[key] = value; return; }
+          fields[key] = fields[key] ? fields[key] + ', ' + value : value;
+        });
+
+        function toBase64(file) {
+          return new Promise(function (resolve, reject) {
+            var r = new FileReader();
+            r.onload = function () { resolve({ name: file.name, content: String(r.result).split(',')[1] || '' }); };
+            r.onerror = reject;
+            r.readAsDataURL(file);
+          });
+        }
+
+        // Our server takes about 4 MB per request, so photos go up in parts.
+        var PART_LIMIT = 3200000;
+        Promise.all(queue.map(function (entry) { return toBase64(entry.file); })).then(function (photos) {
+          var groups = [[]], size = 0;
+          for (var i = 0; i < photos.length; i++) {
+            var len = photos[i].content.length;
+            if (len > PART_LIMIT) throw new Error('photo too large');
+            if (size + len > PART_LIMIT && groups[groups.length - 1].length) { groups.push([]); size = 0; }
+            groups[groups.length - 1].push(photos[i]);
+            size += len;
+          }
+          var chain = Promise.resolve();
+          groups.forEach(function (group, idx) {
+            chain = chain.then(function () {
+              if (groups.length > 1) setStatus('Uploading photos, part ' + (idx + 1) + ' of ' + groups.length + '… please don\'t close this tab.', 'info');
+              return fetch(form.getAttribute('action'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                  fields: fields,
+                  subject: meta._subject,
+                  autoresponse: meta._autoresponse,
+                  _honey: meta._honey,
+                  attachments: group,
+                  part: idx + 1,
+                  parts: groups.length
+                })
+              }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.success) throw new Error('failed'); }); });
+            });
+          });
+          return chain;
+        }).then(function () {
+          window.location.href = '/sell-thanks';
+        }).catch(function (err) {
+          if (err && err.message === 'photo too large') {
+            submitBtn.disabled = false;
+            if (lbl) lbl.textContent = 'Get My Free Valuation';
+            setStatus('One of those photos is too large to upload. Remove it, or email your photos to jonathon@highendfire.com.au.', 'error');
+          } else fail();
+        });
       });
     })();
   </script>

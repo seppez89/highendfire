@@ -20,7 +20,7 @@ export function parseAddress(value) {
   return { email: raw };
 }
 
-export async function sendEmail({ to, from, subject, html, text, replyTo, apiKey }) {
+export async function sendEmail({ to, from, subject, html, text, replyTo, apiKey, attachments }) {
   const key = (apiKey || process.env.BREVO_API_KEY || '').trim();
   if (!key) throw new Error('BREVO_API_KEY not configured');
 
@@ -38,6 +38,8 @@ export async function sendEmail({ to, from, subject, html, text, replyTo, apiKey
   // Brevo requires at least one body; a bare subject would 400.
   if (!html && !text) payload.textContent = subject;
   if (replyTo) payload.replyTo = parseAddress(replyTo);
+  // [{ name, content }] with content as base64
+  if (attachments && attachments.length) payload.attachment = attachments;
 
   const res = await fetch(BREVO_ENDPOINT, {
     method: 'POST',
