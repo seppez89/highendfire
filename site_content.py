@@ -196,8 +196,9 @@ YOUTUBE = "https://www.youtube.com/@HighEndFire"
 TIKTOK = "https://tiktok.com/@highendfire"
 INSTAGRAM = "https://instagram.com/highendfire_"
 
-# Another name a card goes by, shown under its H1 and in its page title so
-# people searching from a video land on it. {slug: name}
+# Another name a card goes by. Shown under its H1, and placed first in the
+# page title ("Bubble Mew: Mew ex 232 Paldean Fates Card for Sale") so a
+# search for the nickname hits the title. {slug: name}
 AKA = {
     "mew-ex-232": "Bubble Mew",
 }
