@@ -173,13 +173,76 @@ def fix_anchor_links(chunk):
     return re.sub(r'href="#([^"]+)"', r'href="/#\1"', chunk)
 
 
-def title_tag_for(name):
-    """Longest form that fits Google's ~60 character title width."""
-    for t in (f"{name} | Buy in Australia | High End Fire",
-              f"{name} | High End Fire"):
-        if len(t) <= 62:
-            return t
-    return name
+TITLE_LIMIT = 60
+
+
+def strip_hash(name):
+    """# is catalogue notation (Mew ex #232). It is noise in a search title."""
+    return re.sub(r"\s+", " ", name.replace("#", "")).strip()
+
+
+def nickname_body(name, aka):
+    """Card name with the hash and a trailing quoted nickname removed.
+    A mid-name 'Pokemon' is dropped too, so 'Mew ex #232 Pokemon Paldean
+    Fates' plus AKA 'Bubble Mew' becomes 'Mew ex 232 Paldean Fates'. The
+    word stays when it leads the name ('Pokemon Mega Evolution ...')."""
+    clean = strip_hash(name)
+    clean = re.sub(r"\s+['\"]%s['\"]$" % re.escape(aka), "", clean).strip()
+    body = re.sub(r"\s+Pokemon\b", "", clean)
+    return re.sub(r"\s+", " ", body).strip()
+
+
+def title_tag_for(name, aka=None, limit=TITLE_LIMIT):
+    """Search title. A nickname leads when the card has one, then the card,
+    set and number, with no stray #. Stay near Google's ~60 character width.
+
+    Nickname form, from the catalogue name "Mew ex #232 Pokemon Paldean Fates"
+    and AKA "Bubble Mew":
+    "Bubble Mew: Mew ex 232 Paldean Fates Card for Sale"
+    """
+    clean = strip_hash(name)
+    if aka:
+        body = nickname_body(name, aka)
+        lead = f"{aka}: "
+        suffix = " Card for Sale"
+        full = lead + body + suffix
+        if len(full) <= limit:
+            return full
+        room = limit - len(lead) - len(suffix)
+        if room >= 12:
+            short = _trim_title(body, room)
+            if short:
+                return lead + short + suffix
+        return _trim_title(lead + body, limit)
+    branded = f"{clean} | High End Fire"
+    if len(branded) <= limit:
+        return branded
+    return _fit_name(clean, limit)
+
+
+def _fit_name(clean, limit):
+    """Use the whole card name when it is about `limit` characters. Further
+    past that, drop the longest middle word so the card stays at the front
+    and the number or grade stays at the end."""
+    if len(clean) <= limit + 5:
+        return clean
+    words = clean.split()
+    while len(" ".join(words)) > limit and len(words) > 4:
+        if len(words) - 2 <= 2:
+            break
+        drop = max(range(2, len(words) - 2), key=lambda i: len(words[i]))
+        del words[drop]
+    text = " ".join(words)
+    if len(text) <= limit + 5:
+        return text
+    return _trim_title(text, limit)
+
+
+def _trim_title(text, limit):
+    if len(text) <= limit:
+        return text
+    short = text[:limit].rsplit(" ", 1)[0].rstrip(" -–—,/|")
+    return short or text[:limit]
 
 
 def thumb_of(p):
@@ -522,21 +585,38 @@ def build():
 
         imgs = gallery_for(slug) or [p["image"]]
         title_plain = strip_tags(p["title"])
-        title_shown = f"{title_plain} '{aka}'" if aka else title_plain
+        seo_title = title_tag_for(title_plain, aka)
+        # Description leads with the card (nickname first), not the brand
+        # suffix the title adds when there is room.
+        desc_name = f"{aka}: {nickname_body(title_plain, aka)}" if aka else strip_hash(title_plain)
         desc_plain = strip_tags(p["desc"])
-        meta_desc = (desc_plain[:150].rsplit(" ", 1)[0] + "…") if len(desc_plain) > 155 else desc_plain
         url = f"{SITE}/products/{slug}"
 
+        # Price stays off enquiry-only pages (and out of their meta description
+        # and Offer). The figure is deliberately not shown on the page.
         hidden_price = p["enquiry"] or p["price"] > ENQUIRY_THRESHOLD
         if p["stock"] <= 0:
-            detail = "Sold. Browse available cards from High End Fire, Adelaide."
+            availability = "Sold out"
         elif hidden_price:
-            detail = "Available by enquiry. Ask Jonathon for photos, condition details and delivery options."
+            availability = "Available by enquiry"
         else:
-            detail = f"${p['price']:,} AUD. {p['condition'] + '. ' if p['condition'] else ''}$10 AU shipping; dispatch within 1 business day."
-        # Preserve the exact card/set/number at the start and the full useful buy facts.
+            availability = "In stock"
+        if hidden_price:
+            if p["stock"] <= 0:
+                detail = f"{availability}. Browse available cards from High End Fire, Adelaide."
+            else:
+                detail = f"{availability}. Ask Jonathon for photos, condition details and delivery options."
+        elif p["stock"] <= 0:
+            detail = (f"{availability}. ${p['price']:,} AUD. "
+                      "Browse available cards from High End Fire, Adelaide.")
+        else:
+            cond = (p["condition"] + ". ") if p["condition"] else ""
+            detail = (f"{availability}. ${p['price']:,} AUD. {cond}"
+                      "$10 AU shipping; dispatch within 1 business day.")
+        # Card name first (nickname-led when there is one, no stray #), then
+        # price and availability. Snippets are useful up to about 158 characters.
         space = max(0, 158 - len(detail) - 2)
-        short_name = title_shown if len(title_shown) <= space else title_shown[:space-1].rsplit(" ", 1)[0] + "…"
+        short_name = desc_name if len(desc_name) <= space else desc_name[:space-1].rsplit(" ", 1)[0] + "…"
         meta_desc = short_name + ". " + detail
 
         section = p["section"]
@@ -624,7 +704,7 @@ def build():
         }
 
         page = PAGE.format(
-            title_tag=html.escape(title_tag_for(title_shown)),
+            title_tag=html.escape(seo_title),
             seen_on=seen_on_block(slug, sc),
             firstdibs=firstdibs_block("firstdibs-product-" + slug),
             related=related_for(p, products),
@@ -632,7 +712,7 @@ def build():
             gallery_btn=(
                 '        <p class="product-stage__more"><button type="button" class="btn btn--outline btn--sm" '
                 f'data-open-gallery>View all {len(imgs)} photos</button></p>\n' if len(imgs) > 1 and not tile else ""),
-            og_title=html.escape(title_shown, quote=True),
+            og_title=html.escape(seo_title, quote=True),
             meta_desc=html.escape(meta_desc, quote=True),
             url=url, site=SITE, image=p["image"], price_meta=price_meta,
             product_ld=json.dumps(product_ld, indent=2, ensure_ascii=False).replace("\n", "\n  "),

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://highendfire.com.au/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -119,7 +119,7 @@
   <!-- /BUILD:categories -->
   <url>
     <loc>https://highendfire.com.au/sell</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -167,7 +167,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/ascended-heroes-booster-bundle</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -180,7 +180,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mewtwo-12-delta-species-raw</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -199,7 +199,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/machamp-8-base-set-1st-ed</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -218,7 +218,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/gyarados-6-base-set</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -237,7 +237,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/magneton-9-base-set</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -256,7 +256,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/alakazam-ex-201-151-sir</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -275,7 +275,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/vaporeon-12-jungle</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -294,7 +294,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/nidoqueen-7-jungle</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -313,7 +313,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/fuecoco-201-paldea-evolved-ir</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -332,7 +332,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/skeledirge-ex-258-paldea-evolved-sir</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -351,7 +351,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/charizard-vmax-swsh261-promo</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -370,7 +370,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/charizard-vstar-swsh262-promo</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -389,7 +389,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mewtwo-10-base-set</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -408,7 +408,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mewtwo-mew-gx-052-tag-all-stars-jp</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -427,7 +427,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/moltres-zapdos-articuno-gx-44-hidden-fates</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -446,7 +446,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/rayquaza-vmax-tg20-silver-tempest</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -465,7 +465,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/gengar-mimikyu-gx-53-team-up</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -484,7 +484,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/piplup-052-dream-league-chr-jp</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -503,7 +503,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/pikachu-vmax-tg17-lost-origin</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -522,7 +522,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/seismitoad-105-black-bolt-ir</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -541,7 +541,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/dark-charmeleon-32-team-rocket-stamped</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -557,7 +557,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/pitch-black-booster-box</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -576,7 +576,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/pitch-black-etb</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -595,7 +595,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/pitch-black-booster-bundle</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -611,7 +611,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/chaos-rising-booster-bundle</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -624,7 +624,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/sv10-destined-rivals-booster-box</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -637,7 +637,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/charizard-092-stormfront-jp-psa10</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -653,7 +653,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/lapras-10-fossil-1st-ed-psa7</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -669,7 +669,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/pikachu-001-gold-star-gift-box-psa9</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -685,7 +685,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mega-greninja-ex-122-gold</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -701,7 +701,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/dragonite-149-gb-promo-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -717,7 +717,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/golduck-177-sp-gym-promo</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -733,7 +733,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/fossil-set-1st-ed</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <image:image>
@@ -773,7 +773,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mew-ex-232</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -789,7 +789,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/dragonite-fossil-holo</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <image:image>
@@ -805,7 +805,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/lillie-sar-091</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -821,7 +821,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mewtwo-ex-125-glory</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -837,7 +837,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/cynthia-sv82-hidden-fates</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <image:image>
@@ -853,7 +853,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mewtwo-ex-240-destined</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -869,7 +869,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/poliwrath-109-1st-ed-e-series-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -888,7 +888,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mewtwo-vstar-221-vstar-universe</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <image:image>
@@ -907,7 +907,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/starmie-v-csr-083-battle-region</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -926,7 +926,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/team-rockets-moltres-ex-sar-124</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -945,7 +945,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/machoke-177-illustration-rare-151</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -964,7 +964,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/dark-feraligatr-160-neo-destiny-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -983,7 +983,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mew-ex-024-shiny-collection-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -999,7 +999,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mega-dragonite-ex-271-ascended-heroes</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1018,7 +1018,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/tohoku-pikachu-088-sm-p</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <image:image>
@@ -1037,7 +1037,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/shining-lugia-sm82-promo-psa10</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1053,7 +1053,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mewtwo-holo-delta-species-psa9</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1069,7 +1069,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/gengar-094-mystery-fossils-1997</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1088,7 +1088,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mew-gg10-crown-zenith</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1107,7 +1107,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/leafeon-vstar-gg35-crown-zenith</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <image:image>
@@ -1126,7 +1126,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/pikachu-323-sp-precious</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1164,7 +1164,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/db-energy-marker-e78</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1183,7 +1183,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/db-frieza-sb02-054-sr</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1202,7 +1202,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/son-goku-fp001-fusion-world-psa10</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1218,7 +1218,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/son-gohan-youth-fb03-139-scr-raging-roar</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1237,7 +1237,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/raditz-sb01-026-sr-alt-art</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1256,7 +1256,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/son-goku-gt-fb07-122-sr-wish-shenron</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1275,7 +1275,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/db-energy-marker-e81</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <image:image>
@@ -1297,7 +1297,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/nami-007-op06-treasure-rare-psa10</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1344,7 +1344,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/lost-abyss-s11-booster-box-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1354,7 +1354,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/25th-anniversary-collection-s8a-booster-box-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1364,7 +1364,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/paradigm-trigger-s12-booster-box-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1374,7 +1374,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/terastal-festival-ex-sv8a-booster-box-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1384,7 +1384,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/storm-emeralda-m6-booster-box-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1394,7 +1394,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/triple-beat-sv1a-booster-box-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1404,7 +1404,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mega-dream-ex-m2a-booster-box-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1414,7 +1414,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/mega-starter-set-bundle-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1424,7 +1424,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/abyss-eye-m5-booster-box-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1434,7 +1434,7 @@
   </url>
   <url>
     <loc>https://highendfire.com.au/products/stellar-miracle-sv7-deck-build-box-jp</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
