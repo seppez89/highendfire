@@ -112,6 +112,8 @@ BUYING = [
                 'you are covered under Australian Consumer Law. See the <a href="/refund">returns policy</a>.'),
     ("Questions", 'Want more photos, a video or a second opinion on condition? Text or call '
                   '<a href="tel:+61404311791">0404 311 791</a> or <a href="/#contact">send an enquiry</a>.'),
+    ("Selling", 'Have cards to move on? You can <a href="/sell">sell Pokemon cards in Adelaide</a> '
+                'or from anywhere in Australia. Send photos for a free written offer within 24 hours.'),
 ]
 BUYING_ENQUIRY = ("How this piece is sold",
                   "Pieces at this level are sold by enquiry, not through the cart. "
@@ -151,9 +153,15 @@ GUIDES = {
         ("Why some slabs say Enquire",
          "The top-end pieces are sold in conversation, not through the cart. You can ask for more photos or a video, "
          "and payment and delivery are arranged with you directly."),
-        ("Selling a PSA slab?",
-         "I buy PSA, BGS and CGC slabs too, any grade. Send the cert number and get a free written offer "
-         "within 24 hours. <a href=\"/sell-psa-slabs-adelaide\">How selling a slab works</a>."),
+        ("Shipping and packaging in Australia",
+         "Orders are dispatched within 1 business day of cleared payment. Australian orders go tracked with "
+         "Australia Post for $10 AUD; transit is usually 3 to 7 business days after dispatch. Orders over $100: "
+         "message us and we'll add Extra Cover. Every order is tracked and packed properly. "
+         "See the <a href=\"/#shipping\">shipping policy</a>."),
+        ("Do you buy graded slabs?",
+         "Yes. I buy PSA, BGS and CGC slabs, any grade. Send the cert number and get a free written offer "
+         "within 24 hours. <a href=\"/sell\">Sell Pokemon cards in Adelaide</a> or see "
+         "<a href=\"/sell-psa-slabs-adelaide\">how selling a slab works</a>."),
     ]),
     "japanese-pokemon-cards": ("Buying Japanese Pokemon cards", [
         ("Why collectors buy Japanese",
@@ -167,9 +175,19 @@ GUIDES = {
         ("What counts as vintage here",
          "Cards from 1996 to 2003. In English that is the Wizards of the Coast era, which ran from Base Set in 1999 "
          "to Skyridge in 2003. The Japanese cards from those years are here too."),
-        ("Condition is everything",
+        ("1st Edition, Shadowless and Unlimited",
+         "Early English WOTC sets were printed in more than one run. A 1st Edition card has a small stamp on the left "
+         "of the artwork. Base Set also had a short Shadowless run: the artwork box has no drop shadow on the right. "
+         "Unlimited copies have that shadow and no 1st Edition stamp. Each listing names the print when it is known; "
+         "ask if you want that confirmed from the photos."),
+        ("How condition is shown",
          "These cards are over twenty years old, so condition varies and drives the price. Each listing states the "
-         "condition, and the photos show the card itself. Ask if you want more photos or a video."),
+         "condition, and every single is photographed so you can see the card itself. Ask if you want more photos or a video. "
+         "Graded vintage cards sit on the <a href=\"/graded-cards\">PSA graded cards</a> page."),
+        ("Selling vintage cards?",
+         "If you have Base Set, Jungle, Fossil, Team Rocket or Neo cards to move on, you can "
+         "<a href=\"/sell\">sell Pokemon cards in Adelaide</a> or from anywhere in Australia. "
+         "Send photos for a free written offer within 24 hours."),
     ]),
     "dragon-ball-cards": ("Buying Dragon Ball Fusion World cards", [
         ("What's here",
@@ -184,6 +202,31 @@ GUIDES = {
          "I buy One Piece singles, slabs and sealed product from collectors across Australia. "
          "<a href=\"/sell\">Get a free valuation</a> within 24 hours, no obligation."),
     ]),
+}
+
+# FAQ blocks for category pages. Answers may include the same HTML links as GUIDES.
+# {slug: [(question, answer html), ...]}
+CATEGORY_FAQS = {
+    "graded-cards": [
+        ("Where can I buy graded Pokemon cards in Australia?",
+         "The PSA slabs currently in stock are listed on this page. High End Fire is an online seller based in "
+         "Adelaide. Each slab is photographed, and the grade and certification number are on the listing so you "
+         "can check them on PSA's website."),
+        ("How do I buy graded Pokemon cards from High End Fire?",
+         "Some slabs can be added to the cart. Top-end pieces marked Enquire are sold in conversation: ask for "
+         "more photos or a video, then payment and delivery are arranged with you directly."),
+        ("Do you have PSA Pokemon cards for sale?",
+         "Yes. Current PSA Pokemon slabs are listed above. Stock changes when a piece sells. Looking for a "
+         "specific graded card? <a href=\"/#contact\">Send an enquiry</a> and I'll keep an eye out."),
+        ("Do you buy graded slabs?",
+         "Yes. I buy PSA, BGS and CGC slabs, any grade. Send the cert number for a free written offer within "
+         "24 hours. You can <a href=\"/sell\">sell Pokemon cards in Adelaide</a> or see "
+         "<a href=\"/sell-psa-slabs-adelaide\">how selling a slab works</a>."),
+        ("How are graded cards shipped in Australia?",
+         "Australian orders ship tracked with Australia Post for $10 AUD and are dispatched within 1 business "
+         "day of cleared payment. Transit is usually 3 to 7 business days after dispatch. Orders over $100: "
+         "message us and we'll add Extra Cover. Every order is tracked and packed properly."),
+    ],
 }
 
 
