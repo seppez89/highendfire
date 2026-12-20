@@ -403,7 +403,13 @@ def info_block(p, sc, section_label, price_hidden):
     if "vintage" in p["tags"]:
         rows.append(("Era", "Vintage (1996 to 2003)"))
     if p["stock"] > 0:
-        rows.append(("Availability", "In stock" + (f" ({p['stock']} available)" if p["stock"] > 1 else " (1 available)")))
+        if sealed:
+            if p["slug"] in sc.SEALED_JAPAN_SLUGS:
+                rows.append(("Availability", "Sourced to order from Japan"))
+            else:
+                rows.append(("Availability", "Sourced to order"))
+        else:
+            rows.append(("Availability", "In stock" + (f" ({p['stock']} available)" if p["stock"] > 1 else " (1 available)")))
     else:
         rows.append(("Availability", "Sold"))
     if p["stock"] > 0:
@@ -430,6 +436,10 @@ def info_block(p, sc, section_label, price_hidden):
         print(f"  ! {p['slug']}: data-set=\"{p['set']}\" has no entry in site_content.py SETS", file=sys.stderr)
 
     buying = list(sc.BUYING)
+    if sealed:
+        ship = (sc.BUYING_SEALED_JAPAN_SHIPPING if p["slug"] in sc.SEALED_JAPAN_SLUGS
+                else sc.BUYING_SEALED_SHIPPING)
+        buying = [(k, ship if k == "Shipping" else v) for k, v in buying]
     if p["stock"] > 0 and price_hidden:
         buying.insert(0, sc.BUYING_ENQUIRY)
     if sealed or graded:   # the toploader line is about raw singles, not boxes or slabs
@@ -595,10 +605,16 @@ def build():
         # Price stays off enquiry-only pages (and out of their meta description
         # and Offer). The figure is deliberately not shown on the page.
         hidden_price = p["enquiry"] or p["price"] > ENQUIRY_THRESHOLD
+        sealed_listing = "sealed" in p["tags"]
+        japan_sourced = slug in sc.SEALED_JAPAN_SLUGS
         if p["stock"] <= 0:
             availability = "Sold out"
         elif hidden_price:
             availability = "Available by enquiry"
+        elif sealed_listing and japan_sourced:
+            availability = "Sourced to order from Japan"
+        elif sealed_listing:
+            availability = "Sourced to order"
         else:
             availability = "In stock"
         if hidden_price:
@@ -609,6 +625,14 @@ def build():
         elif p["stock"] <= 0:
             detail = (f"{availability}. ${p['price']:,} AUD. "
                       "Browse available cards from High End Fire, Adelaide.")
+        elif sealed_listing and japan_sourced:
+            cond = (p["condition"] + ". ") if p["condition"] else ""
+            detail = (f"{availability}. ${p['price']:,} AUD. {cond}"
+                      "$10 AU tracked shipping; allow extra time for international sourcing.")
+        elif sealed_listing:
+            cond = (p["condition"] + ". ") if p["condition"] else ""
+            detail = (f"{availability}. ${p['price']:,} AUD. {cond}"
+                      "$10 AU tracked shipping; allow time for sourcing and dispatch.")
         else:
             cond = (p["condition"] + ". ") if p["condition"] else ""
             detail = (f"{availability}. ${p['price']:,} AUD. {cond}"
@@ -636,8 +660,11 @@ def build():
             "url": url,
             "priceCurrency": "AUD",
             "price": str(p["price"]),
-            "availability": "https://schema.org/InStock" if p["stock"] > 0
-                            else "https://schema.org/SoldOut",
+            "availability": (
+                "https://schema.org/SoldOut" if p["stock"] <= 0
+                else "https://schema.org/MadeToOrder" if sealed_listing
+                else "https://schema.org/InStock"
+            ),
             # Only factory-sealed product is "new". Singles are collectibles
             # that have been owned and handled, whatever their grade.
             "itemCondition": "https://schema.org/NewCondition" if "sealed" in p["tags"]
@@ -650,7 +677,9 @@ def build():
                 "deliveryTime": {
                     "@type": "ShippingDeliveryTime",
                     "businessDays": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]},
-                    "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY"},
+                    **({} if sealed_listing else {
+                        "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY"},
+                    }),
                     "transitTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 7, "unitCode": "DAY"},
                 },
             },
