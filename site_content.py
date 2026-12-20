@@ -113,6 +113,23 @@ BUYING = [
     ("Questions", 'Want more photos, a video or a second opinion on condition? Text or call '
                   '<a href="tel:+61404311791">0404 311 791</a> or <a href="/#contact">send an enquiry</a>.'),
 ]
+# Sealed product is sourced to order rather than held on the shelf, so it
+# cannot honestly promise the singles dispatch window above.
+BUYING_SEALED_SHIPPING = (
+    "Sourced to order, then dispatched with tracked Australian shipping. $10 AUD tracked Australia Post; "
+    "please allow time for sourcing and dispatch. Transit is usually 3 to 7 business days after dispatch. "
+    "Orders over $100: message us and we'll add Extra Cover. "
+    "International: Standard $50 AUD (10 to 20 days) or Express $80 AUD (3 to 7 days), both tracked."
+)
+BUYING_SEALED_JAPAN_SHIPPING = (
+    "Sourced to order from Japan. Please allow extra time for international sourcing, then dispatch with tracked Australian shipping. "
+    "$10 AUD tracked Australia Post; transit is usually 3 to 7 business days after dispatch. "
+    "Orders over $100: message us and we'll add Extra Cover. "
+    "International: Standard $50 AUD (10 to 20 days) or Express $80 AUD (3 to 7 days), both tracked."
+)
+SEALED_JAPAN_SLUGS = {
+    "25th-anniversary-collection-s8a-booster-box-jp",
+}
 BUYING_ENQUIRY = ("How this piece is sold",
                   "Pieces at this level are sold by enquiry, not through the cart. "
                   "Get in touch and I'll send more photos or a video and arrange payment and delivery with you directly.")
@@ -137,12 +154,12 @@ GUIDES = {
     "sealed-pokemon": ("Buying sealed Pokemon product", [
         ("What sealed means here",
          "Factory sealed and unopened: booster boxes, Elite Trainer Boxes and booster bundles. "
-         "Each listing shows how many are in stock."),
+         "Sealed listings are sourced to order rather than held as on-hand stock."),
         ("English and Japanese boxes",
          "Japanese and English boxes are not the same size, and pack counts differ from set to set. "
          "If a listing doesn't say how many packs are inside, <a href=\"/#contact\">ask before you buy</a>."),
         ("Shipping",
-         "Dispatched within 1 business day of cleared payment. Flat $10 AUD tracked shipping Australia-wide; domestic transit is usually 3 to 7 business days after dispatch. Worldwide delivery from $50 AUD."),
+         "Sourced to order, then dispatched with tracked Australian shipping. Flat $10 AUD tracked shipping Australia-wide; domestic transit is usually 3 to 7 business days after dispatch. Worldwide delivery from $50 AUD. The 25th Anniversary Collection s8a Japanese booster box is sourced to order from Japan, so please allow extra time for international sourcing."),
     ]),
     "graded-cards": ("Buying PSA graded cards", [
         ("How PSA grades work",
