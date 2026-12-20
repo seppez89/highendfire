@@ -63,10 +63,10 @@ CATEGORIES = [
          intro="Factory-sealed English and Japanese booster boxes, Elite Trainer Boxes and bundles. In stock in Adelaide and shipped tracked for $10 anywhere in Australia.",
          match=lambda p: p["section"] == "pokemon" and "sealed" in p["tags"]),
     dict(slug="graded-cards", chip="Graded", tile="PSA Graded",
-         title="PSA Graded Pokemon Cards Australia | High End Fire",
-         h1='PSA <span class="gradient-text">GRADED</span> CARDS',
-         desc="PSA graded Pokemon, Dragon Ball and One Piece cards for sale in Australia. Slabs with cert numbers, more photos or video on request.",
-         intro="PSA slabs across Pokemon, Dragon Ball and One Piece. The top-end pieces are sold by enquiry, so you can ask for more photos or a video before you commit.",
+         title="PSA Graded Pokemon Cards Australia | Buy & Sell Slabs | High End Fire",
+         h1='PSA GRADED POKEMON CARDS <span class="gradient-text">FOR SALE</span> IN AUSTRALIA',
+         desc="PSA graded Pokemon, One Piece and Dragon Ball cards from Adelaide. Every slab photographed, tracked shipping across Australia. We also buy PSA slabs.",
+         intro="PSA graded Pokemon cards for sale in Australia, plus Dragon Ball and One Piece slabs. Every slab is photographed. The top-end pieces are sold by enquiry, so you can ask for more photos or a video before you commit.",
          match=lambda p: "graded" in p["tags"]),
     dict(slug="japanese-pokemon-cards", chip="Japanese", tile="Japanese",
          title="Japanese Pokemon Cards Australia | High End Fire",
@@ -75,9 +75,9 @@ CATEGORIES = [
          intro="Special art rares, promos, old-back vintage and sealed boxes from Japanese sets, including releases that never came out in English.",
          match=lambda p: p["section"] == "pokemon" and "japanese" in p["tags"]),
     dict(slug="vintage-pokemon-cards", chip="Vintage", tile="Vintage WOTC",
-         title="Vintage Pokemon Cards Australia (WOTC Era) | High End Fire",
+         title="Vintage Pokemon Cards Australia | Base Set, Jungle, Fossil & Neo | High End Fire",
          h1='VINTAGE <span class="gradient-text">POKEMON</span> CARDS',
-         desc="Vintage Pokemon cards for sale in Australia: Base Set, Jungle, Fossil, Team Rocket and Neo holos, plus Japanese old-back cards from 1996 to 2003.",
+         desc="Vintage Pokemon cards for sale in Australia: Base Set, Jungle, Fossil and Neo holos from the 1996 to 2003 WOTC era, plus Japanese old-back cards. Each single photographed.",
          intro="Base Set, Jungle, Fossil, Team Rocket and Neo-era holos, plus Japanese old-back cards. The original run, from 1996 to 2003.",
          match=lambda p: p["section"] == "pokemon" and "vintage" in p["tags"]),
     dict(slug="dragon-ball-cards", chip="Dragon Ball", tile="Dragon Ball",
@@ -220,6 +220,20 @@ def list_ld(name, url, crumbs, items):
             '  <script type="application/ld+json">\n  %s\n  </script>' % (dump(crumb), dump(lst)))
 
 
+def faq_ld(slug):
+    """FAQPage JSON-LD for a category, or empty if that page has no FAQ."""
+    faqs = bpp._content().CATEGORY_FAQS.get(slug) if hasattr(bpp._content(), "CATEGORY_FAQS") else None
+    if not faqs:
+        return ""
+    plain = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t))
+    data = {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+                           for q, a in faqs]}
+    dump = json.dumps(data, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    return '  <script type="application/ld+json">\n  %s\n  </script>' % dump
+
+
 CATEGORY_PAGE = """<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -251,6 +265,7 @@ CATEGORY_PAGE = """<!DOCTYPE html>
   <link rel="manifest" href="/manifest.json">
 
 {ld}
+{faq_ld}
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/js/source-tracking.js"></script>
 </head>
@@ -272,11 +287,10 @@ CATEGORY_PAGE = """<!DOCTYPE html>
       <div class="products-grid">
 {cards}      </div>
       <p class="listing-empty" data-empty hidden>Nothing in that price range here right now. <a href="/shop">See everything in stock</a>.</p>
-      <p class="listing-outro">Looking for something specific, or want more photos of a piece? <a href="/#contact">Send an enquiry</a>. Selling a collection? <a href="/sell">Get a free valuation</a>.</p>
+      <p class="listing-outro">Looking for something specific, or want more photos of a piece? <a href="/#contact">Send an enquiry</a>. Want to <a href="/sell">sell Pokemon cards in Adelaide</a>? Get a free valuation.</p>
     </div>
   </section>
-{guide}
-{firstdibs}
+{guide}{faq}{firstdibs}
   </main>
 
   {footer}
@@ -314,6 +328,30 @@ def guide_block(slug):
 '''
 
 
+def faq_block(slug):
+    """Visible FAQ under a category guide (site_content.py CATEGORY_FAQS)."""
+    faqs = getattr(bpp._content(), "CATEGORY_FAQS", {}).get(slug)
+    if not faqs:
+        return ""
+    items = "\n".join(
+        f'        <details class="faq-item">\n'
+        f'          <summary class="faq-item__question"><h3>{html.escape(q)}</h3></summary>\n'
+        f'          <div class="faq-item__answer"><p>{a}</p></div>\n'
+        f'        </details>' for q, a in faqs)
+    return f'''  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">FREQUENTLY ASKED QUESTIONS</span>
+        <h2 class="section-title title-underline">GRADED CARD <span class="gradient-text">QUESTIONS</span></h2>
+      </div>
+      <div class="faq-grid">
+{items}
+      </div>
+    </div>
+  </section>
+'''
+
+
 def category_page(cat, items, counts, header, footer):
     url = f"{SITE}/{cat['slug']}"
     og = next((f"{SITE}/{p['image'].lstrip('/')}" for p in items if p["image"]),
@@ -323,8 +361,10 @@ def category_page(cat, items, counts, header, footer):
         url=url, og_image=og, header=header, footer=footer,
         ld=list_ld(cat["tile"], "/" + cat["slug"],
                    [("Home", "/"), ("Shop", "/shop"), (cat["tile"], "/" + cat["slug"])], items),
+        faq_ld=faq_ld(cat["slug"]),
         crumb=html.escape(cat["tile"]), h1=cat["h1"], intro=html.escape(cat["intro"]),
         filterbar=filterbar(cat["slug"], counts), guide=guide_block(cat["slug"]),
+        faq=faq_block(cat["slug"]),
         firstdibs=bpp.firstdibs_block("firstdibs-" + cat["slug"]),
         cards="".join(card(p) + "\n" for p in items))
 

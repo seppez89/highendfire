@@ -2710,6 +2710,7 @@ main > section:not(.hero):not(.page-hero)::before {
 .hero__line:nth-child(1) { animation-delay: 0.05s; }
 .hero__line:nth-child(2) { animation-delay: 0.17s; }
 .hero__line:nth-child(3) { animation-delay: 0.29s; }
+.hero__line:nth-child(4) { animation-delay: 0.41s; }
 @keyframes heroLine {
   to { opacity: 1; transform: none; filter: blur(0); }
 }
@@ -3618,6 +3619,19 @@ section[id] { scroll-margin-top: 84px; }
   text-align: center;
   margin-bottom: 32px;
   text-shadow: 0 0 40px rgba(224, 92, 42, 0.22);
+}
+.listing-guide__lead {
+  max-width: 62ch;
+  margin: -12px auto 32px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+.listing-guide--home {
+  padding-top: 48px;
+  padding-bottom: 56px;
 }
 .listing-guide__grid {
   display: grid;
