@@ -51,31 +51,31 @@ FEATURED_COUNT = 8
 # block of shop.html it sits in) and its data-tags attribute.
 CATEGORIES = [
     dict(slug="pokemon-cards", chip="Pokemon", tile="Pokemon Cards",
-         title="Rare Pokemon Cards for Sale Australia | High End Fire",
+         title="Rare Pokemon Cards for Sale Adelaide | High End Fire",
          h1='RARE <span class="gradient-text">POKEMON</span> CARDS',
          desc="Rare Pokemon cards for sale in Australia: vintage WOTC holos, Japanese exclusives, modern chase cards and sealed boxes. $10 tracked shipping.",
          intro="Vintage WOTC holos, Japanese exclusives, modern chase cards and sealed booster boxes. Each piece is hand-picked by a collector in Adelaide and ships tracked for $10 Australia-wide.",
          match=lambda p: p["section"] == "pokemon"),
     dict(slug="sealed-pokemon", chip="Sealed", tile="Sealed Boxes",
-         title="Sealed Pokemon Booster Boxes Australia | High End Fire",
+         title="Pokemon Booster Boxes Adelaide | Sealed Pokemon Australia",
          h1='SEALED <span class="gradient-text">BOOSTER BOXES</span>',
          desc="Factory-sealed Pokemon booster boxes, Elite Trainer Boxes and bundles, English and Japanese. In stock in Adelaide, $10 tracked shipping Australia-wide.",
          intro="Factory-sealed English and Japanese booster boxes, Elite Trainer Boxes and bundles. In stock in Adelaide and shipped tracked for $10 anywhere in Australia. Dispatched within 1 business day of cleared payment, with worldwide delivery from $50 AUD.",
          match=lambda p: p["section"] == "pokemon" and "sealed" in p["tags"]),
     dict(slug="graded-cards", chip="Graded", tile="PSA Graded",
-         title="PSA Graded Pokemon Cards Australia | Buy & Sell Slabs | High End Fire",
+         title="PSA Graded Cards Australia | PSA 10 Slabs | High End Fire",
          h1='PSA GRADED POKEMON CARDS <span class="gradient-text">FOR SALE</span> IN AUSTRALIA',
          desc="PSA graded Pokemon, One Piece and Dragon Ball cards from Adelaide. Every slab photographed, tracked shipping across Australia. We also buy PSA slabs.",
          intro="PSA graded Pokemon cards for sale in Australia, plus Dragon Ball and One Piece slabs. Every slab is photographed. The top-end pieces are sold by enquiry, so you can ask for more photos or a video before you commit. Every slab carries a certification number on its label, which you can look up on PSA's website to confirm the card and grade, and Australian orders ship tracked for $10 AUD.",
          match=lambda p: "graded" in p["tags"]),
     dict(slug="japanese-pokemon-cards", chip="Japanese", tile="Japanese",
-         title="Japanese Pokemon Cards Australia | High End Fire",
+         title="Japanese Pokemon Cards Adelaide | High End Fire",
          h1='JAPANESE <span class="gradient-text">POKEMON</span> CARDS',
          desc="Japanese Pokemon cards and sealed booster boxes for sale in Australia: special art rares, promos, old-back vintage and Japan-only sets.",
          intro="Special art rares, promos, old-back vintage and sealed boxes from Japanese sets, including releases that never came out in English. Many collectors rate Japanese print quality highly, and Australian orders ship tracked for $10 AUD.",
          match=lambda p: p["section"] == "pokemon" and "japanese" in p["tags"]),
     dict(slug="vintage-pokemon-cards", chip="Vintage", tile="Vintage WOTC",
-         title="Vintage Pokemon Cards Australia | Base Set, Jungle, Fossil & Neo | High End Fire",
+         title="Vintage Pokemon Cards Adelaide | Base Set, Jungle, Fossil",
          h1='VINTAGE <span class="gradient-text">POKEMON</span> CARDS',
          desc="Vintage Pokemon cards for sale in Australia: Base Set, Jungle, Fossil and Neo holos from the 1996 to 2003 WOTC era, plus Japanese old-back cards. Each single photographed.",
          intro="Base Set, Jungle, Fossil, Team Rocket and Neo-era holos, plus Japanese old-back cards. The original run, from 1996 to 2003. These cards are over twenty years old, so condition varies and drives the price, and Australian orders ship tracked for $10 AUD.",
@@ -113,7 +113,7 @@ CHROME_SYNC = {"sell.html": "sell", "sell-psa-slabs-adelaide.html": "sell-psa-sl
                "vendor-editing.html": "vendor-editing", "legal.html": "legal",
                "privacy.html": "privacy", "refund.html": "refund", "terms.html": "terms",
                "success.html": "success", "sell-thanks.html": "sell-thanks",
-               "about.html": "about",
+               "about.html": "about", "facts.html": "facts",
                "blog/index.html": "blog",
                "blog/japanese-vs-english-pokemon-cards.html": "blog-japanese-vs-english",
                "blog/pokemon-30th-anniversary.html": "blog-30th-anniversary",
@@ -121,7 +121,7 @@ CHROME_SYNC = {"sell.html": "sell", "sell-psa-slabs-adelaide.html": "sell-psa-sl
 
 # Hand-written pages whose menu links are kept in step with the master header.
 NAV_SYNC = ["sell.html", "sell-psa-slabs-adelaide.html", "firelist.html", "vendor-editing.html", "legal.html",
-            "privacy.html", "refund.html", "terms.html", "about.html", "blog/index.html",
+            "privacy.html", "refund.html", "terms.html", "about.html", "facts.html", "blog/index.html",
             "blog/japanese-vs-english-pokemon-cards.html",
             "blog/pokemon-30th-anniversary.html",
             "blog/romance-dawn-blue-bottom-why-it-moved.html"]
@@ -217,8 +217,16 @@ def list_ld(name, url, crumbs, items):
                                 "url": f"{SITE}/products/{p['slug']}", "name": p["name"]}
                                for i, p in enumerate(items)]}
     dump = lambda d: json.dumps(d, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    store = bpp.store_ld()
     return ('  <script type="application/ld+json">\n  %s\n  </script>\n'
-            '  <script type="application/ld+json">\n  %s\n  </script>' % (dump(crumb), dump(lst)))
+            '  <script type="application/ld+json">\n  %s\n  </script>\n'
+            '  <script type="application/ld+json">\n  %s\n  </script>' % (dump(crumb), dump(lst), dump(store)))
+
+
+def faq_ld_script(slug):
+    """Visible FAQ is injected separately. This is only the JSON-LD script tag."""
+    block = faq_ld(slug)
+    return block + ("\n" if block else "")
 
 
 def faq_ld(slug):
@@ -334,6 +342,8 @@ def faq_block(slug):
     faqs = getattr(bpp._content(), "CATEGORY_FAQS", {}).get(slug)
     if not faqs:
         return ""
+    heading = getattr(bpp._content(), "FAQ_HEADINGS", {}).get(
+        slug, 'COMMON <span class="gradient-text">QUESTIONS</span>')
     items = "\n".join(
         f'        <details class="faq-item">\n'
         f'          <summary class="faq-item__question"><h3>{html.escape(q)}</h3></summary>\n'
@@ -343,14 +353,14 @@ def faq_block(slug):
     <div class="container">
       <div class="section-header">
         <span class="section-label">FREQUENTLY ASKED QUESTIONS</span>
-        <h2 class="section-title title-underline">GRADED CARD <span class="gradient-text">QUESTIONS</span></h2>
+        <h2 class="section-title title-underline">{heading}</h2>
       </div>
       <div class="faq-grid">
 {items}
       </div>
     </div>
   </section>
-'''
+'''.replace("{heading}", heading)
 
 
 def category_page(cat, items, counts, header, footer):
@@ -735,6 +745,7 @@ def build():
     shop = region(shop, "footer", "  " + footer, "shop.html")
     shop = region(shop, "filterbar", filterbar("shop", counts), "shop.html")
     shop = region(shop, "ld", list_ld("Shop", "/shop", [("Home", "/"), ("Shop", "/shop")], live), "shop.html")
+    shop = region(shop, "faq", faq_block("shop") + faq_ld_script("shop"), "shop.html")
     shop = region(shop, "firstdibs", bpp.firstdibs_block("firstdibs-shop"), "shop.html")
     write("shop.html", shop)
 

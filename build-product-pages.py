@@ -385,6 +385,146 @@ def condition_note(p, sc):
     return sc.CONDITION_NOTES[""], True
 
 
+def store_ld():
+    """Compact Store / LocalBusiness node. City only, matching the homepage."""
+    return {
+        "@context": "https://schema.org",
+        "@type": ["Store", "LocalBusiness"],
+        "@id": f"{SITE}/#store",
+        "name": "High End Fire Collectables",
+        "alternateName": "High End Fire",
+        "url": SITE,
+        "image": f"{SITE}/images/logo-dark.png",
+        "telephone": "+61404311791",
+        "email": "jonathon@highendfire.com.au",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Adelaide",
+            "addressRegion": "SA",
+            "addressCountry": "AU",
+        },
+        "areaServed": [
+            {"@type": "City", "name": "Adelaide"},
+            {"@type": "Country", "name": "Australia"},
+        ],
+        "priceRange": "$$$$",
+        "currenciesAccepted": "AUD",
+    }
+
+
+def _plain_name(p):
+    return strip_tags(p.get("title") or p["name"])
+
+
+def sealed_kind(p):
+    n = (_plain_name(p) + " " + p["name"]).lower()
+    if "elite trainer" in n or re.search(r"\betb\b", n):
+        return "etb"
+    if "deck build" in n:
+        return "deck-build"
+    if "starter" in n:
+        return "starter"
+    if "bundle" in n:
+        return "bundle"
+    if "booster box" in n or "display" in n:
+        return "booster-box"
+    if "sealed box" in n:
+        return "sealed-box"
+    return "sealed"
+
+
+def who_suits_paragraphs(p, sc):
+    """Factual buyer notes from the listing itself. No invented stock,
+    ratings, pickup promises or investment claims."""
+    sealed = "sealed" in p["tags"] or "SEALED" in (p["condition"] or "").upper()
+    graded = "graded" in p["tags"] or bool(re.search(r"\bPSA\s*\d+", (p["condition"] or "") + " " + p["name"], re.I))
+    japanese = "japanese" in p["tags"]
+    vintage = "vintage" in p["tags"]
+    game = {"pokemon": "Pokemon", "dragonball": "Dragon Ball Fusion World",
+            "onepiece": "One Piece Card Game"}.get(p["section"], "Pokemon")
+    paras = []
+
+    if p["stock"] <= 0:
+        paras.append("This listing has sold. The sold archive keeps the price it was listed at. "
+                     "If you want something similar, send an enquiry and I will keep an eye out.")
+        paras.append(sc.WHO_SHIPS)
+        return paras
+
+    set_bit = ""
+    if p.get("set") in sc.SETS:
+        set_bit = " It is from " + sc.SETS[p["set"]][0] + "."
+
+    if sealed:
+        kind = sealed_kind(p)
+        lang = " Japanese" if japanese else ""
+        if kind == "etb":
+            paras.append("This is a factory sealed" + lang + " Elite Trainer Box." + set_bit +
+                         " The listing description names what is inside. It suits someone who wants "
+                         "to open packs and use the accessories that come with the box.")
+        elif kind == "bundle":
+            paras.append("This is a factory sealed" + lang + " booster bundle." + set_bit +
+                         " It is a smaller sealed option than a full booster box. It suits a first "
+                         "time buyer, a gift, or someone who wants to open a few packs.")
+        elif kind == "starter":
+            paras.append("This is a factory sealed" + lang + " starter set bundle." + set_bit +
+                         " It suits someone who wants ready to play decks from one sealed purchase.")
+        elif kind == "deck-build":
+            paras.append("This is a factory sealed" + lang + " deck build box." + set_bit +
+                         " It suits someone putting a deck together from one sealed purchase.")
+        elif kind == "booster-box":
+            paras.append("This is a factory sealed" + lang + " booster box." + set_bit +
+                         " It suits someone who wants to open the packs, and it also suits someone "
+                         "who wants to keep the box sealed and unopened.")
+        elif kind == "sealed-box":
+            paras.append("This is a factory sealed" + lang + " box." + set_bit +
+                         " It suits someone who wants to open the packs, and it also suits someone "
+                         "who wants to keep the box sealed and unopened.")
+        else:
+            paras.append("This is factory sealed" + lang + " product." + set_bit +
+                         " It suits someone who wants to open it, or someone who wants to keep it sealed.")
+        paras.append(sc.WHO_GIFT_SEALED)
+        paras.append(sc.WHO_NO_ADVICE)
+    elif graded:
+        grade = re.search(r"PSA\s*(\d+)", (p["condition"] or "") + " " + p["name"], re.I)
+        grade_txt = (" PSA " + grade.group(1)) if grade else ""
+        paras.append("This is a" + grade_txt + " graded " + game + " card, sealed in its PSA case." +
+                     set_bit + " It suits a graded card collector who wants the grade and "
+                     "certification number on the label.")
+        if p["enquiry"] or p["price"] > ENQUIRY_THRESHOLD:
+            paras.append("This piece is sold by enquiry. Ask for more photos or a video, then "
+                         "payment and delivery are arranged with you directly.")
+        paras.append(sc.WHO_NO_ADVICE)
+    else:
+        bits = ["This is a raw " + game + " single."]
+        if vintage:
+            bits.append("It is a vintage card from the 1996 to 2003 era.")
+        if japanese:
+            bits.append("It is a Japanese printing.")
+        if set_bit:
+            bits.append(set_bit.strip())
+        if p["condition"]:
+            cond = p["condition"].replace("–", " ").replace("—", " ").replace("-", " ")
+            bits.append("The listed condition is " + cond.title().replace("Nm", "NM").replace("Lp", "LP") + ".")
+        bits.append("It suits a collector who wants this card in the condition shown in the photos.")
+        paras.append(" ".join(bits))
+        paras.append(sc.WHO_PHOTOS)
+        if p["enquiry"] or p["price"] > ENQUIRY_THRESHOLD:
+            paras.append("This piece is sold by enquiry. Ask for more photos or a video, then "
+                         "payment and delivery are arranged with you directly.")
+
+    paras.append(sc.WHO_SHIPS)
+    return paras
+
+
+def who_suits_html(p, sc):
+    paras = who_suits_paragraphs(p, sc)
+    body = "\n".join(f"            <p>{html.escape(t)}</p>" for t in paras)
+    return ('          <div class="product-info__block product-info__block--wide">\n'
+            '            <h2 class="product-info__title">Who this suits</h2>\n'
+            f'{body}\n'
+            '          </div>\n')
+
+
 def info_block(p, sc, section_label, price_hidden):
     """Everything under the stage: details table, condition, the set, how
     buying works. Built only from the card's own data and site_content.py."""
@@ -446,7 +586,7 @@ def info_block(p, sc, section_label, price_hidden):
           <div class="product-info__block">
             <h2 class="product-info__title">Condition</h2>
 {cond}          </div>
-{about}          <div class="product-info__block product-info__block--wide">
+{about}{who_suits_html(p, sc)}          <div class="product-info__block product-info__block--wide">
             <h2 class="product-info__title">Buying from High End Fire</h2>
             <dl class="spec">
 {buy}
@@ -492,6 +632,9 @@ PAGE = """<!DOCTYPE html>
   </script>
   <script type="application/ld+json">
   {crumb_ld}
+  </script>
+  <script type="application/ld+json">
+  {store_ld}
   </script>
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
@@ -664,11 +807,12 @@ def build():
                 "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
             },
         }
+        suits = " ".join(who_suits_paragraphs(p, sc))
         product_ld = {
             "@context": "https://schema.org",
             "@type": "Product",
             "name": p["name"],
-            "description": desc_plain,
+            "description": (desc_plain + " " + suits).strip(),
             "image": [f"{SITE}/{i}" for i in imgs],
             "brand": {"@type": "Brand", "name": BRAND_BY_SECTION.get(section, "Pokemon")},
             "category": f"{section_label} Trading Cards",
@@ -717,6 +861,7 @@ def build():
             url=url, site=SITE, image=p["image"], price_meta=price_meta,
             product_ld=json.dumps(product_ld, indent=2, ensure_ascii=False).replace("\n", "\n  "),
             crumb_ld=json.dumps(crumb_ld, indent=2, ensure_ascii=False).replace("\n", "\n  "),
+            store_ld=json.dumps(store_ld(), indent=2, ensure_ascii=False).replace("\n", "\n  "),
             header=header, footer=footer, block=block,
             section=section, section_label=section_label,
             section_url=SECTION_URL.get(section, "/shop"), title_plain=html.escape(title_plain),
