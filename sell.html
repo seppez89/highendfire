@@ -259,166 +259,191 @@
       margin-top: 2rem; opacity: 0.75; font-size: 0.85rem;
     }
     .trust-row span { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+    .sell-updated {
+      margin: 0 0 1rem;
+      font-size: 0.85rem;
+      opacity: 0.65;
+    }
+    .sell-form-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+      letter-spacing: 0.02em;
+      margin: 1.5rem 0 0.6rem;
+    }
+    .sell-form-card p { line-height: 1.65; }
+    .facts-scroll { overflow-x: auto; margin: 0 0 1rem; }
+    .facts-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .facts-table caption { caption-side: bottom; text-align: left; padding-top: 0.6rem; font-size: 0.85rem; color: var(--text-secondary, rgba(255,255,255,0.65)); }
+    .facts-table th, .facts-table td { text-align: left; vertical-align: top; padding: 0.75rem 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.1); overflow-wrap: anywhere; }
+    .facts-table thead th { color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+    .facts-table tbody th { color: #fff; font-size: 0.95rem; font-weight: 600; width: 28%; }
+    .facts-table td { color: var(--text-secondary, rgba(255,255,255,0.78)); line-height: 1.7; font-size: 0.98rem; }
+    .facts-table a { color: #ff8a5a; text-decoration: underline; text-underline-offset: 3px; }
+    .facts-table a:hover { color: #ffb088; }
+    @media (max-width: 640px) {
+      .facts-table { min-width: 0; }
+      .facts-table th, .facts-table td { padding: 0.65rem 0.4rem; }
+      .facts-table tbody th { width: auto; }
+    }
   </style>
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/js/source-tracking.js"></script>
 
-  <!-- Structured Data: Store / LocalBusiness. City only — no street address. -->
+  <!-- Structured Data: connected graph for the sell page. City only — no street address. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": ["Store", "LocalBusiness"],
-    "@id": "https://highendfire.com.au/#store",
-    "name": "High End Fire Collectables",
-    "url": "https://highendfire.com.au",
-    "image": "https://highendfire.com.au/images/logo-dark.png",
-    "logo": "https://highendfire.com.au/images/logo-dark.png",
-    "telephone": "+61404311791",
-    "email": "jonathon@highendfire.com.au",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Adelaide",
-      "addressRegion": "SA",
-      "addressCountry": "AU"
-    },
-    "areaServed": [
-      { "@type": "City", "name": "Adelaide" },
-      { "@type": "State", "name": "South Australia" },
-      { "@type": "Country", "name": "Australia" }
-    ]
-  }
-  </script>
-
-  <!-- Structured Data: collection buying service (same entity as the homepage Store) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": "https://highendfire.com.au/#collection-buying",
-    "name": "Sell your Pokemon card collection — Adelaide and Australia-wide",
-    "serviceType": "Collectable card collection valuation and purchase",
-    "description": "Free, no-obligation valuation of Pokemon, One Piece and Dragon Ball card collections, including inherited and deceased estate collections. Written cash offer within 24 hours. Adelaide collection available, tracked postage Australia-wide, and we sort Extra Cover for big collections.",
-    "provider": {
-      "@id": "https://highendfire.com.au/#store"
-    },
-    "areaServed": [
+    "@graph": [
       {
-        "@type": "City",
-        "name": "Adelaide"
+        "@type": ["Store", "LocalBusiness"],
+        "@id": "https://highendfire.com.au/sell#business",
+        "name": "High End Fire Collectables",
+        "url": "https://highendfire.com.au",
+        "image": "https://highendfire.com.au/images/logo-dark.png",
+        "logo": "https://highendfire.com.au/images/logo-dark.png",
+        "telephone": "+61404311791",
+        "email": "jonathon@highendfire.com.au",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Adelaide",
+          "addressRegion": "SA",
+          "addressCountry": "AU"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Adelaide" },
+          { "@type": "State", "name": "South Australia" },
+          { "@type": "Country", "name": "Australia" }
+        ]
       },
       {
-        "@type": "State",
-        "name": "South Australia"
+        "@type": "WebPage",
+        "@id": "https://highendfire.com.au/sell#webpage",
+        "url": "https://highendfire.com.au/sell",
+        "name": "Sell Pokemon Cards Adelaide: We Buy Your Collection",
+        "description": "Adelaide Pokemon card buyer. Sell Pokemon, One Piece or Dragon Ball cards, binders, PSA slabs and sealed product. Free written offer within 24 hours.",
+        "inLanguage": "en-AU",
+        "dateModified": "2026-12-24",
+        "isPartOf": { "@id": "https://highendfire.com.au/#website" },
+        "about": { "@id": "https://highendfire.com.au/sell#business" },
+        "publisher": { "@id": "https://highendfire.com.au/sell#business" },
+        "breadcrumb": { "@id": "https://highendfire.com.au/sell#breadcrumb" },
+        "mainEntity": { "@id": "https://highendfire.com.au/sell#service" },
+        "hasPart": { "@id": "https://highendfire.com.au/sell#faq" }
       },
       {
-        "@type": "Country",
-        "name": "Australia"
-      }
-    ],
-    "availableChannel": {
-      "@type": "ServiceChannel",
-      "serviceUrl": "https://highendfire.com.au/sell"
-    }
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://highendfire.com.au/" },
-      { "@type": "ListItem", "position": 2, "name": "Sell your cards", "item": "https://highendfire.com.au/sell" }
-    ]
-  }
-  </script>
-
-  <!-- Structured Data: FAQPage (collection selling) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Who buys Pokemon cards in Adelaide?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "High End Fire is an Adelaide dealer that buys Pokemon cards, PSA, BGS and CGC slabs, sealed product, binders and whole collections. Send photos or a cert number for a free written offer within 24 hours. You can meet in Adelaide, or post tracked from anywhere in Australia. For bigger lots in Adelaide, they can be viewed in person."
+        "@type": "Service",
+        "@id": "https://highendfire.com.au/sell#service",
+        "name": "Sell your Pokemon card collection — Adelaide and Australia-wide",
+        "serviceType": "Collectable card collection valuation and purchase",
+        "description": "Free, no-obligation valuation of Pokemon, One Piece and Dragon Ball card collections, including inherited and deceased estate collections. Written cash offer within 24 hours. Adelaide collection available, tracked postage Australia-wide, and we sort Extra Cover for big collections.",
+        "provider": { "@id": "https://highendfire.com.au/sell#business" },
+        "areaServed": [
+          { "@type": "City", "name": "Adelaide" },
+          { "@type": "State", "name": "South Australia" },
+          { "@type": "Country", "name": "Australia" }
+        ],
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://highendfire.com.au/sell"
         }
       },
       {
-        "@type": "Question",
-        "name": "Do you buy One Piece and Dragon Ball cards?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. One Piece and Dragon Ball singles, sealed product and collections, in Adelaide and across Australia, on the same terms as Pokemon: photos in, a written offer within 24 hours, and no obligation to sell."
-        }
+        "@type": "BreadcrumbList",
+        "@id": "https://highendfire.com.au/sell#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://highendfire.com.au/" },
+          { "@type": "ListItem", "position": 2, "name": "Sell your cards", "item": "https://highendfire.com.au/sell" }
+        ]
       },
       {
-        "@type": "Question",
-        "name": "Do you buy binders and sealed product?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Binders, loose collections, booster boxes, ETBs, bundles and other sealed product. For a collection, photos of the binders and the best cards are enough to start. For bigger lots in Adelaide, they can be viewed in person."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you buy PSA graded slabs?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. High End Fire buys PSA, BGS and CGC slabs in any grade, from one slab to a box of them. Send the cert numbers or a photo of each slab and you'll get a written offer within 24 hours."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I sell my cards in person in Adelaide?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. High End Fire is an Adelaide business and can meet locally across South Australia. You get the offer first from photos or cert numbers, then a time to meet is arranged and you're paid once the cards are confirmed as described."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much are my Pokemon cards worth?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Most collections are carried by a handful of cards. Send photos and High End Fire will identify the pieces that matter and value them against recent Australian sold prices, not overseas asking prices. The valuation is free whether you sell or not."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you buy inherited or deceased estate Pokemon card collections?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. High End Fire regularly buys inherited and deceased estate collections in Adelaide and across Australia, and provides a written offer. Executors and solicitors who need a valuation figure for an estate rather than a sale can also be assisted."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do I have to post my cards to get an offer?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. The valuation is done from photos and nothing moves until you accept an offer. For larger collections in the Adelaide area, collection in person can be arranged."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How fast do I get paid for my card collection?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A no-obligation offer is sent within 24 hours of receiving your photos. Payment is by bank transfer, or cash on collection, once the cards are confirmed as described."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Where in Australia does High End Fire buy card collections?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "High End Fire is based in Adelaide and buys collections across South Australia in person, and from collectors in Melbourne, Sydney, Brisbane, Perth and regional Australia using tracked postage, with Extra Cover sorted for big collections."
-        }
+        "@type": "FAQPage",
+        "@id": "https://highendfire.com.au/sell#faq",
+        "url": "https://highendfire.com.au/sell",
+        "isPartOf": { "@id": "https://highendfire.com.au/sell#webpage" },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who buys Pokemon cards in Adelaide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "I do — High End Fire is an Adelaide dealer that buys Pokemon cards, PSA, BGS and CGC slabs, sealed product, binders and whole collections. Send photos or a cert number for a free written offer within 24 hours. You can meet in Adelaide, or post tracked from anywhere in Australia. For bigger lots in Adelaide I can come and view them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you buy One Piece and Dragon Ball cards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. One Piece and Dragon Ball singles, sealed product and collections, in Adelaide and across Australia, on the same terms as Pokemon: photos in, a written offer within 24 hours, and no obligation to sell."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you buy binders and sealed product?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Binders, loose collections, booster boxes, ETBs, bundles and other sealed product. For a collection, photos of the binders and the best cards are enough to start. For bigger lots in Adelaide I can come and view them in person."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you buy PSA graded slabs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PSA, BGS and CGC, any grade, from one slab to a box of them. Send the cert numbers or a photo of each slab and you'll get a written offer within 24 hours. How selling PSA slabs works."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I sell my cards in person in Adelaide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We're an Adelaide business and can meet locally across South Australia. Get the offer first from photos or cert numbers, then we arrange a time to meet and you're paid once the cards are confirmed as described."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much are my Pokemon cards worth?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most collections are carried by a handful of cards. Send photos and we'll identify the pieces that matter and value them against recent Australian sold prices, not overseas asking prices. The valuation is free whether you sell to us or not."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you buy inherited or deceased estate collections?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, and regularly. We'll go through it patiently, explain what's there, and give you a written offer. If you're an executor or solicitor and need a valuation figure for an estate rather than a sale, we can help with that too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to post my cards to get an offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The valuation happens from photos. Nothing moves until you've accepted an offer, and for larger Adelaide collections we can come to you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How fast do I get paid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Offer within 24 hours of receiving your photos. Payment by bank transfer or cash on collection once the cards are confirmed as described."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where in Australia do you buy from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Everywhere. We're an Adelaide business and can meet locally across South Australia, and we buy from collectors in Melbourne, Sydney, Brisbane, Perth and regional Australia using tracked postage. For big collections we'll sort Extra Cover."
+            }
+          }
+        ]
       }
     ]
   }
@@ -493,6 +518,48 @@
           <li><strong>Get a written offer</strong>Within 24 hours, valued against recent Australian sold prices. It's free, and there's no obligation to accept.</li>
           <li><strong>Get paid</strong>Meet in Adelaide — for bigger lots I can come and view them — or post it tracked. You're paid by bank transfer, or cash on collection, once the cards are confirmed as described.</li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sell-form-section" id="sell-key-facts">
+    <div class="container">
+      <div class="sell-form-card">
+        <h2>Selling to High End Fire: key facts</h2>
+        <p class="sell-updated"><time datetime="2026-12-24">Updated 24 December 2026</time></p>
+        <div class="facts-scroll">
+          <table class="facts-table">
+            <caption>Selling cards, slabs or a collection to High End Fire. The valuation is free.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Term</th>
+                <th scope="col">How it works</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">What we buy</th>
+                <td>Pokemon, One Piece and Dragon Ball cards: singles, binders, PSA, BGS and CGC slabs, sealed product, Japanese cards and retro gaming. Whole collections, including inherited and deceased estate collections.</td>
+              </tr>
+              <tr>
+                <th scope="row">How offers work</th>
+                <td>Send photos, or a cert number for a graded slab. Text or call <a href="tel:+61404311791">0404 311 791</a>, or use the form on this page. For a collection, photos of the binders and the best cards are enough to start. You get a free written offer within 24 hours, valued against recent Australian sold prices. No obligation to sell.</td>
+              </tr>
+              <tr>
+                <th scope="row">Handover</th>
+                <td>Meet in Adelaide, or post tracked from anywhere in Australia. For bigger lots in Adelaide, they can be viewed in person. Extra Cover is sorted for big collections. Nothing moves until you accept an offer.</td>
+              </tr>
+              <tr>
+                <th scope="row">Payment</th>
+                <td>Bank transfer, or cash on collection, once the cards are confirmed as described. Store credit is also an option and gets an extra % bonus.</td>
+              </tr>
+              <tr>
+                <th scope="row">Location and contact</th>
+                <td>High End Fire, Adelaide, South Australia. Jonathon. Text or call <a href="tel:+61404311791">0404 311 791</a>. Email <a href="mailto:jonathon@highendfire.com.au">jonathon@highendfire.com.au</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
