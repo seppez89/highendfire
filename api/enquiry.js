@@ -1,5 +1,5 @@
 // High End Fire — sell / trade-in and vendor-editing enquiry handler
-// POST /api/enquiry → emails the enquiry (with photos) via Brevo
+// POST /api/enquiry → emails the enquiry (with photos) via Brevo, with Resend fallback
 //
 // Replaces FormSubmit.co (8 Dec 2026): its server went down (Cloudflare 521)
 // and both forms failed on submit.
@@ -9,7 +9,7 @@
 // Photos are sent in parts by the page (Vercel caps a request at 4.5 MB), so one
 // submission can arrive as several emails: "(photos 2 of 3)".
 
-import { sendEmail } from './_mail.js';
+import { sendEmail, mailConfigured } from './_mail.js';
 
 const MAX_ATTACH_B64 = 4_300_000;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -19,7 +19,7 @@ export default async function handler(req, res) {
 
   const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'jonathon@highendfire.com.au';
   const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || 'High End Fire <jonathon@highendfire.com.au>';
-  if (!(process.env.BREVO_API_KEY || '').trim()) return res.status(500).json({ error: 'Email service not configured' });
+  if (!mailConfigured()) return res.status(500).json({ error: 'Email service not configured' });
 
   let body;
   try {
@@ -64,6 +64,18 @@ export default async function handler(req, res) {
     await sendEmail({ from: FROM_EMAIL, to: TO_EMAIL, replyTo: email, subject, html, attachments });
   } catch (err) {
     console.error('enquiry: send failed', err);
+    // Keep the enquiry in the function log so it can be recovered if every
+    // mail provider is down. Photos are named, not inlined — the payload is huge.
+    console.error('CAPTURED_ENQUIRY', JSON.stringify({
+      name,
+      email,
+      subject,
+      fields,
+      photoCount: attachments.length,
+      photoNames: attachments.map((a) => a.name),
+      part,
+      parts,
+    }));
     return res.status(502).json({ error: 'Email send failed' });
   }
 

@@ -319,9 +319,9 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Failed to fetch session: ' + session.error.message });
   }
 
-  if (!BREVO_API_KEY) {
+  if (!BREVO_API_KEY && !(process.env.RESEND_API_KEY || '').trim()) {
     // Webhook still succeeds (Stripe doesn't retry), but we log so it's visible in Vercel logs.
-    console.error('BREVO_API_KEY missing — order received but no email sent. Session:', session.id);
+    console.error('No email provider configured — order received but no email sent. Session:', session.id);
     return res.status(200).json({ received: true, warning: 'email service not configured' });
   }
 
