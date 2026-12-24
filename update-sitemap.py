@@ -30,6 +30,21 @@ def source_for(loc):
     return "index.html" if not path else path + ".html"
 
 
+def image_title_for(slug):
+    page = os.path.join(REPO, "products", slug + ".html")
+    if not os.path.exists(page):
+        return ""
+    html = open(page, encoding="utf-8").read()
+    m = re.search(r'<meta property="og:title" content="([^"]+)"', html)
+    if not m:
+        m = re.search(r"<title>(.*?)</title>", html)
+    if not m:
+        return ""
+    title = (m.group(1).replace("&amp;", "&").replace("&#x27;", "'")
+             .replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">"))
+    return (title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
 def gallery_for(slug):
     js = open(os.path.join(REPO, "js", "lightbox.js"), encoding="utf-8").read()
     m = re.search(r"'%s':\s*\[(.*?)\]" % re.escape(slug), js, re.S)
@@ -73,6 +88,17 @@ def main():
                 extra += f"    <image:image>\n      <image:loc>{url}</image:loc>\n    </image:image>\n"
             if extra:
                 block = block.replace("  </url>", extra + "  </url>")
+            title = image_title_for(loc.rsplit("/", 1)[1])
+            if title:
+                def add_title(im):
+                    chunk = im.group(0)
+                    if "<image:title>" in chunk:
+                        return re.sub(r"<image:title>.*?</image:title>",
+                                      f"<image:title>{title}</image:title>", chunk)
+                    return chunk.replace(
+                        "    </image:image>",
+                        f"      <image:title>{title}</image:title>\n    </image:image>")
+                block = re.sub(r"    <image:image>.*?</image:image>", add_title, block, flags=re.S)
         return block
 
     s = re.sub(r"  <url>.*?</url>\n", fix_url, s, flags=re.S)

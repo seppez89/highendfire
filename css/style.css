@@ -2954,6 +2954,22 @@ main > section:not(.hero):not(.page-hero)::before {
 }
 .product-stage .product-card__stock { top: 14px; right: 14px; }
 .product-stage__more { text-align: center; margin-top: 22px; }
+.product-photos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 1060px;
+  margin: 16px auto 0;
+}
+.product-photos img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #111;
+}
 @media (max-width: 860px) {
   .product-page { padding-top: 100px; }
   .product-stage .product-card,

@@ -152,7 +152,13 @@ def region(s, name, content, rel):
 def card(p):
     """A product card ready to drop into any page: asset paths made root-relative."""
     b = re.sub(r'(href|src)="(?!https?:|/|#|mailto:|tel:)', r'\1="/', p["block"])
-    return re.sub(r'data-product-image="(?!https?:|/)', 'data-product-image="/', b)
+    b = re.sub(r'data-product-image="(?!https?:|/)', 'data-product-image="/', b)
+    sc = bpp._content()
+    aka = bpp.aka_for(p["slug"], p, sc)
+    alias = bpp.search_alias_for(p["slug"], sc)
+    alt = bpp.image_alt_for(bpp.strip_tags(p["title"]), aka, alias, p.get("condition") or "",
+                            1, p["stock"] <= 0)
+    return bpp.set_img_alt(b, alt)
 
 
 def in_stock(p):

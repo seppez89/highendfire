@@ -399,11 +399,19 @@ YOUTUBE = "https://www.youtube.com/@HighEndFire"
 TIKTOK = "https://tiktok.com/@highendfire"
 INSTAGRAM = "https://instagram.com/highendfire_"
 
-# Another name a card goes by. Shown under its H1, and placed first in the
-# page title ("Bubble Mew: Mew ex 232 Paldean Fates Card for Sale") so a
-# search for the nickname hits the title. {slug: name}
+# Another name a card goes by. Shown in the H1, title, meta description,
+# image alt text and Product schema. Only add a nickname that is already in
+# the listing data (name or description). Do not invent collector slang.
+# {slug: name}
 AKA = {
     "mew-ex-232": "Bubble Mew",
+}
+
+# Search forms of a name that already appears in the listing, such as
+# dropping a possessive. Used in the title and meta when the official name
+# is longer. {slug: name}
+SEARCH_ALIAS = {
+    "tohoku-pikachu-088-sm-p": "Tohoku Pikachu",
 }
 
 # ---------------------------------------------------------------------------
