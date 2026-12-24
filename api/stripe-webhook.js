@@ -338,6 +338,7 @@ export default async function handler(req, res) {
       text: seller.text,
       replyTo: buyerEmail || undefined,
       apiKey: BREVO_API_KEY,
+      ownerInboxFallback: true,
     }).catch((e) => ({ error: 'seller: ' + e.message })),
   ];
 

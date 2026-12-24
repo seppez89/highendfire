@@ -61,7 +61,7 @@ export default async function handler(req, res) {
 <p style="margin:12px 0 0;color:#666">${attachments.length} photo(s) attached${parts > 1 ? `, part ${part} of ${parts}` : ''}.</p></div>`;
 
   try {
-    await sendEmail({ from: FROM_EMAIL, to: TO_EMAIL, replyTo: email, subject, html, attachments });
+    await sendEmail({ from: FROM_EMAIL, to: TO_EMAIL, replyTo: email, subject, html, attachments, ownerInboxFallback: true });
   } catch (err) {
     console.error('enquiry: send failed', err);
     // Keep the enquiry in the function log so it can be recovered if every

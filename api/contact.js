@@ -54,6 +54,7 @@ export default async function handler(req, res) {
         replyTo: email,
         subject: subjectLine,
         html,
+        ownerInboxFallback: true,
       });
     } catch (sendErr) {
       console.error('Contact send error:', sendErr);

@@ -128,7 +128,7 @@ async function postResend(key, payload) {
   try { return JSON.parse(body); } catch { return {}; }
 }
 
-async function sendViaResend({ to, from, subject, html, text, replyTo, attachments }) {
+async function sendViaResend({ to, from, subject, html, text, replyTo, attachments, ownerInboxFallback }) {
   const key = (process.env.RESEND_API_KEY || '').trim();
   if (!key) throw new Error('RESEND_API_KEY not configured');
 
@@ -153,10 +153,20 @@ async function sendViaResend({ to, from, subject, html, text, replyTo, attachmen
   try {
     return await postResend(key, payload);
   } catch (err) {
-    // If a custom From is rejected, retry once with Resend's shared sender so
-    // the enquiry still reaches Jonathon.
-    if (preferredFrom !== RESEND_FALLBACK_FROM && /Resend 4\d\d/.test(String(err.message))) {
-      console.error('Resend rejected From, retrying with onboarding@resend.dev:', err.message);
+    const msg = String(err.message || err);
+    // Unverified Resend accounts can only deliver to the account owner's inbox.
+    // The error names that address; use it so the enquiry still reaches Jonathon.
+    const own = msg.match(/own email address \(([^)]+)\)/i);
+    const ownEmail = own && own[1] ? own[1].trim() : '';
+    // Only shop-bound mail is redirected. A customer autoresponse must not land
+    // in Jonathon's inbox just because Resend refused the customer's address.
+    if (ownerInboxFallback && ownEmail && !recipients.some((addr) => addr.toLowerCase() === ownEmail.toLowerCase())) {
+      console.error('Resend test mode: delivering to account inbox', ownEmail);
+      return postResend(key, { ...payload, to: [ownEmail] });
+    }
+    // If a custom From is rejected, retry once with Resend's shared sender.
+    if (preferredFrom !== RESEND_FALLBACK_FROM && /Resend 4\d\d/.test(msg)) {
+      console.error('Resend rejected From, retrying with onboarding@resend.dev:', msg);
       return postResend(key, { ...payload, from: RESEND_FALLBACK_FROM });
     }
     throw err;
