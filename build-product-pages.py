@@ -344,6 +344,25 @@ def related_for(p, products, n=4):
             '\n          </div>\n        </aside>\n')
 
 
+# Ranking vintage product pages that should point back to the collection.
+VINTAGE_COLLECTION_SLUGS = {
+    "mewtwo-10-base-set",
+    "gyarados-6-base-set",
+    "vaporeon-12-jungle",
+    "dragonite-fossil-holo",
+    "mewtwo-12-delta-species-raw",
+    "dragonite-149-gb-promo-jp",
+}
+
+
+def vintage_collection_link(p):
+    """Contextual link back to the vintage collection, for ranking product pages."""
+    if p["slug"] not in VINTAGE_COLLECTION_SLUGS and "vintage" not in p["tags"]:
+        return ""
+    return ('        <p class="product-page__vintage">Browse '
+            '<a href="/vintage-pokemon-cards">more vintage Pokemon cards</a>.</p>\n')
+
+
 def short_figure(vid, title, buy=None):
     """One YouTube Short as a click-to-play facade: YouTube's thumbnail and a
     play button. js/main.js swaps in the nocookie player on click."""
@@ -714,7 +733,7 @@ PAGE = """<!DOCTYPE html>
         <div class="product-stage">
 {block}        </div>
 {gallery_btn}{gallery_photos}{info}
-{seen_on}{related}
+{seen_on}{related}{vintage_link}
         <p class="product-page__back">
           <a href="{section_url}" class="btn btn--outline btn--sm">&larr; Back to all {section_label}</a>
         </p>
@@ -950,6 +969,7 @@ def build():
             seen_on=seen_on_block(slug, sc),
             firstdibs=firstdibs_block("firstdibs-product-" + slug),
             related=related_for(p, products),
+            vintage_link=vintage_collection_link(p),
             info=info_block(p, sc, section_label, price_hidden),
             gallery_btn=(
                 '        <p class="product-stage__more"><button type="button" class="btn btn--outline btn--sm" '
