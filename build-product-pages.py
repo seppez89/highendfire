@@ -192,32 +192,92 @@ def nickname_body(name, aka):
     return re.sub(r"\s+", " ", body).strip()
 
 
-def title_tag_for(name, aka=None, limit=TITLE_LIMIT):
+def aka_for(slug, product, sc):
+    """Nickname from the AKA map, or from listing copy such as
+    'The one they call Bubble Mew'. Never invents a name."""
+    mapped = (getattr(sc, "AKA", {}) or {}).get(slug)
+    if mapped:
+        return mapped
+    desc = strip_tags((product or {}).get("desc") or "")
+    m = re.search(r"\bthey call ([A-Z][\w' -]{1,40}?)(?:[.,]|$)", desc)
+    if not m:
+        return None
+    nick = m.group(1).strip()
+    hay = (strip_tags((product or {}).get("name") or "") + " " + desc).lower()
+    if nick.lower() not in hay:
+        return None
+    return nick
+
+
+def search_alias_for(slug, sc):
+    return (getattr(sc, "SEARCH_ALIAS", {}) or {}).get(slug)
+
+
+def seo_display_name(name, aka=None, alias=None):
+    """Visible product name for titles, H1, schema and image alt text."""
+    clean = strip_hash(name)
+    if aka:
+        body = nickname_body(name, aka)
+        aka_words = aka.split()
+        body_words = body.split()
+        if (body_words and aka_words
+                and body_words[0].lower() == aka_words[-1].lower()):
+            rest = " ".join(body_words[1:]).strip()
+            return (aka + (" " + rest if rest else "")).strip()
+        if aka.lower() in body.lower():
+            return body
+        return f"{aka} {body}".strip()
+    if alias and alias.lower() not in clean.lower():
+        stripped = re.sub(r"^[\w]+'s\s+", "", clean)
+        if stripped != clean:
+            return (alias + " " + re.sub(r"^" + re.escape(alias.split()[-1]) + r"\s+",
+                                         "", stripped, flags=re.I)).strip()
+        return f"{alias} {clean}".strip()
+    return clean
+
+
+def title_tag_for(name, aka=None, limit=TITLE_LIMIT, alias=None):
     """Search title. A nickname leads when the card has one, then the card,
     set and number, with no stray #. Stay near Google's ~60 character width.
 
     Nickname form, from the catalogue name "Mew ex #232 Pokemon Paldean Fates"
     and AKA "Bubble Mew":
-    "Bubble Mew: Mew ex 232 Paldean Fates Card for Sale"
+    "Bubble Mew ex 232 Paldean Fates"
     """
-    clean = strip_hash(name)
-    if aka:
-        body = nickname_body(name, aka)
-        lead = f"{aka}: "
-        suffix = " Card for Sale"
-        full = lead + body + suffix
-        if len(full) <= limit:
-            return full
-        room = limit - len(lead) - len(suffix)
-        if room >= 12:
-            short = _trim_title(body, room)
-            if short:
-                return lead + short + suffix
-        return _trim_title(lead + body, limit)
-    branded = f"{clean} | High End Fire"
+    display = seo_display_name(name, aka, alias)
+    if "pokemon" not in display.lower() and "Base Set" in display:
+        display = display.replace("Base Set", "Pokemon Base Set", 1)
+    if aka or alias:
+        if len(display) <= limit:
+            return display
+        return _trim_title(display, limit)
+    branded = f"{display} | High End Fire"
     if len(branded) <= limit:
         return branded
-    return _fit_name(clean, limit)
+    return _fit_name(display, limit)
+
+
+def image_alt_for(name, aka=None, alias=None, condition="", view=1, sold=False):
+    """Descriptive alt text built only from listing data."""
+    display = seo_display_name(name, aka, alias)
+    if "pokemon" not in display.lower() and "Base Set" in display:
+        display = display.replace("Base Set", "Pokemon Base Set", 1)
+    bits = [display]
+    if condition:
+        bits.append(condition.replace("—", "-").replace("–", "-").title()
+                    .replace("Psa", "PSA").replace("Nm", "NM").replace("Lp", "LP"))
+    if view > 1:
+        bits.append(f"photo {view}")
+    if sold:
+        bits.append("sold")
+    return ", ".join(bits)
+
+
+def set_img_alt(block, alt):
+    return re.sub(
+        r'(<img\b[^>]*\balt=")[^"]*(")',
+        lambda m: m.group(1) + html.escape(alt, quote=True) + m.group(2),
+        block, count=1)
 
 
 def _fit_name(clean, limit):
@@ -270,9 +330,11 @@ def related_for(p, products, n=4):
         name = html.escape(strip_tags(q["title"]))
         priced = not q["enquiry"] and q["price"] <= ENQUIRY_THRESHOLD
         price = f'${q["price"]:,} AUD' if priced else "Enquire for price"
+        alt = image_alt_for(strip_tags(q["title"]), condition=q.get("condition") or "",
+                            sold=q["stock"] <= 0)
         tiles.append(
             f'          <a class="related__item" href="/products/{q["slug"]}">\n'
-            f'            <img src="{thumb_of(q)}" alt="{html.escape(q["alt"], quote=True)}" width="390" height="390" loading="lazy">\n'
+            f'            <img src="{thumb_of(q)}" alt="{html.escape(alt, quote=True)}" width="390" height="390" loading="lazy">\n'
             f'            <span class="related__name">{name}</span>\n'
             f'            <span class="related__price">{price}</span>\n'
             f'          </a>')
@@ -280,6 +342,34 @@ def related_for(p, products, n=4):
             '          <h2 class="related__title" id="relatedTitle">More like this</h2>\n'
             '          <div class="related__grid">\n' + "\n".join(tiles) +
             '\n          </div>\n        </aside>\n')
+
+
+# Ranking vintage product pages that should point back to the collection.
+VINTAGE_COLLECTION_SLUGS = {
+    "mewtwo-10-base-set",
+    "gyarados-6-base-set",
+    "vaporeon-12-jungle",
+    "dragonite-fossil-holo",
+    "mewtwo-12-delta-species-raw",
+    "dragonite-149-gb-promo-jp",
+}
+
+
+def rail_link(p):
+    """The slabs on /slab-rail can be turned over there, so say so on their own page."""
+    hit = next((i for i, slug, *_ in _content().RAIL if slug == p["slug"]), None)
+    if not hit:
+        return ""
+    return ('        <p class="product-page__vintage">Want to see the back? '
+            f'<a href="/slab-rail#{hit}">Turn this slab over in 3D</a>.</p>\n')
+
+
+def vintage_collection_link(p):
+    """Contextual link back to the vintage collection, for ranking product pages."""
+    if p["slug"] not in VINTAGE_COLLECTION_SLUGS and "vintage" not in p["tags"]:
+        return ""
+    return ('        <p class="product-page__vintage">Browse '
+            '<a href="/vintage-pokemon-cards">more vintage Pokemon cards</a>.</p>\n')
 
 
 def short_figure(vid, title, buy=None):
@@ -385,6 +475,146 @@ def condition_note(p, sc):
     return sc.CONDITION_NOTES[""], True
 
 
+def store_ld():
+    """Compact Store / LocalBusiness node. City only, matching the homepage."""
+    return {
+        "@context": "https://schema.org",
+        "@type": ["Store", "LocalBusiness"],
+        "@id": f"{SITE}/#store",
+        "name": "High End Fire Collectables",
+        "alternateName": "High End Fire",
+        "url": SITE,
+        "image": f"{SITE}/images/logo-dark.png",
+        "telephone": "+61404311791",
+        "email": "jonathon@highendfire.com.au",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Adelaide",
+            "addressRegion": "SA",
+            "addressCountry": "AU",
+        },
+        "areaServed": [
+            {"@type": "City", "name": "Adelaide"},
+            {"@type": "Country", "name": "Australia"},
+        ],
+        "priceRange": "$$$$",
+        "currenciesAccepted": "AUD",
+    }
+
+
+def _plain_name(p):
+    return strip_tags(p.get("title") or p["name"])
+
+
+def sealed_kind(p):
+    n = (_plain_name(p) + " " + p["name"]).lower()
+    if "elite trainer" in n or re.search(r"\betb\b", n):
+        return "etb"
+    if "deck build" in n:
+        return "deck-build"
+    if "starter" in n:
+        return "starter"
+    if "bundle" in n:
+        return "bundle"
+    if "booster box" in n or "display" in n:
+        return "booster-box"
+    if "sealed box" in n:
+        return "sealed-box"
+    return "sealed"
+
+
+def who_suits_paragraphs(p, sc):
+    """Factual buyer notes from the listing itself. No invented stock,
+    ratings, pickup promises or investment claims."""
+    sealed = "sealed" in p["tags"] or "SEALED" in (p["condition"] or "").upper()
+    graded = "graded" in p["tags"] or bool(re.search(r"\bPSA\s*\d+", (p["condition"] or "") + " " + p["name"], re.I))
+    japanese = "japanese" in p["tags"]
+    vintage = "vintage" in p["tags"]
+    game = {"pokemon": "Pokemon", "dragonball": "Dragon Ball Fusion World",
+            "onepiece": "One Piece Card Game"}.get(p["section"], "Pokemon")
+    paras = []
+
+    if p["stock"] <= 0:
+        paras.append("This listing has sold. The sold archive keeps the price it was listed at. "
+                     "If you want something similar, send an enquiry and I will keep an eye out.")
+        paras.append(sc.WHO_SHIPS)
+        return paras
+
+    set_bit = ""
+    if p.get("set") in sc.SETS:
+        set_bit = " It is from " + sc.SETS[p["set"]][0] + "."
+
+    if sealed:
+        kind = sealed_kind(p)
+        lang = " Japanese" if japanese else ""
+        if kind == "etb":
+            paras.append("This is a factory sealed" + lang + " Elite Trainer Box." + set_bit +
+                         " The listing description names what is inside. It suits someone who wants "
+                         "to open packs and use the accessories that come with the box.")
+        elif kind == "bundle":
+            paras.append("This is a factory sealed" + lang + " booster bundle." + set_bit +
+                         " It is a smaller sealed option than a full booster box. It suits a first "
+                         "time buyer, a gift, or someone who wants to open a few packs.")
+        elif kind == "starter":
+            paras.append("This is a factory sealed" + lang + " starter set bundle." + set_bit +
+                         " It suits someone who wants ready to play decks from one sealed purchase.")
+        elif kind == "deck-build":
+            paras.append("This is a factory sealed" + lang + " deck build box." + set_bit +
+                         " It suits someone putting a deck together from one sealed purchase.")
+        elif kind == "booster-box":
+            paras.append("This is a factory sealed" + lang + " booster box." + set_bit +
+                         " It suits someone who wants to open the packs, and it also suits someone "
+                         "who wants to keep the box sealed and unopened.")
+        elif kind == "sealed-box":
+            paras.append("This is a factory sealed" + lang + " box." + set_bit +
+                         " It suits someone who wants to open the packs, and it also suits someone "
+                         "who wants to keep the box sealed and unopened.")
+        else:
+            paras.append("This is factory sealed" + lang + " product." + set_bit +
+                         " It suits someone who wants to open it, or someone who wants to keep it sealed.")
+        paras.append(sc.WHO_GIFT_SEALED)
+        paras.append(sc.WHO_NO_ADVICE)
+    elif graded:
+        grade = re.search(r"PSA\s*(\d+)", (p["condition"] or "") + " " + p["name"], re.I)
+        grade_txt = (" PSA " + grade.group(1)) if grade else ""
+        paras.append("This is a" + grade_txt + " graded " + game + " card, sealed in its PSA case." +
+                     set_bit + " It suits a graded card collector who wants the grade and "
+                     "certification number on the label.")
+        if p["enquiry"] or p["price"] > ENQUIRY_THRESHOLD:
+            paras.append("This piece is sold by enquiry. Ask for more photos or a video, then "
+                         "payment and delivery are arranged with you directly.")
+        paras.append(sc.WHO_NO_ADVICE)
+    else:
+        bits = ["This is a raw " + game + " single."]
+        if vintage:
+            bits.append("It is a vintage card from the 1996 to 2003 era.")
+        if japanese:
+            bits.append("It is a Japanese printing.")
+        if set_bit:
+            bits.append(set_bit.strip())
+        if p["condition"]:
+            cond = p["condition"].replace("–", " ").replace("—", " ").replace("-", " ")
+            bits.append("The listed condition is " + cond.title().replace("Nm", "NM").replace("Lp", "LP") + ".")
+        bits.append("It suits a collector who wants this card in the condition shown in the photos.")
+        paras.append(" ".join(bits))
+        paras.append(sc.WHO_PHOTOS)
+        if p["enquiry"] or p["price"] > ENQUIRY_THRESHOLD:
+            paras.append("This piece is sold by enquiry. Ask for more photos or a video, then "
+                         "payment and delivery are arranged with you directly.")
+
+    paras.append(sc.WHO_SHIPS)
+    return paras
+
+
+def who_suits_html(p, sc):
+    paras = who_suits_paragraphs(p, sc)
+    body = "\n".join(f"            <p>{html.escape(t)}</p>" for t in paras)
+    return ('          <div class="product-info__block product-info__block--wide">\n'
+            '            <h2 class="product-info__title">Who this suits</h2>\n'
+            f'{body}\n'
+            '          </div>\n')
+
+
 def info_block(p, sc, section_label, price_hidden):
     """Everything under the stage: details table, condition, the set, how
     buying works. Built only from the card's own data and site_content.py."""
@@ -456,7 +686,7 @@ def info_block(p, sc, section_label, price_hidden):
           <div class="product-info__block">
             <h2 class="product-info__title">Condition</h2>
 {cond}          </div>
-{about}          <div class="product-info__block product-info__block--wide">
+{about}{who_suits_html(p, sc)}          <div class="product-info__block product-info__block--wide">
             <h2 class="product-info__title">Buying from High End Fire</h2>
             <dl class="spec">
 {buy}
@@ -474,7 +704,7 @@ PAGE = """<!DOCTYPE html>
   <title>{title_tag}</title>
   <meta name="description" content="{meta_desc}">
   <link rel="canonical" href="{url}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#e05c2a">
 
   <meta property="og:type" content="product">
@@ -503,6 +733,9 @@ PAGE = """<!DOCTYPE html>
   <script type="application/ld+json">
   {crumb_ld}
   </script>
+  <script type="application/ld+json">
+  {store_ld}
+  </script>
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/js/source-tracking.js"></script>
@@ -518,8 +751,8 @@ PAGE = """<!DOCTYPE html>
         </nav>
         <div class="product-stage">
 {block}        </div>
-{gallery_btn}{info}
-{seen_on}{related}
+{gallery_btn}{gallery_photos}{info}
+{seen_on}{related}{vintage_link}
         <p class="product-page__back">
           <a href="{section_url}" class="btn btn--outline btn--sm">&larr; Back to all {section_label}</a>
         </p>
@@ -584,21 +817,39 @@ def build():
         else:
             print(f"  ! {slug}: card doesn't end the usual way; no contact block added", file=sys.stderr)
 
-        # Another name the card goes by (site_content.py AKA), under the H1.
-        aka = sc.AKA.get(slug)
-        if aka:
-            block = block.replace('</h1>', f' <span class="product-card__aka">&lsquo;{html.escape(aka)}&rsquo;</span></h1>', 1)
+        # Nickname from the listing data, used in the H1, title, meta and alt.
+        aka = aka_for(slug, p, sc)
+        alias = search_alias_for(slug, sc)
+        title_plain = strip_tags(p["title"])
+        seo_heading = seo_display_name(title_plain, aka, alias)
+        block = re.sub(
+            r'<h1 class="product-card__name">.*?</h1>',
+            f'<h1 class="product-card__name">{html.escape(seo_heading)}</h1>',
+            block, count=1, flags=re.S)
+        if aka and aka.lower() not in seo_heading.lower():
+            block = block.replace(
+                '</h1>',
+                f' <span class="product-card__aka">&lsquo;{html.escape(aka)}&rsquo;</span></h1>',
+                1)
 
         # No photo of our own yet: the card shows a text tile, so there is no
         # gallery to open even if lightbox.js lists stock images for it.
         tile = "product-card__image--tile" in block
 
         imgs = gallery_for(slug) or [p["image"]]
-        title_plain = strip_tags(p["title"])
-        seo_title = title_tag_for(title_plain, aka)
+        sold = p["stock"] <= 0
+        main_alt = image_alt_for(title_plain, aka, alias, p["condition"], 1, sold)
+        if not tile:
+            block = set_img_alt(block, main_alt)
+        seo_title = title_tag_for(title_plain, aka, alias=alias)
+        if (p["section"] == "pokemon" and "pokemon" not in seo_title.lower()
+                and len(seo_title) + 8 <= TITLE_LIMIT + 5):
+            seo_title = seo_title.replace("Base Set", "Pokemon Base Set", 1) if "Base Set" in seo_title else seo_title
         # Description leads with the card (nickname first), not the brand
         # suffix the title adds when there is room.
-        desc_name = f"{aka}: {nickname_body(title_plain, aka)}" if aka else strip_hash(title_plain)
+        desc_name = seo_heading
+        if "pokemon" not in desc_name.lower() and "Base Set" in desc_name:
+            desc_name = desc_name.replace("Base Set", "Pokemon Base Set", 1)
         desc_plain = strip_tags(p["desc"])
         url = f"{SITE}/products/{slug}"
 
@@ -609,6 +860,7 @@ def build():
         japan_sourced = slug in sc.SEALED_JAPAN_SLUGS
         if p["stock"] <= 0:
             availability = "Sold out"
+            block = block.replace(">Unavailable<", ">Sold<")
         elif hidden_price:
             availability = "Available by enquiry"
         elif sealed_listing and japan_sourced:
@@ -693,11 +945,17 @@ def build():
                 "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
             },
         }
+        suits = " ".join(who_suits_paragraphs(p, sc))
+        schema_desc = desc_plain
+        if aka and aka.lower() not in schema_desc.lower():
+            schema_desc = f"{seo_heading}. {schema_desc}".strip()
+        elif seo_heading.lower() not in schema_desc.lower():
+            schema_desc = f"{seo_heading}. {schema_desc}".strip()
         product_ld = {
             "@context": "https://schema.org",
             "@type": "Product",
-            "name": p["name"],
-            "description": desc_plain,
+            "name": seo_heading,
+            "description": (schema_desc + " " + suits).strip(),
             "image": [f"{SITE}/{i}" for i in imgs],
             "brand": {"@type": "Brand", "name": BRAND_BY_SECTION.get(section, "Pokemon")},
             "category": f"{section_label} Trading Cards",
@@ -728,27 +986,42 @@ def build():
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
                 {"@type": "ListItem", "position": 2, "name": section_label,
                  "item": SITE + SECTION_URL.get(section, "/shop")},
-                {"@type": "ListItem", "position": 3, "name": title_plain, "item": url},
+                {"@type": "ListItem", "position": 3, "name": seo_heading, "item": url},
             ],
         }
+
+        gallery_photos = ""
+        if len(imgs) > 1 and not tile:
+            figures = []
+            for i, rel in enumerate(imgs, 1):
+                alt = image_alt_for(title_plain, aka, alias, p["condition"], i, sold)
+                figures.append(
+                    f'          <img src="/{rel.lstrip("/")}" alt="{html.escape(alt, quote=True)}" '
+                    f'width="390" height="390" loading="lazy">')
+            gallery_photos = (
+                '        <div class="product-photos" aria-label="Product photos">\n'
+                + "\n".join(figures) + "\n        </div>\n")
 
         page = PAGE.format(
             title_tag=html.escape(seo_title),
             seen_on=seen_on_block(slug, sc),
             firstdibs=firstdibs_block("firstdibs-product-" + slug),
             related=related_for(p, products),
+            vintage_link=rail_link(p) + vintage_collection_link(p),
             info=info_block(p, sc, section_label, price_hidden),
             gallery_btn=(
                 '        <p class="product-stage__more"><button type="button" class="btn btn--outline btn--sm" '
                 f'data-open-gallery>View all {len(imgs)} photos</button></p>\n' if len(imgs) > 1 and not tile else ""),
+            gallery_photos=gallery_photos,
             og_title=html.escape(seo_title, quote=True),
             meta_desc=html.escape(meta_desc, quote=True),
             url=url, site=SITE, image=p["image"], price_meta=price_meta,
             product_ld=json.dumps(product_ld, indent=2, ensure_ascii=False).replace("\n", "\n  "),
             crumb_ld=json.dumps(crumb_ld, indent=2, ensure_ascii=False).replace("\n", "\n  "),
+            store_ld=json.dumps(store_ld(), indent=2, ensure_ascii=False).replace("\n", "\n  "),
             header=header, footer=footer, block=block,
             section=section, section_label=section_label,
-            section_url=SECTION_URL.get(section, "/shop"), title_plain=html.escape(title_plain),
+            section_url=SECTION_URL.get(section, "/shop"), title_plain=html.escape(seo_heading),
         )
         path = os.path.join(OUTDIR, f"{slug}.html")
         with open(path, "w", encoding="utf-8") as f:

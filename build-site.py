@@ -11,6 +11,9 @@ are authored; this script copies them out to:
   - <category>.html         one page per entry in CATEGORIES, plus sold.html
   - products/<slug>.html    via build-product-pages.py
   - videos.html             the YouTube Shorts (site_content.py SHORTS)
+  - slab-rail.html          the plain list of slabs on the rail (RAIL), plus the
+                            doorway to it on the homepage and the button on
+                            /graded-cards
   - sitemap.xml             the shop + category + videos URLs
   - the other hand-written pages (sell, firelist, legal, blog ...): their
     menu, the contact bar at the top of the header, the First dibs signup
@@ -51,34 +54,34 @@ FEATURED_COUNT = 8
 # block of shop.html it sits in) and its data-tags attribute.
 CATEGORIES = [
     dict(slug="pokemon-cards", chip="Pokemon", tile="Pokemon Cards",
-         title="Rare Pokemon Cards for Sale Australia | High End Fire",
+         title="Rare Pokemon Cards for Sale Adelaide | High End Fire",
          h1='RARE <span class="gradient-text">POKEMON</span> CARDS',
          desc="Rare Pokemon cards for sale in Australia: vintage WOTC holos, Japanese exclusives, modern chase cards and sealed boxes. $10 tracked shipping.",
          intro="Vintage WOTC holos, Japanese exclusives, modern chase cards and sealed booster boxes. Each piece is hand-picked by a collector in Adelaide and ships tracked for $10 Australia-wide.",
          match=lambda p: p["section"] == "pokemon"),
     dict(slug="sealed-pokemon", chip="Sealed", tile="Sealed Boxes",
-         title="Sealed Pokemon Booster Boxes Australia | High End Fire",
+         title="Pokemon Booster Boxes Adelaide | Sealed Pokemon Australia",
          h1='SEALED <span class="gradient-text">BOOSTER BOXES</span>',
          desc="Factory-sealed Pokemon booster boxes, Elite Trainer Boxes and bundles, English and Japanese. Sourced to order and shipped tracked for $10 Australia-wide.",
-         intro="Factory-sealed English and Japanese booster boxes, Elite Trainer Boxes and bundles. Sourced to order and shipped tracked for $10 anywhere in Australia.",
+         intro="Factory-sealed English and Japanese booster boxes, Elite Trainer Boxes and bundles. Sourced to order and shipped tracked for $10 anywhere in Australia. Worldwide delivery from $50 AUD.",
          match=lambda p: p["section"] == "pokemon" and "sealed" in p["tags"]),
     dict(slug="graded-cards", chip="Graded", tile="PSA Graded",
-         title="PSA Graded Pokemon Cards Australia | High End Fire",
-         h1='PSA <span class="gradient-text">GRADED</span> CARDS',
-         desc="PSA graded Pokemon, Dragon Ball and One Piece cards for sale in Australia. Slabs with cert numbers, more photos or video on request.",
-         intro="PSA slabs across Pokemon, Dragon Ball and One Piece. The top-end pieces are sold by enquiry, so you can ask for more photos or a video before you commit.",
+         title="PSA Graded Cards Australia | PSA 10 Slabs | High End Fire",
+         h1='PSA GRADED POKEMON CARDS <span class="gradient-text">FOR SALE</span> IN AUSTRALIA',
+         desc="PSA graded Pokemon, One Piece and Dragon Ball cards from Adelaide. Every slab photographed, tracked shipping across Australia. We also buy PSA slabs.",
+         intro="PSA graded Pokemon cards for sale in Australia, plus Dragon Ball and One Piece slabs. Every slab is photographed. The top-end pieces are sold by enquiry, so you can ask for more photos or a video before you commit. Every slab carries a certification number on its label, which you can look up on PSA's website to confirm the card and grade, and Australian orders ship tracked for $10 AUD.",
          match=lambda p: "graded" in p["tags"]),
     dict(slug="japanese-pokemon-cards", chip="Japanese", tile="Japanese",
-         title="Japanese Pokemon Cards Australia | High End Fire",
+         title="Japanese Pokemon Cards Adelaide | High End Fire",
          h1='JAPANESE <span class="gradient-text">POKEMON</span> CARDS',
          desc="Japanese Pokemon cards and sealed booster boxes for sale in Australia: special art rares, promos, old-back vintage and Japan-only sets.",
-         intro="Special art rares, promos, old-back vintage and sealed boxes from Japanese sets, including releases that never came out in English.",
+         intro="Special art rares, promos, old-back vintage and sealed boxes from Japanese sets, including releases that never came out in English. Many collectors rate Japanese print quality highly, and Australian orders ship tracked for $10 AUD.",
          match=lambda p: p["section"] == "pokemon" and "japanese" in p["tags"]),
     dict(slug="vintage-pokemon-cards", chip="Vintage", tile="Vintage WOTC",
-         title="Vintage Pokemon Cards Australia (WOTC Era) | High End Fire",
-         h1='VINTAGE <span class="gradient-text">POKEMON</span> CARDS',
-         desc="Vintage Pokemon cards for sale in Australia: Base Set, Jungle, Fossil, Team Rocket and Neo holos, plus Japanese old-back cards from 1996 to 2003.",
-         intro="Base Set, Jungle, Fossil, Team Rocket and Neo-era holos, plus Japanese old-back cards. The original run, from 1996 to 2003.",
+         title="Vintage & Old Pokemon Cards Australia | High End Fire",
+         h1='VINTAGE AND OLD <span class="gradient-text">POKEMON</span> CARDS',
+         desc="Old Pokemon cards for sale in Australia: Base Set, Jungle, Fossil and Neo holos from 1996 to 2003, plus Japanese old-back cards. Each single photographed.",
+         intro="Old Pokemon cards from Base Set, Jungle, Fossil, Team Rocket and the Neo era, plus Japanese old-back cards. The original run, from 1996 to 2003. These cards are over twenty years old, so condition varies and drives the price, and Australian orders ship tracked for $10 AUD.",
          match=lambda p: p["section"] == "pokemon" and "vintage" in p["tags"]),
     dict(slug="dragon-ball-cards", chip="Dragon Ball", tile="Dragon Ball",
          title="Dragon Ball Fusion World Cards Australia | High End Fire",
@@ -113,6 +116,7 @@ CHROME_SYNC = {"sell.html": "sell", "sell-psa-slabs-adelaide.html": "sell-psa-sl
                "vendor-editing.html": "vendor-editing", "legal.html": "legal",
                "privacy.html": "privacy", "refund.html": "refund", "terms.html": "terms",
                "success.html": "success", "sell-thanks.html": "sell-thanks",
+               "about.html": "about", "facts.html": "facts",
                "blog/index.html": "blog",
                "blog/japanese-vs-english-pokemon-cards.html": "blog-japanese-vs-english",
                "blog/pokemon-30th-anniversary.html": "blog-30th-anniversary",
@@ -120,7 +124,7 @@ CHROME_SYNC = {"sell.html": "sell", "sell-psa-slabs-adelaide.html": "sell-psa-sl
 
 # Hand-written pages whose menu links are kept in step with the master header.
 NAV_SYNC = ["sell.html", "sell-psa-slabs-adelaide.html", "firelist.html", "vendor-editing.html", "legal.html",
-            "privacy.html", "refund.html", "terms.html", "blog/index.html",
+            "privacy.html", "refund.html", "terms.html", "about.html", "facts.html", "blog/index.html",
             "blog/japanese-vs-english-pokemon-cards.html",
             "blog/pokemon-30th-anniversary.html",
             "blog/romance-dawn-blue-bottom-why-it-moved.html"]
@@ -151,7 +155,13 @@ def region(s, name, content, rel):
 def card(p):
     """A product card ready to drop into any page: asset paths made root-relative."""
     b = re.sub(r'(href|src)="(?!https?:|/|#|mailto:|tel:)', r'\1="/', p["block"])
-    return re.sub(r'data-product-image="(?!https?:|/)', 'data-product-image="/', b)
+    b = re.sub(r'data-product-image="(?!https?:|/)', 'data-product-image="/', b)
+    sc = bpp._content()
+    aka = bpp.aka_for(p["slug"], p, sc)
+    alias = bpp.search_alias_for(p["slug"], sc)
+    alt = bpp.image_alt_for(bpp.strip_tags(p["title"]), aka, alias, p.get("condition") or "",
+                            1, p["stock"] <= 0)
+    return bpp.set_img_alt(b, alt)
 
 
 def in_stock(p):
@@ -216,8 +226,96 @@ def list_ld(name, url, crumbs, items):
                                 "url": f"{SITE}/products/{p['slug']}", "name": p["name"]}
                                for i, p in enumerate(items)]}
     dump = lambda d: json.dumps(d, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    store = bpp.store_ld()
     return ('  <script type="application/ld+json">\n  %s\n  </script>\n'
-            '  <script type="application/ld+json">\n  %s\n  </script>' % (dump(crumb), dump(lst)))
+            '  <script type="application/ld+json">\n  %s\n  </script>\n'
+            '  <script type="application/ld+json">\n  %s\n  </script>' % (dump(crumb), dump(lst), dump(store)))
+
+
+def faq_ld_script(slug):
+    """Visible FAQ is injected separately. This is only the JSON-LD script tag."""
+    block = faq_ld(slug)
+    return block + ("\n" if block else "")
+
+
+def faq_ld(slug):
+    """FAQPage JSON-LD for a category, or empty if that page has no FAQ."""
+    faqs = bpp._content().CATEGORY_FAQS.get(slug) if hasattr(bpp._content(), "CATEGORY_FAQS") else None
+    if not faqs:
+        return ""
+    plain = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t))
+    data = {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+                           for q, a in faqs]}
+    dump = json.dumps(data, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    return '  <script type="application/ld+json">\n  %s\n  </script>' % dump
+
+
+def vintage_graph_ld(cat, items):
+    """One connected @graph for /vintage-pokemon-cards only."""
+    url = f"{SITE}/{cat['slug']}"
+    page_id, crumb_id = url + "#webpage", url + "#breadcrumb"
+    list_id, faq_id = url + "#itemlist", url + "#faq"
+    store = bpp.store_ld()
+    store.pop("@context", None)
+    crumbs = [("Home", "/"), ("Shop", "/shop"), (cat["tile"], "/" + cat["slug"])]
+    faqs = bpp._content().CATEGORY_FAQS.get(cat["slug"], [])
+    plain = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t))
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            store,
+            {
+                "@type": "WebPage",
+                "@id": page_id,
+                "url": url,
+                "name": cat["title"],
+                "description": cat["desc"],
+                "inLanguage": "en-AU",
+                "dateModified": "2026-12-27",
+                "isPartOf": {"@id": f"{SITE}/#website"},
+                "about": {"@id": f"{SITE}/#store"},
+                "publisher": {"@id": f"{SITE}/#store"},
+                "breadcrumb": {"@id": crumb_id},
+                "mainEntity": {"@id": list_id},
+                "hasPart": {"@id": faq_id},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": crumb_id,
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u}
+                    for i, (n, u) in enumerate(crumbs)
+                ],
+            },
+            {
+                "@type": "ItemList",
+                "@id": list_id,
+                "name": cat["tile"],
+                "url": url,
+                "numberOfItems": len(items),
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1,
+                     "url": f"{SITE}/products/{p['slug']}", "name": p["name"]}
+                    for i, p in enumerate(items)
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "@id": faq_id,
+                "url": url,
+                "isPartOf": {"@id": page_id},
+                "mainEntity": [
+                    {"@type": "Question", "name": q,
+                     "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+                    for q, a in faqs
+                ],
+            },
+        ],
+    }
+    dump = json.dumps(graph, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    return '  <script type="application/ld+json">\n  %s\n  </script>' % dump
 
 
 CATEGORY_PAGE = """<!DOCTYPE html>
@@ -251,6 +349,7 @@ CATEGORY_PAGE = """<!DOCTYPE html>
   <link rel="manifest" href="/manifest.json">
 
 {ld}
+{faq_ld}
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/js/source-tracking.js"></script>
 </head>
@@ -263,7 +362,7 @@ CATEGORY_PAGE = """<!DOCTYPE html>
       <nav class="page-hero__crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop">Shop</a> / {crumb}</nav>
       <h1 class="page-hero__title">{h1}</h1>
       <p class="page-hero__intro">{intro}</p>
-{filterbar}
+{hero_extra}{filterbar}
     </div>
   </section>
 
@@ -272,11 +371,10 @@ CATEGORY_PAGE = """<!DOCTYPE html>
       <div class="products-grid">
 {cards}      </div>
       <p class="listing-empty" data-empty hidden>Nothing in that price range here right now. <a href="/shop">See everything in stock</a>.</p>
-      <p class="listing-outro">Looking for something specific, or want more photos of a piece? <a href="/#contact">Send an enquiry</a>. Selling a collection? <a href="/sell">Get a free valuation</a>.</p>
+      <p class="listing-outro">Looking for something specific, or want more photos of a piece? <a href="/#contact">Send an enquiry</a>. Want to <a href="/sell">sell Pokemon cards in Adelaide</a>? Get a free valuation.</p>
     </div>
   </section>
-{guide}
-{firstdibs}
+{guide}{faq}{firstdibs}
   </main>
 
   {footer}
@@ -303,10 +401,11 @@ def guide_block(slug):
         f'          <h3>{html.escape(h)}</h3>\n'
         f'          <p>{text}</p>\n'
         f'        </div>' for h, text in parts)
+    extra = vintage_facts_block() if slug == "vintage-pokemon-cards" else ""
     return f'''  <section class="listing-guide">
     <div class="container">
       <h2 class="listing-guide__title">{html.escape(title)}</h2>
-      <div class="listing-guide__grid">
+{extra}      <div class="listing-guide__grid">
 {cols}
       </div>
     </div>
@@ -314,17 +413,87 @@ def guide_block(slug):
 '''
 
 
+def vintage_facts_block():
+    """Key facts table for the vintage collection page. Copy lives in site_content.py."""
+    sc = bpp._content()
+    rows = getattr(sc, "VINTAGE_KEY_FACTS", None)
+    if not rows:
+        return ""
+    body = "\n".join(
+        f'              <tr>\n'
+        f'                <th scope="row">{html.escape(term)}</th>\n'
+        f'                <td>{detail}</td>\n'
+        f'              </tr>' for term, detail in rows)
+    caption = html.escape(getattr(sc, "VINTAGE_KEY_FACTS_CAPTION",
+                                  "Vintage Pokemon cards at High End Fire: key facts"))
+    return f'''      <div class="facts-scroll">
+        <table class="facts-table">
+          <caption>{caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fact</th>
+              <th scope="col">Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+{body}
+          </tbody>
+        </table>
+      </div>
+'''
+
+
+def faq_block(slug):
+    """Visible FAQ under a category guide (site_content.py CATEGORY_FAQS)."""
+    faqs = getattr(bpp._content(), "CATEGORY_FAQS", {}).get(slug)
+    if not faqs:
+        return ""
+    heading = getattr(bpp._content(), "FAQ_HEADINGS", {}).get(
+        slug, 'COMMON <span class="gradient-text">QUESTIONS</span>')
+    items = "\n".join(
+        f'        <details class="faq-item">\n'
+        f'          <summary class="faq-item__question"><h3>{html.escape(q)}</h3></summary>\n'
+        f'          <div class="faq-item__answer"><p>{a}</p></div>\n'
+        f'        </details>' for q, a in faqs)
+    return f'''  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">FREQUENTLY ASKED QUESTIONS</span>
+        <h2 class="section-title title-underline">{heading}</h2>
+      </div>
+      <div class="faq-grid">
+{items}
+      </div>
+    </div>
+  </section>
+'''.replace("{heading}", heading)
+
+
 def category_page(cat, items, counts, header, footer):
     url = f"{SITE}/{cat['slug']}"
     og = next((f"{SITE}/{p['image'].lstrip('/')}" for p in items if p["image"]),
               f"{SITE}/images/og/og-option-b.jpg")
+    vintage = cat["slug"] == "vintage-pokemon-cards"
+    hero_extra = ""
+    if vintage:
+        updated = getattr(bpp._content(), "VINTAGE_UPDATED", None)
+        if updated:
+            iso, label = updated
+            hero_extra = (f'      <p class="page-hero__updated"><time datetime="{html.escape(iso)}">'
+                          f'{html.escape(label)}</time></p>\n')
+    if cat["slug"] == "graded-cards" and any(p["slug"] in {s for _, s, _ in RAIL} for p in items):
+        hero_extra = '      <p style="margin:1.25rem 0 1.75rem;"><a class="btn btn--primary btn--lg" href="/slab-rail">See them on the rail</a></p>\n'
     return CATEGORY_PAGE.format(
         title=html.escape(cat["title"]), desc=html.escape(cat["desc"], quote=True),
         url=url, og_image=og, header=header, footer=footer,
-        ld=list_ld(cat["tile"], "/" + cat["slug"],
-                   [("Home", "/"), ("Shop", "/shop"), (cat["tile"], "/" + cat["slug"])], items),
+        ld=(vintage_graph_ld(cat, items) if vintage else
+            list_ld(cat["tile"], "/" + cat["slug"],
+                    [("Home", "/"), ("Shop", "/shop"), (cat["tile"], "/" + cat["slug"])], items)),
+        faq_ld=("" if vintage else faq_ld(cat["slug"])),
         crumb=html.escape(cat["tile"]), h1=cat["h1"], intro=html.escape(cat["intro"]),
+        hero_extra=hero_extra,
         filterbar=filterbar(cat["slug"], counts), guide=guide_block(cat["slug"]),
+        faq=faq_block(cat["slug"]),
         firstdibs=bpp.firstdibs_block("firstdibs-" + cat["slug"]),
         cards="".join(card(p) + "\n" for p in items))
 
@@ -332,6 +501,94 @@ def category_page(cat, items, counts, header, footer):
 # ---------------------------------------------------------------------------
 # homepage blocks
 # ---------------------------------------------------------------------------
+
+# The swinging slab rail (/slab-rail). The page and js/slab-rail.js are made in
+# the separate hef-slab-rail project; this keeps its plain list and the doorways
+# in step with stock. A slab needs its cut-out pictures before it can go here.
+# The slabs themselves are RAIL in site_content.py.
+RAIL = [r[:3] for r in bpp._content().RAIL]
+
+RAIL_STYLE = """<style>
+.rail-door { display: grid; grid-template-columns: 236px 1fr; align-items: end; gap: 0 26px; position: relative; overflow: hidden; border-radius: var(--radius); background: radial-gradient(90% 120% at 40% 10%, #ee9a77, #e0835e 55%, #cf734f); color: #17110d; text-decoration: none; padding: 0 22px 0 36px; }
+.rail-door::before { content: ""; position: absolute; left: 0; right: 0; top: 27px; height: 11px; background: linear-gradient(#8a5a12, #f6d87c 32%, #c98f2c 62%, #6e450c); box-shadow: 0 16px 14px -4px rgba(60, 20, 0, .35); }
+.rail-door__text { padding: 64px 0 34px; }
+.rail-door__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(46px, 6vw, 76px); line-height: .88; margin: 0; }
+.rail-door__text p { font-size: 17px; line-height: 1.5; margin: 14px 0 22px; max-width: 30ch; }
+.rail-door__go { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 10px; background: #17110d; color: #fff; font-weight: 700; font-size: 16px; transition: background-color .2s; }
+.rail-door:hover .rail-door__go { background: #3a2c22; }
+.rail-door:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.rail-door__slabs { display: flex; justify-content: center; align-self: start; padding: 22px 0 24px; }
+.rail-door__slabs img { flex: 0 1 200px; min-width: 0; width: 0; height: auto; aspect-ratio: 454 / 874; object-fit: contain; margin: 0 7px; transform-origin: 50% 1%; filter: drop-shadow(0 12px 12px rgba(60, 20, 0, .3)); animation: railsway 4.6s ease-in-out infinite alternate; }
+.rail-door__slabs img:nth-child(2n) { animation-duration: 5.4s; animation-delay: -2.1s; }
+.rail-door__slabs img:nth-child(3n) { animation-duration: 6.1s; animation-delay: -3.7s; }
+@keyframes railsway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+@media (max-width: 860px) {
+  .rail-door { display: flex; flex-direction: column; align-items: stretch; padding: 0 22px; }
+  .rail-door__slabs { order: -1; justify-content: flex-start; padding-bottom: 0; margin-right: -80px; }
+  .rail-door__slabs img { flex: 0 0 124px; }
+  .rail-door__text { padding: 20px 0 26px; }
+  .rail-door__go { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .rail-door__slabs img { animation: none; } }
+</style>"""
+
+
+def rail_items(products):
+    return [(i, s, n) for i, s, n in RAIL if s in products and in_stock(products[s])]
+
+
+def rail_list(products):
+    """One tile a slab, under the rail: what it is, its grade and cert, and its own page."""
+    out = []
+    for i, slug, _, name, grade, cert, line, colour in bpp._content().RAIL:
+        p = products.get(slug)
+        if not p or not in_stock(p):
+            continue
+        ask = p["enquiry"] or p["price"] > bpp.ENQUIRY_THRESHOLD
+        n = html.escape(name)
+        # keep "FP-001" on one line
+        shown = re.sub(r"(\S+-\S+)", r'<span class="keep">\1</span>', n)
+        out.append(
+            f'        <li>\n'
+            f'          <a class="tile" href="/products/{slug}" style="background:{colour}"><img src="/images/slab-rail/{i}-slab.webp" '
+            f'alt="{n}, {grade}, front of the slab" width="454" height="874" loading="lazy"></a>\n'
+            f'          <h3><a href="/products/{slug}">{shown}</a></h3>\n'
+            f'          <p>{html.escape(line)}</p>\n'
+            f'          <p>{grade}<br>Cert {cert}</p>\n'
+            f'          <p class="cost">{"Enquire for price" if ask else f"${p['price']:,} AUD"}</p>\n'
+            f'          <a class="turn" href="#{i}">Turn it over</a>\n'
+            f'        </li>\n')
+    return "".join(out) or '        <li><p>Every slab on the rail has sold.</p></li>\n'
+
+
+def rail_ld(products):
+    return list_ld("PSA graded slabs on the rail", "/slab-rail",
+                   [("Home", "/"), ("PSA Graded", "/graded-cards"), ("The Slab Rail", "/slab-rail")],
+                   [products[s] for _, s, _ in rail_items(products)])
+
+
+def rail_door(products):
+    """The bright doorway to /slab-rail. Gone once every slab on it has sold."""
+    items = rail_items(products)
+    if not items:
+        return ""
+    imgs = "".join(f'<img src="/images/slab-rail/{i}-slab.webp" alt="" width="454" height="874" loading="lazy">'
+                   for i, _, _ in items)
+    return f'''  <section class="rail-door-section" style="padding:2.5rem 0;" aria-label="The slab rail">
+    <div class="container">
+      {RAIL_STYLE}
+      <a class="rail-door" href="/slab-rail">
+        <div class="rail-door__text">
+          <h2 class="rail-door__title">THE SLAB RAIL</h2>
+          <p>Our graded slabs, hanging up. Open one, turn it over and check the back.</p>
+          <span class="rail-door__go">See them on the rail</span>
+        </div>
+        <div class="rail-door__slabs" aria-hidden="true">{imgs}</div>
+      </a>
+    </div>
+  </section>
+'''
+
 
 def featured_block(products, live):
     picks = [products[s] for s in FEATURED if s in products and in_stock(products[s])]
@@ -647,11 +904,13 @@ def sync_chrome(header, footer):
 def sync_sitemap(cats):
     s = read("sitemap.xml")
     today = datetime.date.today().isoformat()
+    rail_pics = "".join(f"    <image:image>\n      <image:loc>{SITE}/images/slab-rail/{n}.{ext}</image:loc>\n    </image:image>\n"
+                        for n, ext in [("share-rail", "jpg")] + [(f"{i}-slab", "webp") for i, _, _ in RAIL])
     rows = "".join(
         f"  <url>\n    <loc>{SITE}/{slug}</loc>\n    <lastmod>{today}</lastmod>\n"
-        f"    <changefreq>daily</changefreq>\n    <priority>{prio}</priority>\n  </url>\n"
+        f"    <changefreq>daily</changefreq>\n    <priority>{prio}</priority>\n{rail_pics if slug == 'slab-rail' else ''}  </url>\n"
         for slug, prio in [("shop", "0.9")] + [(c["slug"], "0.8") for c in cats]
-        + [("sold", "0.4"), ("videos", "0.5")])
+        + [("slab-rail", "0.6"), ("sold", "0.4"), ("videos", "0.5")])
     block = "  <!-- BUILD:categories -->\n" + rows + "  <!-- /BUILD:categories -->\n"
     if "<!-- BUILD:categories -->" in s:
         old = re.search(r'  <!-- BUILD:categories -->\n(.*?)  <!-- /BUILD:categories -->\n', s, re.S)
@@ -694,6 +953,7 @@ def build():
     shop = region(shop, "footer", "  " + footer, "shop.html")
     shop = region(shop, "filterbar", filterbar("shop", counts), "shop.html")
     shop = region(shop, "ld", list_ld("Shop", "/shop", [("Home", "/"), ("Shop", "/shop")], live), "shop.html")
+    shop = region(shop, "faq", faq_block("shop") + faq_ld_script("shop"), "shop.html")
     shop = region(shop, "firstdibs", bpp.firstdibs_block("firstdibs-shop"), "shop.html")
     write("shop.html", shop)
 
@@ -716,9 +976,16 @@ def build():
     fan, fan_picks = hero_cards(products, live)
     idx = region(idx, "hero-cards", fan, "index.html")
     idx = region(idx, "shorts", shorts_block(), "index.html")
+    idx = region(idx, "rail-door", rail_door(products), "index.html")
     write("index.html", idx)
     print(f"  ✓ homepage: {len(picks)} featured, {len(cats)} category tiles, "
           f"hero fan: {', '.join(p['slug'] for p in fan_picks) or 'none'}")
+
+    rail = read("slab-rail.html")
+    for name, content in (("rail-list", rail_list(products)), ("rail-ld", rail_ld(products)), ("rail-footer", "  " + footer)):
+        rail = region(rail, name, content, "slab-rail.html")
+    write("slab-rail.html", rail)
+    print(f"  ✓ /slab-rail: {len(rail_items(products))} slabs on the rail")
 
     write("videos.html", videos_page(products, header, footer))
     print("  ✓ /videos")

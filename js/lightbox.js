@@ -347,7 +347,8 @@
         // threshold by the time this runs (it loads first, below the cards), so
         // this covers both the hand-marked cards and the automatic ones.
         enquiryOnly: card.hasAttribute('data-enquiry-only'),
-        images:    PRODUCT_IMAGES[id] || [card.getAttribute('data-product-image')]
+        images:    PRODUCT_IMAGES[id] || [card.getAttribute('data-product-image')],
+        alt:       (card.querySelector('.product-card__image img') || {}).alt || card.getAttribute('data-product-name') || ''
       });
     });
   }
@@ -792,7 +793,7 @@
     // Main image
     var img = document.getElementById('lbImg');
     img.src = imgs[currentImageIndex];
-    img.alt = p.name;
+    img.alt = p.alt || p.name;
 
     // Info
     document.getElementById('lbCondition').textContent = p.condition;
@@ -851,9 +852,10 @@
       return;
     }
     var html = '';
+    var p = products[currentProductIndex] || {};
     imgs.forEach(function (src, i) {
       html += '<button class="lightbox__thumb' + (i === currentImageIndex ? ' lightbox__thumb--active' : '') + '" data-index="' + i + '">';
-      html += '<img src="' + src + '" alt="View ' + (i + 1) + '">';
+      html += '<img src="' + src + '" alt="' + (p.alt || p.name || 'Product photo') + ', photo ' + (i + 1) + '">';
       html += '</button>';
     });
     container.innerHTML = html;

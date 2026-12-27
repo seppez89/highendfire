@@ -112,6 +112,8 @@ BUYING = [
                 'you are covered under Australian Consumer Law. See the <a href="/refund">returns policy</a>.'),
     ("Questions", 'Want more photos, a video or a second opinion on condition? Text or call '
                   '<a href="tel:+61404311791">0404 311 791</a> or <a href="/#contact">send an enquiry</a>.'),
+    ("Selling", 'Have cards to move on? You can <a href="/sell">sell Pokemon cards in Adelaide</a> '
+                'or from anywhere in Australia. Send photos for a free written offer within 24 hours.'),
 ]
 # Sealed product is sourced to order rather than held on the shelf, so it
 # cannot honestly promise the singles dispatch window above.
@@ -150,6 +152,10 @@ GUIDES = {
          "Browse <a href=\"/vintage-pokemon-cards\">vintage WOTC-era cards</a>, "
          "<a href=\"/japanese-pokemon-cards\">Japanese cards</a> or "
          "<a href=\"/sealed-pokemon\">sealed booster boxes</a>, or sort this page by price."),
+        ("Who these cards suit",
+         "Raw singles suit a collector who wants that card in the condition shown in the photos. "
+         "Vintage holos suit a collector of the 1996 to 2003 era. Japanese cards suit a collector of "
+         "Japanese printings. Sealed product suits someone who wants to open packs or keep a box sealed."),
     ]),
     "sealed-pokemon": ("Buying sealed Pokemon product", [
         ("What sealed means here",
@@ -160,6 +166,10 @@ GUIDES = {
          "If a listing doesn't say how many packs are inside, <a href=\"/#contact\">ask before you buy</a>."),
         ("Shipping",
          "Sourced to order, then dispatched with tracked Australian shipping. Flat $10 AUD tracked shipping Australia-wide; domestic transit is usually 3 to 7 business days after dispatch. Worldwide delivery from $50 AUD. The 25th Anniversary Collection s8a Japanese booster box is sourced to order from Japan, so please allow extra time for international sourcing."),
+        ("Who sealed product suits",
+         "A booster box suits someone opening a full display, or someone keeping the box sealed. "
+         "A booster bundle is a smaller sealed option. An Elite Trainer Box includes packs plus the "
+         "accessories named on that listing. High End Fire does not give investment advice."),
     ]),
     "graded-cards": ("Buying PSA graded cards", [
         ("How PSA grades work",
@@ -168,9 +178,18 @@ GUIDES = {
         ("Why some slabs say Enquire",
          "The top-end pieces are sold in conversation, not through the cart. You can ask for more photos or a video, "
          "and payment and delivery are arranged with you directly."),
-        ("Selling a PSA slab?",
-         "I buy PSA, BGS and CGC slabs too, any grade. Send the cert number and get a free written offer "
-         "within 24 hours. <a href=\"/sell-psa-slabs-adelaide\">How selling a slab works</a>."),
+        ("Shipping and packaging in Australia",
+         "Orders are dispatched within 1 business day of cleared payment. Australian orders go tracked with "
+         "Australia Post for $10 AUD; transit is usually 3 to 7 business days after dispatch. Orders over $100: "
+         "message us and we'll add Extra Cover. Every order is tracked and packed properly. "
+         "See the <a href=\"/#shipping\">shipping policy</a>."),
+        ("Do you buy graded slabs?",
+         "Yes. I buy PSA, BGS and CGC slabs, any grade. Send the cert number and get a free written offer "
+         "within 24 hours. <a href=\"/sell\">Sell Pokemon cards in Adelaide</a> or see "
+         "<a href=\"/sell-psa-slabs-adelaide\">how selling a slab works</a>."),
+        ("Who graded cards suit",
+         "A PSA slab suits a graded card collector who wants the grade and certification number on the "
+         "label. Top end pieces marked Enquire are sold in conversation, with more photos or a video on request."),
     ]),
     "japanese-pokemon-cards": ("Buying Japanese Pokemon cards", [
         ("Why collectors buy Japanese",
@@ -179,19 +198,38 @@ GUIDES = {
         ("Old back cards",
          "\"Old back\" means the original Japanese card back, used until the design changed in 2001. "
          "These are the Japanese cards from the same years as the English WOTC sets."),
+        ("Who Japanese cards suit",
+         "Japanese singles suit a collector of Japanese printings, including promos and sets that never "
+         "came out in English. Japanese sealed boxes suit someone who wants Japanese packs."),
     ]),
     "vintage-pokemon-cards": ("Buying vintage Pokemon cards", [
         ("What counts as vintage here",
          "Cards from 1996 to 2003. In English that is the Wizards of the Coast era, which ran from Base Set in 1999 "
          "to Skyridge in 2003. The Japanese cards from those years are here too."),
-        ("Condition is everything",
+        ("1st Edition, Shadowless and Unlimited",
+         "Early English WOTC sets were printed in more than one run. A 1st Edition card has a small stamp on the left "
+         "of the artwork. Base Set also had a short Shadowless run: the artwork box has no drop shadow on the right. "
+         "Unlimited copies have that shadow and no 1st Edition stamp. Each listing names the print when it is known; "
+         "ask if you want that confirmed from the photos."),
+        ("How condition is shown",
          "These cards are over twenty years old, so condition varies and drives the price. Each listing states the "
-         "condition, and the photos show the card itself. Ask if you want more photos or a video."),
+         "condition, and every single is photographed so you can see the card itself. Ask if you want more photos or a video. "
+         "Graded vintage cards sit on the <a href=\"/graded-cards\">PSA graded cards</a> page."),
+        ("Selling vintage cards?",
+         "If you have Base Set, Jungle, Fossil, Team Rocket or Neo cards to move on, you can "
+         "<a href=\"/sell\">sell Pokemon cards in Adelaide</a> or from anywhere in Australia. "
+         "Send photos for a free written offer within 24 hours."),
+        ("Who vintage cards suit",
+         "Vintage cards suit a collector of the 1996 to 2003 era. Condition varies and is listed on "
+         "each card. Ask for more photos or a video if you want a closer look before you buy."),
     ]),
     "dragon-ball-cards": ("Buying Dragon Ball Fusion World cards", [
         ("What's here",
          "Singles from Dragon Ball Super Card Game Fusion World, which launched in 2024: secret rares, "
          "alternate arts, gold energy markers and PSA-graded prize cards."),
+        ("Who these cards suit",
+         "These singles suit a Dragon Ball Fusion World collector. Graded prize cards suit a collector "
+         "who wants the PSA grade and certification number on the slab."),
     ]),
     "one-piece-cards": ("Buying One Piece Card Game", [
         ("What's here",
@@ -200,8 +238,192 @@ GUIDES = {
         ("Selling One Piece cards?",
          "I buy One Piece singles, slabs and sealed product from collectors across Australia. "
          "<a href=\"/sell\">Get a free valuation</a> within 24 hours, no obligation."),
+        ("Who these pieces suit",
+         "A graded One Piece single suits a collector who wants the PSA grade on the slab. "
+         "A factory sealed One Piece box suits someone who wants to open packs or keep the box sealed."),
     ]),
 }
+
+# Buyer notes on product pages. Built from the listing's tags, name, set and
+# grade. Do not add stock counts, dispatch promises or investment claims here:
+# sealed availability copy is handled separately, and prices can fall as well
+# as rise. Keep customer-facing sentences free of dash punctuation.
+WHO_SHIPS = ("High End Fire is an online seller based in Adelaide. "
+             "Australian orders ship tracked with Australia Post for $10 AUD.")
+WHO_NO_ADVICE = ("High End Fire does not give investment advice. "
+                 "Card and sealed product prices can fall as well as rise.")
+WHO_PHOTOS = ("Every single is photographed so you can see the card itself. "
+              "Ask if you want more photos or a video before you buy.")
+WHO_GIFT_SEALED = ("People also buy factory sealed product as a gift, "
+                   "because it stays unopened until the buyer opens it.")
+
+# FAQ headings on collection pages. HTML is allowed in the heading.
+FAQ_HEADINGS = {
+    "shop": 'SHOP <span class="gradient-text">QUESTIONS</span>',
+    "pokemon-cards": 'POKEMON CARD <span class="gradient-text">QUESTIONS</span>',
+    "sealed-pokemon": 'SEALED PRODUCT <span class="gradient-text">QUESTIONS</span>',
+    "graded-cards": 'GRADED CARD <span class="gradient-text">QUESTIONS</span>',
+    "japanese-pokemon-cards": 'JAPANESE CARD <span class="gradient-text">QUESTIONS</span>',
+    "vintage-pokemon-cards": 'VINTAGE CARD <span class="gradient-text">QUESTIONS</span>',
+    "dragon-ball-cards": 'DRAGON BALL <span class="gradient-text">QUESTIONS</span>',
+    "one-piece-cards": 'ONE PIECE <span class="gradient-text">QUESTIONS</span>',
+}
+
+# FAQ blocks for category pages. Answers may include the same HTML links as GUIDES.
+# {slug: [(question, answer html), ...]}
+CATEGORY_FAQS = {
+    "shop": [
+        ("Where can I buy Pokemon cards in Adelaide?",
+         "High End Fire is an online seller based in Adelaide. Rare Pokemon cards, PSA slabs, "
+         "sealed boxes, Dragon Ball and One Piece are listed on this site. I also sell at card shows. "
+         "Australian orders ship tracked for $10 AUD."),
+        ("Are the cards genuine?",
+         "Every card is personally inspected and photographed before it is listed. Graded slabs carry "
+         "the grading company's own authenticity guarantee. If you have reasonable grounds to think an "
+         "item is not authentic, see the <a href=\"/refund\">refund policy</a>."),
+        ("How long does shipping take within Australia?",
+         "Australian orders ship tracked with Australia Post for $10 AUD. Transit is usually 3 to 7 "
+         "business days after dispatch. Orders over $100: message us and we'll add Extra Cover."),
+        ("What is the difference between sealed product and singles?",
+         "Sealed product is factory sealed and unopened, such as a booster box, Elite Trainer Box or "
+         "bundle. Singles are individual cards, either raw or graded. Raw singles are photographed. "
+         "Graded cards come in a PSA case with a certification number on the label."),
+        ("Do you sell PSA graded cards?",
+         "Yes. Current PSA slabs are on the <a href=\"/graded-cards\">graded cards</a> page. "
+         "Each slab has a cert number you can look up on PSA's website."),
+    ],
+    "pokemon-cards": [
+        ("Where can I buy Pokemon cards in Adelaide?",
+         "High End Fire is an online seller based in Adelaide. This page lists the Pokemon cards, "
+         "slabs and sealed product currently for sale. Australian orders ship tracked for $10 AUD."),
+        ("Are these Pokemon cards genuine?",
+         "Every card is personally inspected and photographed before it is listed. Graded slabs carry "
+         "the grading company's own authenticity guarantee. See the <a href=\"/refund\">refund policy</a> "
+         "if you ever have an authenticity concern."),
+        ("Should I buy a single or a sealed product?",
+         "A single is one card, raw or graded, with photos of that card. Sealed product is a factory "
+         "sealed box, Elite Trainer Box or bundle. Browse <a href=\"/sealed-pokemon\">sealed Pokemon</a> "
+         "if you want packs to open or a box to keep sealed."),
+        ("How are Pokemon cards shipped in Australia?",
+         "Australian orders ship tracked with Australia Post for $10 AUD. Transit is usually 3 to 7 "
+         "business days after dispatch. Singles ship sleeved in a toploader inside a rigid mailer."),
+    ],
+    "sealed-pokemon": [
+        ("Where can I buy a Pokemon booster box in Adelaide?",
+         "Factory sealed Pokemon booster boxes, Elite Trainer Boxes and bundles listed by High End Fire "
+         "are on this page. High End Fire is an online seller based in Adelaide. Australian orders ship "
+         "tracked for $10 AUD."),
+        ("Are these booster boxes factory sealed?",
+         "Yes. Sealed listings on this page are factory sealed and unopened. Japanese and English boxes "
+         "are not the same size, and pack counts differ from set to set. If a listing does not say how "
+         "many packs are inside, <a href=\"/#contact\">ask before you buy</a>."),
+        ("Who is a sealed Pokemon box for?",
+         "A booster box suits someone who wants to open a full display, and it also suits someone who "
+         "wants to keep the box sealed. A booster bundle is a smaller sealed option. An Elite Trainer Box "
+         "includes packs plus the accessories named on that listing. High End Fire does not give "
+         "investment advice."),
+        ("How is sealed Pokemon product shipped in Australia?",
+         "Australian orders ship tracked with Australia Post for $10 AUD. Transit is usually 3 to 7 "
+         "business days after dispatch. Worldwide delivery starts from $50 AUD."),
+        ("Are sealed Pokemon products genuine?",
+         "Sealed product is sold as factory sealed. Every item is personally inspected before it is listed. "
+         "If you have reasonable grounds to think an item is not authentic, see the "
+         "<a href=\"/refund\">refund policy</a>."),
+    ],
+    "graded-cards": [
+        ("Where can I buy graded Pokemon cards in Australia?",
+         "The PSA slabs currently in stock are listed on this page. High End Fire is an online seller based in "
+         "Adelaide. Each slab is photographed, and the grade and certification number are on the listing so you "
+         "can check them on PSA's website."),
+        ("How do I buy graded Pokemon cards from High End Fire?",
+         "Some slabs can be added to the cart. Top-end pieces marked Enquire are sold in conversation: ask for "
+         "more photos or a video, then payment and delivery are arranged with you directly."),
+        ("Do you have PSA Pokemon cards for sale?",
+         "Yes. Current PSA Pokemon slabs are listed above. Stock changes when a piece sells. Looking for a "
+         "specific graded card? <a href=\"/#contact\">Send an enquiry</a> and I'll keep an eye out."),
+        ("Do you buy graded slabs?",
+         "Yes. I buy PSA, BGS and CGC slabs, any grade. Send the cert number for a free written offer within "
+         "24 hours. You can <a href=\"/sell\">sell Pokemon cards in Adelaide</a> or see "
+         "<a href=\"/sell-psa-slabs-adelaide\">how selling a slab works</a>."),
+        ("How are graded cards shipped in Australia?",
+         "Australian orders ship tracked with Australia Post for $10 AUD and are dispatched within 1 business "
+         "day of cleared payment. Transit is usually 3 to 7 business days after dispatch. Orders over $100: "
+         "message us and we'll add Extra Cover. Every order is tracked and packed properly."),
+        ("Where can I buy a PSA 10 card in Australia?",
+         "PSA 10 slabs currently listed by High End Fire are on this page, along with other PSA grades. "
+         "High End Fire is an online seller based in Adelaide. Each slab is photographed, and the grade "
+         "and certification number are on the listing so you can check them on PSA's website."),
+        ("Are PSA slabs genuine?",
+         "A PSA slab carries PSA's own grade and certification number. You can look the cert number up on "
+         "PSA's website to confirm the card and grade. High End Fire also inspects each slab before it is listed."),
+    ],
+    "japanese-pokemon-cards": [
+        ("Can I buy Japanese Pokemon cards from Australia?",
+         "Yes. This page lists Japanese Pokemon cards, promos and sealed boxes from High End Fire in Adelaide, "
+         "including releases that never came out in English. Australian orders ship tracked for $10 AUD."),
+        ("Are Japanese Pokemon cards genuine?",
+         "Every card is personally inspected and photographed before it is listed. See the "
+         "<a href=\"/refund\">refund policy</a> if you ever have an authenticity concern."),
+        ("How are Japanese cards shipped in Australia?",
+         "Australian orders ship tracked with Australia Post for $10 AUD. Transit is usually 3 to 7 "
+         "business days after dispatch. Singles ship sleeved in a toploader inside a rigid mailer."),
+    ],
+    "vintage-pokemon-cards": [
+        ("Where can I buy vintage Pokemon cards in Australia?",
+         "This page lists vintage Pokemon cards from 1996 to 2003, including English Wizards of the Coast "
+         "holos and Japanese old back cards. High End Fire is an online seller based in Adelaide. "
+         "Australian orders ship tracked for $10 AUD."),
+        ("How is condition shown on vintage cards?",
+         "These cards are over twenty years old, so condition varies and drives the price. Each listing "
+         "states the condition, and every single is photographed so you can see the card itself."),
+        ("Are vintage Pokemon cards genuine?",
+         "Every card is personally inspected and photographed before it is listed. Graded vintage cards "
+         "sit on the <a href=\"/graded-cards\">PSA graded cards</a> page. See the "
+         "<a href=\"/refund\">refund policy</a> for authenticity concerns."),
+    ],
+    "dragon-ball-cards": [
+        ("Where can I buy Dragon Ball Fusion World cards in Australia?",
+         "This page lists Dragon Ball Super Card Game Fusion World singles from High End Fire in Adelaide, "
+         "including secret rares, alternate arts, gold energy markers and PSA graded prize cards. "
+         "Australian orders ship tracked for $10 AUD."),
+        ("Are Dragon Ball cards genuine?",
+         "Every card is personally inspected and photographed before it is listed. Graded slabs carry "
+         "the grading company's own authenticity guarantee."),
+        ("How are Dragon Ball cards shipped in Australia?",
+         "Australian orders ship tracked with Australia Post for $10 AUD. Transit is usually 3 to 7 "
+         "business days after dispatch."),
+    ],
+    "one-piece-cards": [
+        ("Where can I buy One Piece Card Game products in Australia?",
+         "This page lists One Piece Card Game singles and sealed product from High End Fire in Adelaide. "
+         "Australian orders ship tracked for $10 AUD."),
+        ("Are One Piece cards and sealed boxes genuine?",
+         "Every item is personally inspected before it is listed. Graded slabs carry the grading company's "
+         "own authenticity guarantee. Sealed product is sold as factory sealed."),
+        ("How are One Piece orders shipped in Australia?",
+         "Australian orders ship tracked with Australia Post for $10 AUD. Transit is usually 3 to 7 "
+         "business days after dispatch."),
+    ],
+}
+
+# Visible date and key facts on /vintage-pokemon-cards. Facts already published
+# on that page, the Japanese buying guide, or the sell page. No stock counts.
+VINTAGE_UPDATED = ("2026-12-27", "Updated 27 December 2026")
+VINTAGE_KEY_FACTS_CAPTION = "Vintage Pokemon cards at High End Fire: key facts"
+VINTAGE_KEY_FACTS = [
+    ("Era",
+     "Cards from 1996 to 2003. These cards are over twenty years old, so condition varies and drives the price."),
+    ("English sets",
+     "The Wizards of the Coast era, from Base Set in 1999 to Skyridge in 2003. This page covers Base Set, Jungle, Fossil, Team Rocket and Neo era holos."),
+    ("Japanese cards",
+     "Japanese old back cards from those years. Old back means the original Japanese card back, used until the design changed in 2001."),
+    ("Photos and condition",
+     "Each listing states the condition, and every single is photographed so you can see the card itself."),
+    ("Seller and shipping",
+     "High End Fire is an online seller based in Adelaide. Australian orders ship tracked for $10 AUD."),
+    ("Selling cards",
+     'You can <a href="/sell">sell Pokemon cards in Adelaide</a> or from anywhere in Australia. Send photos for a free written offer within 24 hours.'),
+]
 
 
 # ---------------------------------------------------------------------------
@@ -213,11 +435,19 @@ YOUTUBE = "https://www.youtube.com/@HighEndFire"
 TIKTOK = "https://tiktok.com/@highendfire"
 INSTAGRAM = "https://instagram.com/highendfire_"
 
-# Another name a card goes by. Shown under its H1, and placed first in the
-# page title ("Bubble Mew: Mew ex 232 Paldean Fates Card for Sale") so a
-# search for the nickname hits the title. {slug: name}
+# Another name a card goes by. Shown in the H1, title, meta description,
+# image alt text and Product schema. Only add a nickname that is already in
+# the listing data (name or description). Do not invent collector slang.
+# {slug: name}
 AKA = {
     "mew-ex-232": "Bubble Mew",
+}
+
+# Search forms of a name that already appears in the listing, such as
+# dropping a possessive. Used in the title and meta when the official name
+# is longer. {slug: name}
+SEARCH_ALIAS = {
+    "tohoku-pikachu-088-sm-p": "Tohoku Pikachu",
 }
 
 # ---------------------------------------------------------------------------
@@ -254,3 +484,27 @@ PRODUCT_SHORTS = {
     "pitch-black-booster-bundle": ["5RvKZ-f9_U0"],
     "shining-mew-corocoro": ["WX67A7lIMk0"],
 }
+
+# The slab rail (/slab-rail). id, product slug, short name for the plain list,
+# name, PSA grade, cert number, what it is, wall colour. The id names the
+# cut-out pictures in images/slab-rail/, so a new slab needs those first.
+RAIL = [
+    ("charizard", "charizard-092-stormfront-jp-psa10", "Charizard, PSA 10",
+     "Charizard Holo, Japanese Stormfront", "PSA 10 Gem Mint", "67955606",
+     "Card 092 from the 2008 Japanese Stormfront set.", "#e0835e"),
+    ("pikachu", "pikachu-001-gold-star-gift-box-psa9", "Pikachu Gold Star, PSA 9",
+     "Pikachu Gold Star, Gift Box Mew", "PSA 9 Mint", "74975848",
+     "Card 001 from the 2006 Japanese Gift Box Mew.", "#efc658"),
+    ("lugia", "shining-lugia-sm82-promo-psa10", "Shining Lugia, PSA 10",
+     "Shining Lugia SM82 Promo", "PSA 10 Gem Mint", "41404886",
+     "The 2017 Black Star Promo, holo.", "#a6c8e6"),
+    ("mewtwo", "mewtwo-holo-delta-species-psa9", "Mewtwo, PSA 9",
+     "Mewtwo Holo, EX Delta Species", "PSA 9 Mint", "27044965",
+     "Card 12 from the 2005 EX Delta Species set.", "#c8b5e2"),
+    ("goku", "son-goku-fp001-fusion-world-psa10", "Son Goku, PSA 10",
+     "Son Goku FP-001 Top Prize", "PSA 10 Gem Mint", "97558973",
+     "A 2024 Dragon Ball Fusion World prize card, number 216 of 777.", "#f0a765"),
+    ("nami", "nami-007-op06-treasure-rare-psa10", "Nami, PSA 10",
+     "Nami OP06 Treasure Rare", "PSA 10 Gem Mint", "89262433",
+     "Card 007 from the 2024 One Piece set OP06.", "#86cbbd"),
+]

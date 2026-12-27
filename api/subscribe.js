@@ -231,7 +231,8 @@ async function notifyByEmail(email, source, saved) {
       replyTo: email,
       subject,
       html: body,
-      apiKey: BREVO_KEY
+      apiKey: BREVO_KEY,
+      ownerInboxFallback: true,
     });
     return true;
   } catch (err) {

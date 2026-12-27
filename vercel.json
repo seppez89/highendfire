@@ -12,9 +12,24 @@
   "functions": {
     "api/checkout.js": {
       "includeFiles": "shop.html"
+    },
+    "api/enquiry.js": {
+      "maxDuration": 60
+    },
+    "api/contact.js": {
+      "maxDuration": 30
+    },
+    "api/subscribe.js": {
+      "maxDuration": 30
     }
   },
   "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [

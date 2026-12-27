@@ -1,18 +1,17 @@
 // High End Fire — Contact form handler
-// POST /api/contact → sends email via Brevo
+// POST /api/contact → sends email via Brevo, with Resend fallback
 
-import { sendEmail } from './_mail.js';
+import { sendEmail, mailConfigured } from './_mail.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const BREVO_API_KEY = (process.env.BREVO_API_KEY || '').trim();
   const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'jonathon@highendfire.com.au';
   const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || 'High End Fire <jonathon@highendfire.com.au>';
 
-  if (!BREVO_API_KEY) {
+  if (!mailConfigured()) {
     return res.status(500).json({ error: 'Email service not configured' });
   }
 
@@ -55,10 +54,11 @@ export default async function handler(req, res) {
         replyTo: email,
         subject: subjectLine,
         html,
-        apiKey: BREVO_API_KEY
+        ownerInboxFallback: true,
       });
     } catch (sendErr) {
-      console.error('Brevo send error:', sendErr);
+      console.error('Contact send error:', sendErr);
+      console.error('CAPTURED_CONTACT', JSON.stringify({ name, email, subject, message }));
       return res.status(502).json({ error: 'Email send failed' });
     }
 

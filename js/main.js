@@ -251,6 +251,7 @@
   var lastScroll = 0;
 
   window.addEventListener('scroll', function () {
+    if (!header) return;
     var currentScroll = window.pageYOffset;
     if (currentScroll > 100) {
       header.style.borderBottomColor = 'rgba(224, 92, 42, 0.15)';
