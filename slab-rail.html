@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-AU" data-live data-pics="/images/slab-rail/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Graded Slabs on the Rail | High End Fire</title>
+<meta name="description" content="See High End Fire’s PSA graded slabs hanging on the rail. Open one, turn it over to check the back, then buy it or ask for a price. Adelaide, tracked shipping.">
+<link rel="canonical" href="https://highendfire.com.au/slab-rail">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Graded Slabs on the Rail | High End Fire">
+<meta property="og:description" content="See High End Fire’s PSA graded slabs hanging on the rail. Open one, turn it over to check the back, then buy it or ask for a price. Adelaide, tracked shipping.">
+<meta property="og:url" content="https://highendfire.com.au/slab-rail">
+<meta property="og:image" content="https://highendfire.com.au/images/slab-rail/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e0835e">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/js/source-tracking.js"></script>
+<style>
+:root { --wall: #e0835e; --ink: #17110d; --paper: #fff; --edge: clamp(18px, 3.2vw, 52px); --out: cubic-bezier(.2,.75,.25,1); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--wall); color: var(--ink); font: 400 17px/1.5 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; transition: background-color .6s; }
+button, a { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+#stage { position: fixed; inset: 0; height: 100dvh; touch-action: pan-y; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity .5s; }
+.ready #stage { opacity: 1; }
+#stage.held { cursor: grabbing !important; }
+.open #stage { cursor: grab; }
+#rail { width: 100%; height: 100%; display: block; }
+
+/* top row */
+.rtop { position: fixed; inset: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; padding: 0 var(--edge); pointer-events: none; z-index: 3; }
+.rtop > * { pointer-events: auto; }
+.rlogo { background: var(--ink); padding: max(12px, env(safe-area-inset-top)) 16px 13px; border-radius: 0 0 12px 12px; display: block; }
+.rlogo img { display: block; height: 38px; width: auto; }
+.rtop button { min-height: 44px; margin-top: calc(12px + env(safe-area-inset-top)); font-weight: 600; font-size: 16px; }
+#bag { background: var(--ink); color: var(--paper); border-radius: 99px; padding: 0 18px; }
+#bag b { font-variant-numeric: tabular-nums; margin-left: 6px; }
+#back { position: absolute; left: calc(var(--edge) + 122px); border-radius: 99px; padding: 0 18px; border: 2px solid var(--ink); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.open #back { opacity: 1; visibility: visible; transition: opacity .3s, visibility 0s; }
+
+/* rail view: the name of the card you're on */
+h1, h2 { font: 400 clamp(64px, 10.4vh, 132px)/.86 'Bebas Neue', Impact, sans-serif; letter-spacing: 0; text-wrap: balance; }
+#shelf { position: fixed; inset: auto 0 0; padding: 0 var(--edge) calc(clamp(20px, 4.2vh, 44px) + env(safe-area-inset-bottom)); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; pointer-events: none; z-index: 2; transition: opacity .35s, transform .6s var(--out), visibility 0s; }
+#shelf > * { pointer-events: auto; }
+#shelf p { font-size: 18px; margin-top: 8px; }
+.open #shelf { opacity: 0; transform: translateY(28px); visibility: hidden; transition: opacity .35s, transform .6s var(--out), visibility .35s; }
+#names { display: flex; position: fixed; right: var(--edge); bottom: calc(clamp(20px, 4.2vh, 44px) + 66px + env(safe-area-inset-bottom)); z-index: 2; gap: 4px; transition: opacity .3s, visibility .3s; }
+.open #names { opacity: 0; visibility: hidden; }
+#names button { min-height: 44px; padding: 0 10px; font-size: 16px; font-weight: 500; }
+#names span { border-bottom: 2px solid transparent; padding-bottom: 3px; }
+#names button:hover span, #names [aria-current=true] span { border-color: var(--ink); }
+
+.rb { min-height: 54px; padding: 0 28px; border-radius: 10px; font-weight: 700; font-size: 17px; white-space: nowrap; transition: transform .18s var(--out), background-color .2s; }
+.rb:active { transform: translateY(2px) scale(.985); }
+.rb-main { background: var(--ink); color: var(--paper); }
+.rb-main:hover { background: #3a2c22; }
+.rb-line { box-shadow: inset 0 0 0 2px var(--ink); }
+.rb-line:hover { background: rgb(255 255 255 / .28); }
+
+/* opened card */
+#panel { position: fixed; left: 56%; right: var(--edge); top: 50%; translate: 0 -46%; max-width: 560px; z-index: 2; opacity: 0; visibility: hidden; transform: translateX(46px); transition: opacity .3s, transform .75s var(--out), visibility .3s; }
+.open #panel { opacity: 1; visibility: visible; transform: none; transition: opacity .3s .12s, transform .75s var(--out) .12s, visibility 0s; }
+.set { font-size: 19px; margin-top: 10px; }
+.about { max-width: 40ch; margin-top: 18px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; margin-top: 22px; font-size: 17px; }
+dt { opacity: .78; } dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+dd a { display: inline-block; padding: 10px 14px 10px 0; margin: -10px 0; }
+dd a, .photos { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.photos { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.price { font-size: 26px; font-weight: 700; margin-top: 22px; letter-spacing: -.01em; }
+.row { display: flex; gap: 12px; margin-top: 16px; }
+.row .rb-main { flex: 0 1 220px; }
+.walk { display: flex; align-items: center; gap: 14px; margin-top: 18px; justify-content: space-between; max-width: 420px; }
+.walk div { display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
+.round { width: 50px; height: 50px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink); display: grid; place-items: center; transition: background-color .2s, color .2s; }
+.round:hover { background: var(--ink); color: var(--paper); }
+.round svg { width: 20px; }
+
+#toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); translate: -50% 0; transform: translateY(24px); background: var(--paper); color: var(--ink); padding: 14px 20px; border-radius: 12px; width: max-content; max-width: min(92vw, 520px); font-weight: 500; font-size: 16px; line-height: 1.4; box-shadow: 0 14px 40px rgb(23 17 13 / .28); opacity: 0; pointer-events: none; transition: opacity .25s, transform .45s var(--out); z-index: 9; }
+#toast.on { opacity: 1; transform: none; }
+
+/* phones */
+.phone .rlogo { padding-inline: 13px; } .phone .rlogo img { height: 34px; }
+.phone #back span { display: none; }
+.phone #back { left: auto; right: calc(var(--edge) + 98px); padding: 0 15px; }
+.phone h1, .phone h2 { font-size: clamp(50px, 15.5vw, 74px); }
+.phone #shelf { display: block; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.phone #shelf p { font-size: 17px; margin-top: 6px; }
+.phone #look { width: 100%; margin-top: 14px; }
+.phone #names { display: none; }
+.phone #panel { left: 0; right: 0; top: auto; bottom: 0; translate: none; max-width: none; padding: 0 var(--edge) calc(14px + env(safe-area-inset-bottom)); transform: translateY(40px); }
+.phone.open #panel { transform: none; }
+.phone .set { font-size: 16px; margin-top: 4px; }
+.phone .about { display: none; }
+.phone dl { margin-top: 10px; font-size: 16px; grid-template-columns: auto auto; justify-content: start; gap: 2px 14px; }
+.phone .price { margin-top: 8px; font-size: 21px; }
+.phone .row { margin-top: 10px; gap: 10px; } .phone .row .rb { flex: 1 1 0; padding: 0 12px; min-height: 52px; }
+.phone .walk { margin-top: 8px; max-width: none; } .phone .round { width: 46px; height: 46px; }
+@media (max-height: 620px) and (min-width: 760px) { .about { display: none; } dl, .price { margin-top: 12px; } .walk { margin-top: 8px; } h1, h2 { font-size: clamp(46px, 12vh, 72px); } }
+@media (max-height: 460px) and (min-width: 560px) { html:not(.phone) dl { display: none; } html:not(.phone) #panel { translate: 0 -40%; } html:not(.phone) h1, html:not(.phone) h2 { font-size: 46px; } html:not(.phone) .set { font-size: 16px; margin-top: 4px; } }
+@media (max-width: 1080px) { html:not(.phone) #names { display: none; } }
+
+.fallback { display: none; }
+.no-gl body, .no-gl { overflow: auto; }
+.no-gl #stage, .no-gl #shelf, .no-gl #panel, .no-gl #names { display: none; }
+.no-gl .fallback { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding: 110px var(--edge) 40px; }
+.fallback img { width: 100%; border-radius: 10px; display: block; margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+
+/* on the shop: undo the shop styles that reach this page, and dress its cart button */
+main > section::before, main > section::after, body::before, body::after { display: none !important; }
+#bag { display: inline-flex; align-items: center; }
+#bag .cart-count { position: static; width: auto; height: auto; min-width: 0; padding: 0; margin: 0 0 0 7px; background: none; color: inherit; font: inherit; font-weight: 700; border-radius: 0; box-shadow: none; }
+dd a, .photos { text-decoration-line: underline; }
+.cart-drawer, .cart-notification { color: var(--text); }
+.rright { display: flex; align-items: center; gap: 18px; }
+#all { display: inline-flex; align-items: center; min-height: 44px; margin-top: calc(12px + env(safe-area-inset-top)); font-weight: 600; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: opacity .3s, visibility .3s; }
+.phone .rright { gap: 14px; } .phone #all span { display: none; } .phone.open #all { opacity: 0; visibility: hidden; }
+</style>
+<noscript><style>html, body { overflow: auto; } #stage, #shelf, #panel, #names, #bag { display: none !important; } .fallback { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding: 110px var(--edge) 40px; }</style></noscript>
+</head>
+<body>
+<header class="rtop">
+  <a class="rlogo" href="/" aria-label="High End Fire, back to the shop"><img src="/images/slab-rail/logo.webp" alt="High End Fire Collectables" width="320" height="149"></a>
+  <button id="back" type="button" inert>Back<span> to the rail</span></button>
+  <div class="rright"><a id="all" href="/graded-cards">All graded<span>&nbsp;cards</span></a><button id="bag" type="button" onclick="window.HEFCart.open()">Cart<b class="cart-count" style="display:none">0</b></button></div>
+</header>
+
+<main>
+  <div id="stage"><canvas id="rail" aria-hidden="true"></canvas></div>
+
+  <section id="shelf" aria-label="Cards on the rail">
+    <div aria-live="polite">
+      <h1 data-t="name">Charizard</h1>
+      <p><span data-t="set"></span>, <span id="sgrade"></span></p>
+    </div>
+    <button id="look" class="rb rb-main" type="button">Look closer</button>
+  </section>
+  <nav id="names" aria-label="Choose a card"></nav>
+
+  <section id="panel" aria-label="Card details" inert>
+    <h2 data-t="name"></h2>
+    <p class="set" data-t="set"></p>
+    <p class="about" data-t="about"></p>
+    <dl>
+      <dt>Grade</dt><dd id="grade"></dd>
+      <dt>PSA cert</dt><dd><a id="cert" target="_blank" rel="noopener noreferrer"></a></dd>
+    </dl>
+    <p class="price" id="price"></p>
+    <div class="row">
+      <button id="buy" class="rb rb-main" type="button"></button>
+      <button id="flip" class="rb rb-line" type="button">See the back</button>
+    </div>
+    <div class="walk">
+      <a id="photos" class="photos">See the full photos</a>
+      <div>
+        <button id="prev" class="round" type="button" aria-label="Previous card"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg></button>
+        <span id="count"></span>
+        <button id="next" class="round" type="button" aria-label="Next card"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="fallback">
+    <!-- BUILD:rail-list -->
+    <a href="/products/charizard-092-stormfront-jp-psa10"><img src="/images/slab-rail/charizard-f-card.webp" alt="" loading="lazy">Charizard, PSA 10</a>
+    <a href="/products/pikachu-001-gold-star-gift-box-psa9"><img src="/images/slab-rail/pikachu-f-card.webp" alt="" loading="lazy">Pikachu Gold Star, PSA 9</a>
+    <a href="/products/shining-lugia-sm82-promo-psa10"><img src="/images/slab-rail/lugia-f-card.webp" alt="" loading="lazy">Shining Lugia, PSA 10</a>
+    <a href="/products/mewtwo-holo-delta-species-psa9"><img src="/images/slab-rail/mewtwo-f-card.webp" alt="" loading="lazy">Mewtwo, PSA 9</a>
+    <a href="/products/son-goku-fp001-fusion-world-psa10"><img src="/images/slab-rail/goku-f-card.webp" alt="" loading="lazy">Son Goku, PSA 10</a>
+    <a href="/products/nami-007-op06-treasure-rare-psa10"><img src="/images/slab-rail/nami-f-card.webp" alt="" loading="lazy">Nami, PSA 10</a>
+    <!-- /BUILD:rail-list -->
+  </div>
+</main>
+<div id="toast" role="status"></div>
+<script src="/js/cart.js"></script>
+<script src="/js/main.js"></script>
+<script type="module" src="/js/slab-rail.js?v=097325d4"></script>
+</body>
+</html>

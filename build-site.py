@@ -11,6 +11,9 @@ are authored; this script copies them out to:
   - <category>.html         one page per entry in CATEGORIES, plus sold.html
   - products/<slug>.html    via build-product-pages.py
   - videos.html             the YouTube Shorts (site_content.py SHORTS)
+  - slab-rail.html          the plain list of slabs on the rail (RAIL), plus the
+                            doorway to it on the homepage and the button on
+                            /graded-cards
   - sitemap.xml             the shop + category + videos URLs
   - the other hand-written pages (sell, firelist, legal, blog ...): their
     menu, the contact bar at the top of the header, the First dibs signup
@@ -478,6 +481,8 @@ def category_page(cat, items, counts, header, footer):
             iso, label = updated
             hero_extra = (f'      <p class="page-hero__updated"><time datetime="{html.escape(iso)}">'
                           f'{html.escape(label)}</time></p>\n')
+    if cat["slug"] == "graded-cards" and any(p["slug"] in {s for _, s, _ in RAIL} for p in items):
+        hero_extra = '      <p style="margin:1.25rem 0 1.75rem;"><a class="btn btn--primary btn--lg" href="/slab-rail">See them on the rail</a></p>\n'
     return CATEGORY_PAGE.format(
         title=html.escape(cat["title"]), desc=html.escape(cat["desc"], quote=True),
         url=url, og_image=og, header=header, footer=footer,
@@ -496,6 +501,75 @@ def category_page(cat, items, counts, header, footer):
 # ---------------------------------------------------------------------------
 # homepage blocks
 # ---------------------------------------------------------------------------
+
+# The swinging slab rail (/slab-rail). The page and js/slab-rail.js are made in
+# the separate hef-slab-rail project; this keeps its plain list and the doorways
+# in step with stock. A slab needs its cut-out pictures before it can go here.
+RAIL = [
+    ("charizard", "charizard-092-stormfront-jp-psa10", "Charizard, PSA 10"),
+    ("pikachu", "pikachu-001-gold-star-gift-box-psa9", "Pikachu Gold Star, PSA 9"),
+    ("lugia", "shining-lugia-sm82-promo-psa10", "Shining Lugia, PSA 10"),
+    ("mewtwo", "mewtwo-holo-delta-species-psa9", "Mewtwo, PSA 9"),
+    ("goku", "son-goku-fp001-fusion-world-psa10", "Son Goku, PSA 10"),
+    ("nami", "nami-007-op06-treasure-rare-psa10", "Nami, PSA 10"),
+]
+
+RAIL_STYLE = """<style>
+.rail-door { display: grid; grid-template-columns: 236px 1fr; align-items: end; gap: 0 26px; position: relative; overflow: hidden; border-radius: var(--radius); background: radial-gradient(90% 120% at 40% 10%, #ee9a77, #e0835e 55%, #cf734f); color: #17110d; text-decoration: none; padding: 0 22px 0 36px; }
+.rail-door::before { content: ""; position: absolute; left: 0; right: 0; top: 27px; height: 11px; background: linear-gradient(#8a5a12, #f6d87c 32%, #c98f2c 62%, #6e450c); box-shadow: 0 16px 14px -4px rgba(60, 20, 0, .35); }
+.rail-door__text { padding: 64px 0 34px; }
+.rail-door__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(46px, 6vw, 76px); line-height: .88; margin: 0; }
+.rail-door__text p { font-size: 17px; line-height: 1.5; margin: 14px 0 22px; max-width: 30ch; }
+.rail-door__go { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 10px; background: #17110d; color: #fff; font-weight: 700; font-size: 16px; transition: background-color .2s; }
+.rail-door:hover .rail-door__go { background: #3a2c22; }
+.rail-door:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.rail-door__slabs { display: flex; justify-content: center; align-self: start; padding: 22px 0 24px; }
+.rail-door__slabs img { flex: 0 1 200px; min-width: 0; width: 0; height: auto; aspect-ratio: 454 / 874; object-fit: contain; margin: 0 7px; transform-origin: 50% 1%; filter: drop-shadow(0 12px 12px rgba(60, 20, 0, .3)); animation: railsway 4.6s ease-in-out infinite alternate; }
+.rail-door__slabs img:nth-child(2n) { animation-duration: 5.4s; animation-delay: -2.1s; }
+.rail-door__slabs img:nth-child(3n) { animation-duration: 6.1s; animation-delay: -3.7s; }
+@keyframes railsway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+@media (max-width: 860px) {
+  .rail-door { display: flex; flex-direction: column; align-items: stretch; padding: 0 22px; }
+  .rail-door__slabs { order: -1; justify-content: flex-start; padding-bottom: 0; margin-right: -80px; }
+  .rail-door__slabs img { flex: 0 0 124px; }
+  .rail-door__text { padding: 20px 0 26px; }
+  .rail-door__go { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .rail-door__slabs img { animation: none; } }
+</style>"""
+
+
+def rail_items(products):
+    return [(i, s, n) for i, s, n in RAIL if s in products and in_stock(products[s])]
+
+
+def rail_list(products):
+    return "".join(f'    <a href="/products/{s}"><img src="/images/slab-rail/{i}-f-card.webp" alt="" loading="lazy">'
+                   f'{html.escape(n)}</a>\n' for i, s, n in rail_items(products))
+
+
+def rail_door(products):
+    """The bright doorway to /slab-rail. Gone once every slab on it has sold."""
+    items = rail_items(products)
+    if not items:
+        return ""
+    imgs = "".join(f'<img src="/images/slab-rail/{i}-door.webp" alt="" width="454" height="874" loading="lazy">'
+                   for i, _, _ in items)
+    return f'''  <section class="rail-door-section" style="padding:2.5rem 0;" aria-label="The slab rail">
+    <div class="container">
+      {RAIL_STYLE}
+      <a class="rail-door" href="/slab-rail">
+        <div class="rail-door__text">
+          <h2 class="rail-door__title">THE SLAB RAIL</h2>
+          <p>Our graded slabs, hanging up. Open one, turn it over and check the back.</p>
+          <span class="rail-door__go">See them on the rail</span>
+        </div>
+        <div class="rail-door__slabs" aria-hidden="true">{imgs}</div>
+      </a>
+    </div>
+  </section>
+'''
+
 
 def featured_block(products, live):
     picks = [products[s] for s in FEATURED if s in products and in_stock(products[s])]
@@ -815,7 +889,7 @@ def sync_sitemap(cats):
         f"  <url>\n    <loc>{SITE}/{slug}</loc>\n    <lastmod>{today}</lastmod>\n"
         f"    <changefreq>daily</changefreq>\n    <priority>{prio}</priority>\n  </url>\n"
         for slug, prio in [("shop", "0.9")] + [(c["slug"], "0.8") for c in cats]
-        + [("sold", "0.4"), ("videos", "0.5")])
+        + [("slab-rail", "0.6"), ("sold", "0.4"), ("videos", "0.5")])
     block = "  <!-- BUILD:categories -->\n" + rows + "  <!-- /BUILD:categories -->\n"
     if "<!-- BUILD:categories -->" in s:
         old = re.search(r'  <!-- BUILD:categories -->\n(.*?)  <!-- /BUILD:categories -->\n', s, re.S)
@@ -881,9 +955,13 @@ def build():
     fan, fan_picks = hero_cards(products, live)
     idx = region(idx, "hero-cards", fan, "index.html")
     idx = region(idx, "shorts", shorts_block(), "index.html")
+    idx = region(idx, "rail-door", rail_door(products), "index.html")
     write("index.html", idx)
     print(f"  ✓ homepage: {len(picks)} featured, {len(cats)} category tiles, "
           f"hero fan: {', '.join(p['slug'] for p in fan_picks) or 'none'}")
+
+    write("slab-rail.html", region(read("slab-rail.html"), "rail-list", rail_list(products), "slab-rail.html"))
+    print(f"  ✓ /slab-rail: {len(rail_items(products))} slabs on the rail")
 
     write("videos.html", videos_page(products, header, footer))
     print("  ✓ /videos")

@@ -345,17 +345,17 @@
           <!-- BUILD:hero-cards -->
           <a class="hero-card hero-card--l" href="/products/mew-ex-232" aria-label="Mew ex #232 Pokemon Paldean Fates">
             <span class="hero-card__float" style="--mask:url(/images/hero/mew-ex-232.webp)">
-              <img src="/images/hero/mew-ex-232.webp" alt="Mew ex #232 Pokemon Paldean Fates" loading="eager">
+              <img src="/images/hero/mew-ex-232.webp" alt="Mew ex #232 Pokemon Paldean Fates" width="548" height="760" loading="eager">
             </span>
           </a>
           <a class="hero-card hero-card--r" href="/products/gengar-mimikyu-gx-53-team-up" aria-label="Gengar &amp; Mimikyu GX #53/181 Team Up">
             <span class="hero-card__float" style="--mask:url(/images/hero/gengar-mimikyu-gx-53-team-up.webp)">
-              <img src="/images/hero/gengar-mimikyu-gx-53-team-up.webp" alt="Gengar &amp; Mimikyu GX #53/181 Team Up" loading="eager">
+              <img src="/images/hero/gengar-mimikyu-gx-53-team-up.webp" alt="Gengar &amp; Mimikyu GX #53/181 Team Up" width="545" height="760" loading="eager">
             </span>
           </a>
           <a class="hero-card hero-card--c" href="/products/charizard-092-stormfront-jp-psa10" aria-label="2008 Japanese Stormfront Charizard Holo #092 PSA 10">
             <span class="hero-card__float" style="--mask:url(/images/hero/charizard-092-stormfront-jp-psa10.webp)">
-              <img src="/images/hero/charizard-092-stormfront-jp-psa10.webp" alt="2008 Japanese Stormfront Charizard Holo #092 PSA 10" loading="eager" fetchpriority="high">
+              <img src="/images/hero/charizard-092-stormfront-jp-psa10.webp" alt="2008 Japanese Stormfront Charizard Holo #092 PSA 10" width="469" height="760" loading="eager" fetchpriority="high">
             </span>
           </a>
           <!-- /BUILD:hero-cards -->
@@ -370,6 +370,44 @@
       </div>
     </div>
   </section>
+
+  <!-- BUILD:rail-door -->
+  <section class="rail-door-section" style="padding:2.5rem 0;" aria-label="The slab rail">
+    <div class="container">
+      <style>
+.rail-door { display: grid; grid-template-columns: 236px 1fr; align-items: end; gap: 0 26px; position: relative; overflow: hidden; border-radius: var(--radius); background: radial-gradient(90% 120% at 40% 10%, #ee9a77, #e0835e 55%, #cf734f); color: #17110d; text-decoration: none; padding: 0 22px 0 36px; }
+.rail-door::before { content: ""; position: absolute; left: 0; right: 0; top: 27px; height: 11px; background: linear-gradient(#8a5a12, #f6d87c 32%, #c98f2c 62%, #6e450c); box-shadow: 0 16px 14px -4px rgba(60, 20, 0, .35); }
+.rail-door__text { padding: 64px 0 34px; }
+.rail-door__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(46px, 6vw, 76px); line-height: .88; margin: 0; }
+.rail-door__text p { font-size: 17px; line-height: 1.5; margin: 14px 0 22px; max-width: 30ch; }
+.rail-door__go { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 10px; background: #17110d; color: #fff; font-weight: 700; font-size: 16px; transition: background-color .2s; }
+.rail-door:hover .rail-door__go { background: #3a2c22; }
+.rail-door:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.rail-door__slabs { display: flex; justify-content: center; align-self: start; padding: 22px 0 24px; }
+.rail-door__slabs img { flex: 0 1 200px; min-width: 0; width: 0; height: auto; aspect-ratio: 454 / 874; object-fit: contain; margin: 0 7px; transform-origin: 50% 1%; filter: drop-shadow(0 12px 12px rgba(60, 20, 0, .3)); animation: railsway 4.6s ease-in-out infinite alternate; }
+.rail-door__slabs img:nth-child(2n) { animation-duration: 5.4s; animation-delay: -2.1s; }
+.rail-door__slabs img:nth-child(3n) { animation-duration: 6.1s; animation-delay: -3.7s; }
+@keyframes railsway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+@media (max-width: 860px) {
+  .rail-door { display: flex; flex-direction: column; align-items: stretch; padding: 0 22px; }
+  .rail-door__slabs { order: -1; justify-content: flex-start; padding-bottom: 0; margin-right: -80px; }
+  .rail-door__slabs img { flex: 0 0 124px; }
+  .rail-door__text { padding: 20px 0 26px; }
+  .rail-door__go { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .rail-door__slabs img { animation: none; } }
+</style>
+      <a class="rail-door" href="/slab-rail">
+        <div class="rail-door__text">
+          <h2 class="rail-door__title">THE SLAB RAIL</h2>
+          <p>Our graded slabs, hanging up. Open one, turn it over and check the back.</p>
+          <span class="rail-door__go">See them on the rail</span>
+        </div>
+        <div class="rail-door__slabs" aria-hidden="true"><img src="/images/slab-rail/charizard-door.webp" alt="" width="454" height="874" loading="lazy"><img src="/images/slab-rail/pikachu-door.webp" alt="" width="454" height="874" loading="lazy"><img src="/images/slab-rail/lugia-door.webp" alt="" width="454" height="874" loading="lazy"><img src="/images/slab-rail/mewtwo-door.webp" alt="" width="454" height="874" loading="lazy"><img src="/images/slab-rail/goku-door.webp" alt="" width="454" height="874" loading="lazy"><img src="/images/slab-rail/nami-door.webp" alt="" width="454" height="874" loading="lazy"></div>
+      </a>
+    </div>
+  </section>
+  <!-- /BUILD:rail-door -->
 
   <!-- How buying works -->
   <section class="listing-guide listing-guide--home section-reveal" id="how-buying" aria-labelledby="howBuyingTitle">
