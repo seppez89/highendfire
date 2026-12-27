@@ -523,6 +523,111 @@ def sealed_kind(p):
     return "sealed"
 
 
+META_DESC_MIN = 140
+META_DESC_MAX = 155
+META_DESC_SHORT = 125
+
+
+def meta_kind_phrase(p):
+    """Short factual label for a search snippet. Uses listing tags only."""
+    tags = p.get("tags") or []
+    cond = (p.get("condition") or "")
+    name = p.get("name") or ""
+    if "sealed" in tags or "SEALED" in cond.upper():
+        return "Japanese sealed product" if "japanese" in tags else "Factory sealed product"
+    if "graded" in tags or re.search(r"\bPSA\s*\d+", cond + " " + name, re.I):
+        return "Graded slab"
+    if "complete" in name.lower() or "62/62" in name:
+        return "Complete vintage set"
+    if "vintage" in tags and "japanese" in tags:
+        return "Japanese vintage single"
+    if "vintage" in tags:
+        return "Vintage WOTC single"
+    if "japanese" in tags:
+        return "Japanese single"
+    if p.get("section") == "dragonball":
+        return "Dragon Ball single"
+    if p.get("section") == "onepiece":
+        return "One Piece single"
+    return "Collector single"
+
+
+def meta_closers(p, hidden_price):
+    kind = meta_kind_phrase(p)
+    if p["stock"] <= 0:
+        return [
+            f"{kind}. This listing has sold. Browse available cards from High End Fire in Adelaide.",
+            "This listing has sold. Browse other photographed cards from High End Fire in Adelaide.",
+            "This listing has sold. Browse available cards from High End Fire in Adelaide.",
+        ]
+    if hidden_price:
+        return [
+            f"{kind}. Ask Jonathon for photos, condition notes and delivery options.",
+            "Ask Jonathon for photos, condition details and delivery options.",
+        ]
+    return [
+        f"{kind} photographed in Adelaide. $10 tracked shipping Australia-wide.",
+        f"{kind} from High End Fire in Adelaide. $10 tracked shipping Australia-wide.",
+        "Photographed in Adelaide. $10 tracked shipping Australia-wide.",
+        "Photographed in Adelaide, with tracked shipping Australia-wide.",
+        "$10 tracked shipping Australia-wide from Adelaide.",
+        "Photographed in Adelaide, $10 tracked shipping.",
+    ]
+
+
+def fit_meta_description(text):
+    text = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(text) <= META_DESC_MAX:
+        return text
+    cut = text[:META_DESC_MAX].rsplit(" ", 1)[0].rstrip(" ,;:.-")
+    if cut[-1:] not in ".!?":
+        cut += "."
+    return cut
+
+
+def product_meta_description(slug, p, desc_name, current, hidden_price, sc):
+    """Keep snippets already long enough. Rewrite short ones to 140-155
+    characters using the listing name, availability, listed price and
+    Adelaide tracked shipping. No invented ratings, reviews or stock hype."""
+    leads = getattr(sc, "META_LEADS", {}) or {}
+    if slug not in leads and len(current) >= META_DESC_SHORT:
+        return current
+
+    name = leads.get(slug) or desc_name
+    if p["stock"] <= 0:
+        head = f"{name}."
+        if not hidden_price and p["price"]:
+            head += f" Listed at ${p['price']:,} AUD."
+    elif hidden_price:
+        head = f"{name}. Available by enquiry."
+    else:
+        head = f"{name}. In stock, ${p['price']:,} AUD."
+
+    options = [re.sub(r"\s+", " ", (head + " " + c).strip())
+               for c in meta_closers(p, hidden_price)]
+    good = [t for t in options if META_DESC_MIN <= len(t) <= META_DESC_MAX]
+    if good:
+        return max(good, key=len)
+
+    text = max(options, key=len) if options else head
+    for pad in (" Photographed in Adelaide.",
+                " High End Fire, Adelaide.",
+                " Ships from Adelaide.",
+                " Tracked shipping Australia-wide."):
+        if META_DESC_MIN <= len(text) <= META_DESC_MAX:
+            return text
+        if len(text) >= META_DESC_MIN:
+            break
+        if "Adelaide" in pad and "Adelaide" in text:
+            continue
+        trial = re.sub(r"\s+", " ", (text.rstrip(".") + "." + pad).strip())
+        if len(trial) <= META_DESC_MAX:
+            text = trial
+    if META_DESC_MIN <= len(text) <= META_DESC_MAX:
+        return text
+    return fit_meta_description(text)
+
+
 def who_suits_paragraphs(p, sc):
     """Factual buyer notes from the listing itself. No invented stock,
     ratings, pickup promises or investment claims."""
@@ -870,6 +975,8 @@ def build():
         space = max(0, 158 - len(detail) - 2)
         short_name = desc_name if len(desc_name) <= space else desc_name[:space-1].rsplit(" ", 1)[0] + "…"
         meta_desc = short_name + ". " + detail
+        meta_desc = product_meta_description(
+            slug, p, desc_name, meta_desc, hidden_price, sc)
 
         section = p["section"]
         is_sealed = bool(re.search(r"sealed|booster|elite trainer|bundle|\bETB\b|display box",

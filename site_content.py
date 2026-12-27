@@ -433,6 +433,22 @@ SEARCH_ALIAS = {
     "tohoku-pikachu-088-sm-p": "Tohoku Pikachu",
 }
 
+# Longer search-snippet leads for high-impression product pages whose
+# generated meta description was under 125 characters. Price and availability
+# are still filled in from shop.html. Do not invent ratings, reviews or stock.
+META_LEADS = {
+    "charizard-vmax-swsh261-promo":
+        "Charizard VMAX SWSH261 Black Star Promo from the Charizard Ultra-Premium Collection",
+    "rayquaza-vmax-tg20-silver-tempest":
+        "Rayquaza VMAX TG20/TG30 Silver Tempest Trainer Gallery, Hideki Ishikawa artwork",
+    "charizard-vstar-swsh262-promo":
+        "Charizard VSTAR SWSH262 Promo from the Charizard Ultra-Premium Collection",
+    "mewtwo-10-base-set":
+        "1999 Pokemon Base Set Mewtwo Holo 10/102, illustrated by Ken Sugimori",
+    "gengar-mimikyu-gx-53-team-up":
+        "Gengar and Mimikyu GX 53/181 Team Up, Mitsuhiro Arita TAG TEAM artwork",
+}
+
 # ---------------------------------------------------------------------------
 # YouTube Shorts. SHORTS is the homepage "From the table" row and the /videos
 # page, in this order. PRODUCT_SHORTS puts a "Seen on our channel" block on a
