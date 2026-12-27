@@ -95,7 +95,7 @@ def build():
             x.append(f"<g:additional_image_link>{SITE}/{extra}</g:additional_image_link>")
         x += [
             "<g:condition>new</g:condition>",
-            f"<g:availability>{'in_stock' if p['stock'] > 0 else 'out_of_stock'}</g:availability>",
+            f"<g:availability>{'backorder' if p['stock'] > 0 else 'out_of_stock'}</g:availability>",
             # g:price is the regular price and g:sale_price what they pay now.
             # Sending only the discounted figure as g:price loses the
             # strikethrough and throws away the reason to run a sale at all.
@@ -129,8 +129,6 @@ def build():
             "<g:service>Standard tracked</g:service>"
             "<g:price>10.00 AUD</g:price>"
             "</g:shipping>",
-            "<g:min_handling_time>0</g:min_handling_time>",
-            "<g:max_handling_time>1</g:max_handling_time>",
             f"<g:shipping_weight>{'1.2' if 'booster-box' in slug else ('0.4' if is_sealed else '0.1')} kg</g:shipping_weight>",
         ]
         items.append("    <item>\n      " + "\n      ".join(x) + "\n    </item>")
@@ -142,7 +140,7 @@ def build():
   <channel>
     <title>High End Fire Collectables — Sealed Product</title>
     <link>{SITE}</link>
-    <description>Sealed Pokemon TCG product in stock in Australia. Prices in AUD.</description>
+    <description>Sealed Pokemon TCG product, sourced to order. Prices in AUD.</description>
     <lastBuildDate>{now}</lastBuildDate>
 {chr(10).join(items)}
   </channel>
