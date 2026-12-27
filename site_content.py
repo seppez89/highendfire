@@ -389,6 +389,25 @@ CATEGORY_FAQS = {
     ],
 }
 
+# Visible date and key facts on /vintage-pokemon-cards. Facts already published
+# on that page, the Japanese buying guide, or the sell page. No stock counts.
+VINTAGE_UPDATED = ("2026-12-27", "Updated 27 December 2026")
+VINTAGE_KEY_FACTS_CAPTION = "Vintage Pokemon cards at High End Fire: key facts"
+VINTAGE_KEY_FACTS = [
+    ("Era",
+     "Cards from 1996 to 2003. These cards are over twenty years old, so condition varies and drives the price."),
+    ("English sets",
+     "The Wizards of the Coast era, from Base Set in 1999 to Skyridge in 2003. This page covers Base Set, Jungle, Fossil, Team Rocket and Neo era holos."),
+    ("Japanese cards",
+     "Japanese old back cards from those years. Old back means the original Japanese card back, used until the design changed in 2001."),
+    ("Photos and condition",
+     "Each listing states the condition, and every single is photographed so you can see the card itself."),
+    ("Seller and shipping",
+     "High End Fire is an online seller based in Adelaide. Australian orders ship tracked for $10 AUD."),
+    ("Selling cards",
+     'You can <a href="/sell">sell Pokemon cards in Adelaide</a> or from anywhere in Australia. Send photos for a free written offer within 24 hours.'),
+]
+
 
 # ---------------------------------------------------------------------------
 # Contact details and channels used across the site chrome.

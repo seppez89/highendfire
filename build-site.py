@@ -75,10 +75,10 @@ CATEGORIES = [
          intro="Special art rares, promos, old-back vintage and sealed boxes from Japanese sets, including releases that never came out in English. Many collectors rate Japanese print quality highly, and Australian orders ship tracked for $10 AUD.",
          match=lambda p: p["section"] == "pokemon" and "japanese" in p["tags"]),
     dict(slug="vintage-pokemon-cards", chip="Vintage", tile="Vintage WOTC",
-         title="Vintage Pokemon Cards Adelaide | Base Set, Jungle, Fossil",
-         h1='VINTAGE <span class="gradient-text">POKEMON</span> CARDS',
-         desc="Vintage Pokemon cards for sale in Australia: Base Set, Jungle, Fossil and Neo holos from the 1996 to 2003 WOTC era, plus Japanese old-back cards. Each single photographed.",
-         intro="Base Set, Jungle, Fossil, Team Rocket and Neo-era holos, plus Japanese old-back cards. The original run, from 1996 to 2003. These cards are over twenty years old, so condition varies and drives the price, and Australian orders ship tracked for $10 AUD.",
+         title="Vintage & Old Pokemon Cards Australia | High End Fire",
+         h1='VINTAGE AND OLD <span class="gradient-text">POKEMON</span> CARDS',
+         desc="Old Pokemon cards for sale in Australia: Base Set, Jungle, Fossil and Neo holos from 1996 to 2003, plus Japanese old-back cards. Each single photographed.",
+         intro="Old Pokemon cards from Base Set, Jungle, Fossil, Team Rocket and the Neo era, plus Japanese old-back cards. The original run, from 1996 to 2003. These cards are over twenty years old, so condition varies and drives the price, and Australian orders ship tracked for $10 AUD.",
          match=lambda p: p["section"] == "pokemon" and "vintage" in p["tags"]),
     dict(slug="dragon-ball-cards", chip="Dragon Ball", tile="Dragon Ball",
          title="Dragon Ball Fusion World Cards Australia | High End Fire",
@@ -249,6 +249,72 @@ def faq_ld(slug):
     return '  <script type="application/ld+json">\n  %s\n  </script>' % dump
 
 
+def vintage_graph_ld(cat, items):
+    """One connected @graph for /vintage-pokemon-cards only."""
+    url = f"{SITE}/{cat['slug']}"
+    page_id, crumb_id = url + "#webpage", url + "#breadcrumb"
+    list_id, faq_id = url + "#itemlist", url + "#faq"
+    store = bpp.store_ld()
+    store.pop("@context", None)
+    crumbs = [("Home", "/"), ("Shop", "/shop"), (cat["tile"], "/" + cat["slug"])]
+    faqs = bpp._content().CATEGORY_FAQS.get(cat["slug"], [])
+    plain = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t))
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            store,
+            {
+                "@type": "WebPage",
+                "@id": page_id,
+                "url": url,
+                "name": cat["title"],
+                "description": cat["desc"],
+                "inLanguage": "en-AU",
+                "dateModified": "2026-12-27",
+                "isPartOf": {"@id": f"{SITE}/#website"},
+                "about": {"@id": f"{SITE}/#store"},
+                "publisher": {"@id": f"{SITE}/#store"},
+                "breadcrumb": {"@id": crumb_id},
+                "mainEntity": {"@id": list_id},
+                "hasPart": {"@id": faq_id},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": crumb_id,
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u}
+                    for i, (n, u) in enumerate(crumbs)
+                ],
+            },
+            {
+                "@type": "ItemList",
+                "@id": list_id,
+                "name": cat["tile"],
+                "url": url,
+                "numberOfItems": len(items),
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1,
+                     "url": f"{SITE}/products/{p['slug']}", "name": p["name"]}
+                    for i, p in enumerate(items)
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "@id": faq_id,
+                "url": url,
+                "isPartOf": {"@id": page_id},
+                "mainEntity": [
+                    {"@type": "Question", "name": q,
+                     "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+                    for q, a in faqs
+                ],
+            },
+        ],
+    }
+    dump = json.dumps(graph, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    return '  <script type="application/ld+json">\n  %s\n  </script>' % dump
+
+
 CATEGORY_PAGE = """<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -293,7 +359,7 @@ CATEGORY_PAGE = """<!DOCTYPE html>
       <nav class="page-hero__crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop">Shop</a> / {crumb}</nav>
       <h1 class="page-hero__title">{h1}</h1>
       <p class="page-hero__intro">{intro}</p>
-{filterbar}
+{hero_extra}{filterbar}
     </div>
   </section>
 
@@ -332,14 +398,45 @@ def guide_block(slug):
         f'          <h3>{html.escape(h)}</h3>\n'
         f'          <p>{text}</p>\n'
         f'        </div>' for h, text in parts)
+    extra = vintage_facts_block() if slug == "vintage-pokemon-cards" else ""
     return f'''  <section class="listing-guide">
     <div class="container">
       <h2 class="listing-guide__title">{html.escape(title)}</h2>
-      <div class="listing-guide__grid">
+{extra}      <div class="listing-guide__grid">
 {cols}
       </div>
     </div>
   </section>
+'''
+
+
+def vintage_facts_block():
+    """Key facts table for the vintage collection page. Copy lives in site_content.py."""
+    sc = bpp._content()
+    rows = getattr(sc, "VINTAGE_KEY_FACTS", None)
+    if not rows:
+        return ""
+    body = "\n".join(
+        f'              <tr>\n'
+        f'                <th scope="row">{html.escape(term)}</th>\n'
+        f'                <td>{detail}</td>\n'
+        f'              </tr>' for term, detail in rows)
+    caption = html.escape(getattr(sc, "VINTAGE_KEY_FACTS_CAPTION",
+                                  "Vintage Pokemon cards at High End Fire: key facts"))
+    return f'''      <div class="facts-scroll">
+        <table class="facts-table">
+          <caption>{caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fact</th>
+              <th scope="col">Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+{body}
+          </tbody>
+        </table>
+      </div>
 '''
 
 
@@ -373,13 +470,23 @@ def category_page(cat, items, counts, header, footer):
     url = f"{SITE}/{cat['slug']}"
     og = next((f"{SITE}/{p['image'].lstrip('/')}" for p in items if p["image"]),
               f"{SITE}/images/og/og-option-b.jpg")
+    vintage = cat["slug"] == "vintage-pokemon-cards"
+    hero_extra = ""
+    if vintage:
+        updated = getattr(bpp._content(), "VINTAGE_UPDATED", None)
+        if updated:
+            iso, label = updated
+            hero_extra = (f'      <p class="page-hero__updated"><time datetime="{html.escape(iso)}">'
+                          f'{html.escape(label)}</time></p>\n')
     return CATEGORY_PAGE.format(
         title=html.escape(cat["title"]), desc=html.escape(cat["desc"], quote=True),
         url=url, og_image=og, header=header, footer=footer,
-        ld=list_ld(cat["tile"], "/" + cat["slug"],
-                   [("Home", "/"), ("Shop", "/shop"), (cat["tile"], "/" + cat["slug"])], items),
-        faq_ld=faq_ld(cat["slug"]),
+        ld=(vintage_graph_ld(cat, items) if vintage else
+            list_ld(cat["tile"], "/" + cat["slug"],
+                    [("Home", "/"), ("Shop", "/shop"), (cat["tile"], "/" + cat["slug"])], items)),
+        faq_ld=("" if vintage else faq_ld(cat["slug"])),
         crumb=html.escape(cat["tile"]), h1=cat["h1"], intro=html.escape(cat["intro"]),
+        hero_extra=hero_extra,
         filterbar=filterbar(cat["slug"], counts), guide=guide_block(cat["slug"]),
         faq=faq_block(cat["slug"]),
         firstdibs=bpp.firstdibs_block("firstdibs-" + cat["slug"]),
