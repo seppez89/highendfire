@@ -467,3 +467,27 @@ PRODUCT_SHORTS = {
     "pitch-black-booster-bundle": ["5RvKZ-f9_U0"],
     "shining-mew-corocoro": ["WX67A7lIMk0"],
 }
+
+# The slab rail (/slab-rail). id, product slug, short name for the plain list,
+# name, PSA grade, cert number, what it is, wall colour. The id names the
+# cut-out pictures in images/slab-rail/, so a new slab needs those first.
+RAIL = [
+    ("charizard", "charizard-092-stormfront-jp-psa10", "Charizard, PSA 10",
+     "Charizard Holo, Japanese Stormfront", "PSA 10 Gem Mint", "67955606",
+     "Card 092 from the 2008 Japanese Stormfront set.", "#e0835e"),
+    ("pikachu", "pikachu-001-gold-star-gift-box-psa9", "Pikachu Gold Star, PSA 9",
+     "Pikachu Gold Star, Gift Box Mew", "PSA 9 Mint", "74975848",
+     "Card 001 from the 2006 Japanese Gift Box Mew.", "#efc658"),
+    ("lugia", "shining-lugia-sm82-promo-psa10", "Shining Lugia, PSA 10",
+     "Shining Lugia SM82 Promo", "PSA 10 Gem Mint", "41404886",
+     "The 2017 Black Star Promo, holo.", "#a6c8e6"),
+    ("mewtwo", "mewtwo-holo-delta-species-psa9", "Mewtwo, PSA 9",
+     "Mewtwo Holo, EX Delta Species", "PSA 9 Mint", "27044965",
+     "Card 12 from the 2005 EX Delta Species set.", "#c8b5e2"),
+    ("goku", "son-goku-fp001-fusion-world-psa10", "Son Goku, PSA 10",
+     "Son Goku FP-001 Top Prize", "PSA 10 Gem Mint", "97558973",
+     "A 2024 Dragon Ball Fusion World prize card, number 216 of 777.", "#f0a765"),
+    ("nami", "nami-007-op06-treasure-rare-psa10", "Nami, PSA 10",
+     "Nami OP06 Treasure Rare", "PSA 10 Gem Mint", "89262433",
+     "Card 007 from the 2024 One Piece set OP06.", "#86cbbd"),
+]

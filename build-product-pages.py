@@ -355,6 +355,15 @@ VINTAGE_COLLECTION_SLUGS = {
 }
 
 
+def rail_link(p):
+    """The slabs on /slab-rail can be turned over there, so say so on their own page."""
+    hit = next((i for i, slug, *_ in _content().RAIL if slug == p["slug"]), None)
+    if not hit:
+        return ""
+    return ('        <p class="product-page__vintage">Want to see the back? '
+            f'<a href="/slab-rail#{hit}">Turn this slab over in 3D</a>.</p>\n')
+
+
 def vintage_collection_link(p):
     """Contextual link back to the vintage collection, for ranking product pages."""
     if p["slug"] not in VINTAGE_COLLECTION_SLUGS and "vintage" not in p["tags"]:
@@ -969,7 +978,7 @@ def build():
             seen_on=seen_on_block(slug, sc),
             firstdibs=firstdibs_block("firstdibs-product-" + slug),
             related=related_for(p, products),
-            vintage_link=vintage_collection_link(p),
+            vintage_link=rail_link(p) + vintage_collection_link(p),
             info=info_block(p, sc, section_label, price_hidden),
             gallery_btn=(
                 '        <p class="product-stage__more"><button type="button" class="btn btn--outline btn--sm" '

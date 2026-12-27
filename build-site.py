@@ -505,14 +505,8 @@ def category_page(cat, items, counts, header, footer):
 # The swinging slab rail (/slab-rail). The page and js/slab-rail.js are made in
 # the separate hef-slab-rail project; this keeps its plain list and the doorways
 # in step with stock. A slab needs its cut-out pictures before it can go here.
-RAIL = [
-    ("charizard", "charizard-092-stormfront-jp-psa10", "Charizard, PSA 10"),
-    ("pikachu", "pikachu-001-gold-star-gift-box-psa9", "Pikachu Gold Star, PSA 9"),
-    ("lugia", "shining-lugia-sm82-promo-psa10", "Shining Lugia, PSA 10"),
-    ("mewtwo", "mewtwo-holo-delta-species-psa9", "Mewtwo, PSA 9"),
-    ("goku", "son-goku-fp001-fusion-world-psa10", "Son Goku, PSA 10"),
-    ("nami", "nami-007-op06-treasure-rare-psa10", "Nami, PSA 10"),
-]
+# The slabs themselves are RAIL in site_content.py.
+RAIL = [r[:3] for r in bpp._content().RAIL]
 
 RAIL_STYLE = """<style>
 .rail-door { display: grid; grid-template-columns: 236px 1fr; align-items: end; gap: 0 26px; position: relative; overflow: hidden; border-radius: var(--radius); background: radial-gradient(90% 120% at 40% 10%, #ee9a77, #e0835e 55%, #cf734f); color: #17110d; text-decoration: none; padding: 0 22px 0 36px; }
@@ -544,8 +538,33 @@ def rail_items(products):
 
 
 def rail_list(products):
-    return "".join(f'    <a href="/products/{s}"><img src="/images/slab-rail/{i}-f-card.webp" alt="" loading="lazy">'
-                   f'{html.escape(n)}</a>\n' for i, s, n in rail_items(products))
+    """One tile a slab, under the rail: what it is, its grade and cert, and its own page."""
+    out = []
+    for i, slug, _, name, grade, cert, line, colour in bpp._content().RAIL:
+        p = products.get(slug)
+        if not p or not in_stock(p):
+            continue
+        ask = p["enquiry"] or p["price"] > bpp.ENQUIRY_THRESHOLD
+        n = html.escape(name)
+        # keep "FP-001" on one line
+        shown = re.sub(r"(\S+-\S+)", r'<span class="keep">\1</span>', n)
+        out.append(
+            f'        <li>\n'
+            f'          <a class="tile" href="/products/{slug}" style="background:{colour}"><img src="/images/slab-rail/{i}-slab.webp" '
+            f'alt="{n}, {grade}, front of the slab" width="454" height="874" loading="lazy"></a>\n'
+            f'          <h3><a href="/products/{slug}">{shown}</a></h3>\n'
+            f'          <p>{html.escape(line)}</p>\n'
+            f'          <p>{grade}<br>Cert {cert}</p>\n'
+            f'          <p class="cost">{"Enquire for price" if ask else f"${p['price']:,} AUD"}</p>\n'
+            f'          <a class="turn" href="#{i}">Turn it over</a>\n'
+            f'        </li>\n')
+    return "".join(out) or '        <li><p>Every slab on the rail has sold.</p></li>\n'
+
+
+def rail_ld(products):
+    return list_ld("PSA graded slabs on the rail", "/slab-rail",
+                   [("Home", "/"), ("PSA Graded", "/graded-cards"), ("The Slab Rail", "/slab-rail")],
+                   [products[s] for _, s, _ in rail_items(products)])
 
 
 def rail_door(products):
@@ -553,7 +572,7 @@ def rail_door(products):
     items = rail_items(products)
     if not items:
         return ""
-    imgs = "".join(f'<img src="/images/slab-rail/{i}-door.webp" alt="" width="454" height="874" loading="lazy">'
+    imgs = "".join(f'<img src="/images/slab-rail/{i}-slab.webp" alt="" width="454" height="874" loading="lazy">'
                    for i, _, _ in items)
     return f'''  <section class="rail-door-section" style="padding:2.5rem 0;" aria-label="The slab rail">
     <div class="container">
@@ -885,9 +904,11 @@ def sync_chrome(header, footer):
 def sync_sitemap(cats):
     s = read("sitemap.xml")
     today = datetime.date.today().isoformat()
+    rail_pics = "".join(f"    <image:image>\n      <image:loc>{SITE}/images/slab-rail/{n}.{ext}</image:loc>\n    </image:image>\n"
+                        for n, ext in [("share-rail", "jpg")] + [(f"{i}-slab", "webp") for i, _, _ in RAIL])
     rows = "".join(
         f"  <url>\n    <loc>{SITE}/{slug}</loc>\n    <lastmod>{today}</lastmod>\n"
-        f"    <changefreq>daily</changefreq>\n    <priority>{prio}</priority>\n  </url>\n"
+        f"    <changefreq>daily</changefreq>\n    <priority>{prio}</priority>\n{rail_pics if slug == 'slab-rail' else ''}  </url>\n"
         for slug, prio in [("shop", "0.9")] + [(c["slug"], "0.8") for c in cats]
         + [("slab-rail", "0.6"), ("sold", "0.4"), ("videos", "0.5")])
     block = "  <!-- BUILD:categories -->\n" + rows + "  <!-- /BUILD:categories -->\n"
@@ -960,7 +981,10 @@ def build():
     print(f"  ✓ homepage: {len(picks)} featured, {len(cats)} category tiles, "
           f"hero fan: {', '.join(p['slug'] for p in fan_picks) or 'none'}")
 
-    write("slab-rail.html", region(read("slab-rail.html"), "rail-list", rail_list(products), "slab-rail.html"))
+    rail = read("slab-rail.html")
+    for name, content in (("rail-list", rail_list(products)), ("rail-ld", rail_ld(products)), ("rail-footer", "  " + footer)):
+        rail = region(rail, name, content, "slab-rail.html")
+    write("slab-rail.html", rail)
     print(f"  ✓ /slab-rail: {len(rail_items(products))} slabs on the rail")
 
     write("videos.html", videos_page(products, header, footer))
