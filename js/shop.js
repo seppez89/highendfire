@@ -25,7 +25,7 @@
         el: card,
         grid: grid,
         order: i,
-        // Slabs carry no figure: they sort as the dearest and sit out the price filter.
+        // Pieces sold by enquiry carry no figure: they sort as the dearest and sit out the price filter.
         price: parseFloat(card.getAttribute('data-product-price')) || Infinity,
         // The shop page lists the whole catalogue; sold pieces live on /sold.
         sold: card.getAttribute('data-stock') === '0'

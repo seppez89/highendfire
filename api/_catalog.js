@@ -63,7 +63,7 @@ export function parseCatalog(html) {
     const id = attr(tag, 'data-product-id');
     if (!id) continue;
 
-    // Slabs carry no figure at all, so "no price" is only a fault on other cards.
+    // Pieces sold by enquiry carry no figure, so "no price" is only a fault on the rest.
     const figure = parseFloat(attr(tag, 'data-product-price'));
     const price = isFinite(figure) && figure > 0 ? figure : null;
     const enquiryOnly = attr(tag, 'data-enquiry-only') !== null || price > ENQUIRY_THRESHOLD ||

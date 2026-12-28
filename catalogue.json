@@ -250,11 +250,11 @@
    "section": "pokemon",
    "set": "fossil",
    "condition": "NM — COMPLETE SET",
-   "price": 10000,
+   "price": null,
    "rrp": null,
    "stock": 0,
    "sold": true,
-   "enquiry_only": false,
+   "enquiry_only": true,
    "image": "images/products/fossil-set-1st-ed-1.jpg",
    "url": "https://highendfire.com.au/products/fossil-set-1st-ed"
   },

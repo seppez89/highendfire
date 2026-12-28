@@ -98,9 +98,11 @@ for s, p in products.items():
     slab = "graded" in p["tags"] or re.search(r"\b(PSA|BGS|CGC)\s?\d", f'{p["name"]} {p["condition"]}', re.I)
     if slab and not p["enquiry"]:
         errors.append(f"{s} is a slab with a price: add data-enquiry-only=\"1\" and \"Enquire for price\" in shop.html")
-    if slab and p["price"]:
-        errors.append(f"{s} is a slab with a hidden figure: take data-product-price out of its card in shop.html")
-    if not slab and not p["price"]:
+    # nothing sold by enquiry may carry a figure, even in the page code
+    if p["price"] and (slab or p["enquiry"] or p["price"] > bpp.ENQUIRY_THRESHOLD):
+        errors.append(f"{s} is sold by enquiry but carries a figure: in shop.html take data-product-price out of its "
+                      "card, set data-enquiry-only=\"1\" and show \"Enquire for price\"")
+    if not slab and not p["enquiry"] and not p["price"]:
         errors.append(f"{s} has no data-product-price, so it can't be sold")
 
 # 6. off-site copies
@@ -108,7 +110,7 @@ story = os.path.join(HOME, "claude", "hef-story-sealed", "products.json")
 if os.path.exists(story):
     for row in json.load(open(story, encoding="utf-8")):
         s = row.get("slug")
-        if s in prices and row.get("price") != prices[s]:
+        if prices.get(s) and row.get("price") != prices[s]:
             warns.append(f"hef-story-sealed: {s} is ${row.get('price')} in the story, ${prices[s]} on the site "
                          "(run hef-story-sealed/sync-prices.py)")
 labels = os.path.join(HOME, "claude", "hef-labels", "cards-show.csv")

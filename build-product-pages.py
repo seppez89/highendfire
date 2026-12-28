@@ -311,8 +311,8 @@ def thumb_of(p):
 
 
 def worth(p):
-    """For ordering only. A slab carries no figure, so it ranks above everything
-    that does."""
+    """For ordering only. A piece sold by enquiry carries no figure, so it ranks
+    above everything that does."""
     return p["price"] or 10**6
 
 
