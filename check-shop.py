@@ -86,11 +86,18 @@ if not os.path.exists(cat_path):
     errors.append("catalogue.json missing (run build-catalogue-json.py)")
 else:
     cat = {r["slug"]: r for r in json.loads(rd("catalogue.json"))["products"]}
-    stale = [s for s in products if s not in cat or cat[s]["price"] != prices[s]
+    stale = [s for s in products if s not in cat
+             or cat[s]["price"] != (None if products[s]["enquiry"] else prices[s])
              or cat[s]["stock"] != products[s]["stock"]] + [s for s in cat if s not in products]
     if stale:
         errors.append(f"catalogue.json is stale for {len(stale)} product(s), e.g. {stale[0]} "
                       "(run build-catalogue-json.py)")
+
+# 5b. slabs are sold by enquiry, so none may show a price (Jonathon, 28 Dec 2026)
+for s, p in products.items():
+    slab = "graded" in p["tags"] or re.search(r"\b(PSA|BGS|CGC)\s?\d", f'{p["name"]} {p["condition"]}', re.I)
+    if slab and not p["enquiry"]:
+        errors.append(f"{s} is a slab with a price: add data-enquiry-only=\"1\" and \"Enquire for price\" in shop.html")
 
 # 6. off-site copies
 story = os.path.join(HOME, "claude", "hef-story-sealed", "products.json")

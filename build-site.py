@@ -69,7 +69,7 @@ CATEGORIES = [
          title="PSA Graded Cards Australia | PSA 10 Slabs | High End Fire",
          h1='PSA GRADED POKEMON CARDS <span class="gradient-text">FOR SALE</span> IN AUSTRALIA',
          desc="PSA graded Pokemon, One Piece and Dragon Ball cards from Adelaide. Every slab photographed, tracked shipping across Australia. We also buy PSA slabs.",
-         intro="PSA graded Pokemon cards for sale in Australia, plus Dragon Ball and One Piece slabs. Every slab is photographed. The top-end pieces are sold by enquiry, so you can ask for more photos or a video before you commit. Every slab carries a certification number on its label, which you can look up on PSA's website to confirm the card and grade, and Australian orders ship tracked for $10 AUD.",
+         intro="PSA graded Pokemon cards for sale in Australia, plus Dragon Ball and One Piece slabs. Every slab is photographed. Every slab is sold by enquiry, so you can ask for more photos or a video before you commit. Every slab carries a certification number on its label, which you can look up on PSA's website to confirm the card and grade, and Australian orders ship tracked for $10 AUD.",
          match=lambda p: "graded" in p["tags"]),
     dict(slug="japanese-pokemon-cards", chip="Japanese", tile="Japanese",
          title="Japanese Pokemon Cards Adelaide | High End Fire",

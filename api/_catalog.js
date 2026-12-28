@@ -80,7 +80,10 @@ export function parseCatalog(html) {
       // switch, or a hand-made request, would otherwise still reach checkout.
       // Price alone is enough: a new card over the threshold is enquiry-only even
       // if whoever added it forgot the attribute.
-      enquiryOnly: attr(tag, 'data-enquiry-only') !== null || price > ENQUIRY_THRESHOLD,
+      // So is any graded slab, whatever it costs (same test in js/cart.js and check-shop.py).
+      enquiryOnly: attr(tag, 'data-enquiry-only') !== null || price > ENQUIRY_THRESHOLD ||
+        /\bgraded\b/.test(attr(tag, 'data-tags') || '') ||
+        /\b(PSA|BGS|CGC)\s?\d/i.test(`${attr(tag, 'data-product-name')} ${attr(tag, 'data-product-condition')}`),
     });
   }
 
