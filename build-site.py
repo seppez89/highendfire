@@ -604,8 +604,8 @@ HERO_RAIL_STYLE = """<style>
 .hero-rail__shine { position: absolute; inset: 15% 1% 1%; overflow: hidden; border-radius: 6%/4%; pointer-events: none; }
 .hero-rail__shine i { position: absolute; top: -5%; bottom: -5%; left: 26%; width: 34%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .3), transparent); transform: skewX(-18deg); }
 /* the paper tag that says what this is */
-.hero-rail__tag { flex-basis: 98px; }
-.hero-rail__tag .hero-rail__swing { height: auto; padding-top: 44px; }
+.hero-rail__tag { flex-basis: 106px; margin: 0 -4px; }
+.hero-rail__tag .hero-rail__swing { height: auto; padding: 44px 4px 4px; }   /* the clear edge keeps the tilted paper smooth in Safari */
 .hero-rail__tag .hero-rail__swing::before { content: ""; position: absolute; left: 50%; top: 0; width: 16px; height: 58px; margin-left: -8px; border: 2px solid #e7bd58; border-radius: 9px; }
 .hero-rail__paper { position: relative; display: block; padding: 24px 10px 13px; text-align: center; color: #17110d; background: radial-gradient(circle at 50% 12px, transparent 4.5px, #f7ead3 5px); clip-path: polygon(20% 0, 80% 0, 100% 17%, 100% 100%, 0 100%, 0 17%); transition: filter .2s; }
 .hero-rail__tag:hover .hero-rail__paper { filter: brightness(1.08); }
@@ -614,6 +614,7 @@ HERO_RAIL_STYLE = """<style>
 /* the fan's empty corners must not swallow clicks meant for the rail */
 .hero__stage, .hero__fan { pointer-events: none; }
 .hero__stage .hero-card { pointer-events: auto; }
+.touch-bloom { mix-blend-mode: normal; }   /* same fix as css/style.css, for phones still holding the old stylesheet */
 @keyframes railBar { from { transform: scaleX(0); } to { transform: none; } }
 @keyframes railGlint { 0%, 45% { transform: translateX(-110%); } 100% { transform: translateX(400%); } }
 @keyframes railIn { from { transform: translateX(105vw); } to { transform: none; } }
