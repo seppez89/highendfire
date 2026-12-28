@@ -310,6 +310,12 @@ def thumb_of(p):
     return ("/" + m.group(1).lstrip("/")) if m else None
 
 
+def worth(p):
+    """For ordering only. A slab carries no figure, so it ranks above everything
+    that does."""
+    return p["price"] or 10**6
+
+
 def related_for(p, products, n=4):
     """In-stock pieces from the same shelf, closest in price first. Gives every
     product page real internal links instead of being a dead end."""
@@ -321,7 +327,7 @@ def related_for(p, products, n=4):
     # Sealed boxes suggest other sealed boxes, singles suggest singles.
     sealed = lambda q: q["slug"] in SEALED_PRODUCTS
     same.sort(key=lambda q: (q["section"] != p["section"], sealed(q) != sealed(p),
-                             abs(q["price"] - p["price"])))
+                             abs(worth(q) - worth(p))))
     picks = same[:n]
     if not picks:
         return ""

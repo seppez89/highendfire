@@ -98,6 +98,10 @@ for s, p in products.items():
     slab = "graded" in p["tags"] or re.search(r"\b(PSA|BGS|CGC)\s?\d", f'{p["name"]} {p["condition"]}', re.I)
     if slab and not p["enquiry"]:
         errors.append(f"{s} is a slab with a price: add data-enquiry-only=\"1\" and \"Enquire for price\" in shop.html")
+    if slab and p["price"]:
+        errors.append(f"{s} is a slab with a hidden figure: take data-product-price out of its card in shop.html")
+    if not slab and not p["price"]:
+        errors.append(f"{s} has no data-product-price, so it can't be sold")
 
 # 6. off-site copies
 story = os.path.join(HOME, "claude", "hef-story-sealed", "products.json")
@@ -111,7 +115,7 @@ labels = os.path.join(HOME, "claude", "hef-labels", "cards-show.csv")
 if os.path.exists(labels):
     import html as _html
     words = lambda s: set(re.findall(r"[a-z0-9]+", _html.unescape(s).lower()))
-    by_name = {p["name"]: p["price"] for p in products.values()}
+    by_name = {p["name"]: p["price"] for p in products.values() if p["price"]}  # slabs have none
     with open(labels, newline="", encoding="utf-8") as f:
         for row in csv.reader(f):
             if len(row) < 2 or not row[0].strip().isdigit():

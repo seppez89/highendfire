@@ -63,8 +63,13 @@ export function parseCatalog(html) {
     const id = attr(tag, 'data-product-id');
     if (!id) continue;
 
-    const price = parseFloat(attr(tag, 'data-product-price'));
-    if (!isFinite(price) || price <= 0) continue;
+    // Slabs carry no figure at all, so "no price" is only a fault on other cards.
+    const figure = parseFloat(attr(tag, 'data-product-price'));
+    const price = isFinite(figure) && figure > 0 ? figure : null;
+    const enquiryOnly = attr(tag, 'data-enquiry-only') !== null || price > ENQUIRY_THRESHOLD ||
+      /\bgraded\b/.test(attr(tag, 'data-tags') || '') ||
+      /\b(PSA|BGS|CGC)\s?\d/i.test(`${attr(tag, 'data-product-name')} ${attr(tag, 'data-product-condition')}`);
+    if (price === null && !enquiryOnly) continue;
 
     const rawStock = parseInt(attr(tag, 'data-stock'), 10);
 
@@ -81,9 +86,7 @@ export function parseCatalog(html) {
       // Price alone is enough: a new card over the threshold is enquiry-only even
       // if whoever added it forgot the attribute.
       // So is any graded slab, whatever it costs (same test in js/cart.js and check-shop.py).
-      enquiryOnly: attr(tag, 'data-enquiry-only') !== null || price > ENQUIRY_THRESHOLD ||
-        /\bgraded\b/.test(attr(tag, 'data-tags') || '') ||
-        /\b(PSA|BGS|CGC)\s?\d/i.test(`${attr(tag, 'data-product-name')} ${attr(tag, 'data-product-condition')}`),
+      enquiryOnly,
     });
   }
 

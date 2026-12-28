@@ -25,19 +25,20 @@
         el: card,
         grid: grid,
         order: i,
-        price: parseFloat(card.getAttribute('data-product-price')) || 0,
+        // Slabs carry no figure: they sort as the dearest and sit out the price filter.
+        price: parseFloat(card.getAttribute('data-product-price')) || Infinity,
         // The shop page lists the whole catalogue; sold pieces live on /sold.
         sold: card.getAttribute('data-stock') === '0'
       });
     });
   });
 
-  var range = { min: 0, max: Infinity };
+  var range = { min: 0, max: Infinity, all: true };
 
   function apply() {
     var shown = 0;
     cards.forEach(function (c) {
-      var ok = (soldPage || !c.sold) && c.price >= range.min && c.price < range.max;
+      var ok = (soldPage || !c.sold) && c.price >= range.min && (c.price < range.max || range.all);
       c.el.hidden = !ok;
       if (ok) {
         shown++;
@@ -61,8 +62,7 @@
     grids.forEach(function (grid) {
       var mine = cards.filter(function (c) { return c.grid === grid; });
       mine.sort(function (a, b) {
-        if (mode === 'price-asc') return a.price - b.price || a.order - b.order;
-        if (mode === 'price-desc') return b.price - a.price || a.order - b.order;
+        if (mode !== 'featured' && a.price !== b.price) return (a.price < b.price) === (mode === 'price-asc') ? -1 : 1;
         return a.order - b.order;
       });
       mine.forEach(function (c) { grid.appendChild(c.el); });
@@ -73,7 +73,7 @@
     btn.addEventListener('click', function () {
       var parts = btn.getAttribute('data-price').split('-');
       range = parts[0] === 'all'
-        ? { min: 0, max: Infinity }
+        ? { min: 0, max: Infinity, all: true }
         : { min: parseFloat(parts[0]) || 0, max: parts[1] ? parseFloat(parts[1]) : Infinity };
       priceBtns.forEach(function (b) {
         var on = b === btn;

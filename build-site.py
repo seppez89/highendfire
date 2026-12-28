@@ -89,7 +89,7 @@ CATEGORIES = [
          desc="Dragon Ball Super Card Game Fusion World singles for sale in Australia: secret rares, alt arts, gold energy markers and PSA slabs.",
          intro="Dragon Ball Super Card Game: Fusion World singles. Secret rares, alternate arts, gold energy markers and graded top prizes.",
          match=lambda p: p["section"] == "dragonball"),
-    dict(slug="one-piece-cards", chip="One Piece", tile="One Piece",
+    dict(slug="one-piece-cards", chip="One Piece", tile="One Piece", face="op-romance-dawn-blue",
          title="One Piece Card Game Australia | High End Fire",
          h1='ONE PIECE <span class="gradient-text">TCG</span>',
          desc="One Piece Card Game for sale in Australia: PSA graded singles and sealed first-wave boxes, shipped tracked from Adelaide.",
@@ -697,7 +697,9 @@ def category_tiles(members, live):
         if not items:
             continue
         # most valuable piece not already fronting another tile
-        ranked = sorted((p for p in items if thumb(p)), key=lambda p: -p["price"])
+        ranked = sorted((p for p in items if thumb(p)), key=lambda p: -bpp.worth(p))
+        # "face" pins a tile's picture: slabs carry no figure to rank by
+        ranked.sort(key=lambda p: p["slug"] != cat.get("face"))
         face = next((p for p in ranked if p["slug"] not in used), ranked[0] if ranked else None)
         if not face:
             continue
@@ -710,7 +712,7 @@ def category_tiles(members, live):
           </span>
         </a>''')
     # An "everything" tile squares the grid off and gives the shop page a door.
-    rest = sorted((p for p in live if thumb(p) and p["slug"] not in used), key=lambda p: -p["price"])
+    rest = sorted((p for p in live if thumb(p) and p["slug"] not in used), key=lambda p: -bpp.worth(p))
     if rest:
         tiles.append(f'''        <a class="cat-tile cat-tile--all" href="/shop">
           <img class="cat-tile__img" src="{thumb(rest[0])}" alt="{html.escape(rest[0].get("alt") or plain(rest[0]["name"]), quote=True)}" width="390" height="390" loading="lazy">
