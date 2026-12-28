@@ -69,7 +69,7 @@ CATEGORIES = [
          title="PSA Graded Cards Australia | PSA 10 Slabs | High End Fire",
          h1='PSA GRADED POKEMON CARDS <span class="gradient-text">FOR SALE</span> IN AUSTRALIA',
          desc="PSA graded Pokemon, One Piece and Dragon Ball cards from Adelaide. Every slab photographed, tracked shipping across Australia. We also buy PSA slabs.",
-         intro="PSA graded Pokemon cards for sale in Australia, plus Dragon Ball and One Piece slabs. Every slab is photographed. The top-end pieces are sold by enquiry, so you can ask for more photos or a video before you commit. Every slab carries a certification number on its label, which you can look up on PSA's website to confirm the card and grade, and Australian orders ship tracked for $10 AUD.",
+         intro="PSA graded Pokemon cards for sale in Australia, plus Dragon Ball and One Piece slabs. Every slab is photographed. Every slab is sold by enquiry, so you can ask for more photos or a video before you commit. Every slab carries a certification number on its label, which you can look up on PSA's website to confirm the card and grade, and Australian orders ship tracked for $10 AUD.",
          match=lambda p: "graded" in p["tags"]),
     dict(slug="japanese-pokemon-cards", chip="Japanese", tile="Japanese",
          title="Japanese Pokemon Cards Adelaide | High End Fire",
@@ -89,7 +89,7 @@ CATEGORIES = [
          desc="Dragon Ball Super Card Game Fusion World singles for sale in Australia: secret rares, alt arts, gold energy markers and PSA slabs.",
          intro="Dragon Ball Super Card Game: Fusion World singles. Secret rares, alternate arts, gold energy markers and graded top prizes.",
          match=lambda p: p["section"] == "dragonball"),
-    dict(slug="one-piece-cards", chip="One Piece", tile="One Piece",
+    dict(slug="one-piece-cards", chip="One Piece", tile="One Piece", face="op-romance-dawn-blue",
          title="One Piece Card Game Australia | High End Fire",
          h1='ONE PIECE <span class="gradient-text">TCG</span>',
          desc="One Piece Card Game for sale in Australia: PSA graded singles and sealed first-wave boxes, shipped tracked from Adelaide.",
@@ -590,6 +590,73 @@ def rail_door(products):
 '''
 
 
+HERO_RAIL_STYLE = """<style>
+/* Desktop: the rail runs under the menu, in the space the hero already had. Nothing else moves. */
+.hero-rail { --w: 113px; position: absolute; top: -40px; left: 50%; width: 100vw; margin-left: -50vw; pointer-events: none; }
+.hero-rail__bar { position: absolute; left: 0; right: 0; top: 5px; height: 9px; overflow: hidden; background: linear-gradient(#8a5a12, #f6d87c 32%, #c98f2c 62%, #5e3a08); box-shadow: 0 10px 22px rgba(224, 92, 42, .28); transform-origin: 100% 50%; animation: railBar .9s cubic-bezier(.2, .8, .2, 1) .25s both; }
+.hero-rail__bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 26%; background: linear-gradient(90deg, transparent, rgba(255, 250, 225, .85), transparent); transform: translateX(-110%); animation: railGlint 7s ease-in-out 2.4s infinite; }
+.hero-rail__row { position: relative; display: flex; justify-content: flex-end; gap: 8px; padding: 0 max(20px, calc((100vw - 1392px) / 2)) 0 0; }
+.hero-rail__slab { flex: 0 0 var(--w); display: block; position: relative; aspect-ratio: 300 / 578; pointer-events: auto; text-decoration: none; animation: railIn 1.35s cubic-bezier(.14, .82, .26, 1) calc(.5s + var(--i) * .075s) both; }
+.hero-rail__swing { display: block; position: relative; height: 100%; transform-origin: 50% 2%; will-change: transform; }
+.hero-rail__slab img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .55)) drop-shadow(0 0 16px rgba(224, 92, 42, .3)); transition: filter .25s; }
+.hero-rail__slab:hover img, .hero-rail__slab:focus-visible img { filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .55)) drop-shadow(0 0 26px rgba(255, 150, 95, .85)); }
+.hero-rail__slab:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 8px; }
+.hero-rail__shine { position: absolute; inset: 15% 1% 1%; overflow: hidden; border-radius: 6%/4%; pointer-events: none; }
+.hero-rail__shine i { position: absolute; top: -5%; bottom: -5%; left: 26%; width: 34%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .3), transparent); transform: skewX(-18deg); }
+/* the paper tag that says what this is */
+.hero-rail__tag { flex-basis: 106px; margin: 0 -4px; }
+.hero-rail__tag .hero-rail__swing { height: auto; padding: 44px 4px 4px; }   /* the clear edge keeps the tilted paper smooth in Safari */
+.hero-rail__tag .hero-rail__swing::before { content: ""; position: absolute; left: 50%; top: 0; width: 16px; height: 58px; margin-left: -8px; border: 2px solid #e7bd58; border-radius: 9px; }
+.hero-rail__paper { position: relative; display: block; padding: 24px 10px 13px; text-align: center; color: #17110d; background: radial-gradient(circle at 50% 12px, transparent 4.5px, #f7ead3 5px); clip-path: polygon(20% 0, 80% 0, 100% 17%, 100% 100%, 0 100%, 0 17%); transition: filter .2s; }
+.hero-rail__tag:hover .hero-rail__paper { filter: brightness(1.08); }
+.hero-rail__paper b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 29px; line-height: .9; letter-spacing: .01em; }
+.hero-rail__paper span { display: block; margin-top: 7px; font-size: 14px; line-height: 1.25; font-weight: 700; color: #a8380f; }
+/* the fan's empty corners must not swallow clicks meant for the rail */
+.hero__stage, .hero__fan { pointer-events: none; }
+.hero__stage .hero-card { pointer-events: auto; }
+.touch-bloom { mix-blend-mode: normal; }   /* same fix as css/style.css, for phones still holding the old stylesheet */
+@keyframes railBar { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes railGlint { 0%, 45% { transform: translateX(-110%); } 100% { transform: translateX(400%); } }
+@keyframes railIn { from { transform: translateX(105vw); } to { transform: none; } }
+/* fewer slabs as the window narrows, so the tag never touches the words */
+@media (max-width: 1409px) { .hero-rail { --w: 100px; } }
+@media (min-width: 961px) and (max-width: 1269px) { .hero-rail__slab:nth-child(n+7) { display: none; } }
+@media (min-width: 961px) and (max-width: 1129px) { .hero-rail { --w: 92px; } .hero-rail__slab:nth-child(n+6) { display: none; } }
+@media (min-width: 961px) and (max-width: 1010px) { .hero-rail__slab:nth-child(n+5) { display: none; } }
+/* Phones and tablets: its own strip between the words and the fan. Swipe it. */
+@media (max-width: 960px) {
+  /* Keeps iPhone Safari from re-stacking the hero as a swipe starts, which made it drop the swipe. */
+  .hero__copy, .hero-rail { will-change: transform; }
+  .hero-rail { --w: 112px; position: relative; top: auto; left: auto; width: auto; min-width: 0; margin: 14px -24px -66px; pointer-events: auto; }
+  .hero-rail__row { justify-content: flex-start; justify-content: safe center; padding: 0 20px 30px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .hero-rail__row::-webkit-scrollbar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-rail__bar, .hero-rail__bar::after, .hero-rail__slab { animation: none; } }
+</style>"""
+
+
+def hero_rail(products, fan):
+    """The brass rail across the top of the homepage hero. Sold slabs drop off it; no slabs, no rail.
+    A slab already standing in the fan hangs last, so the same card isn't shown twice side by side."""
+    shown = {p["slug"] for p in fan}
+    items = sorted(rail_items(products), key=lambda r: r[1] in shown)
+    if not items:
+        return ""
+    slabs = "".join(
+        f'''
+          <a class="hero-rail__slab" style="--i:{k}" href="/slab-rail#{i}" aria-label="{html.escape(n, quote=True)}, on the slab rail"><span class="hero-rail__swing"><img src="/images/slab-rail/{i}-hang.webp" alt="" width="300" height="578" fetchpriority="low" draggable="false"><span class="hero-rail__shine"><i></i></span></span></a>'''
+        for k, (i, _, n) in enumerate(items, 1))
+    return f'''      {HERO_RAIL_STYLE}
+      <div class="hero-rail" data-hero-rail role="group" aria-label="The slab rail">
+        <span class="hero-rail__bar"></span>
+        <div class="hero-rail__row">
+          <a class="hero-rail__slab hero-rail__tag" style="--i:0" href="/slab-rail"><span class="hero-rail__swing"><span class="hero-rail__paper"><b>The Slab Rail</b><span>Open one</span></span></span></a>{slabs}
+        </div>
+      </div>
+      <script src="/js/hero-rail.js" defer></script>
+'''
+
+
 def featured_block(products, live):
     picks = [products[s] for s in FEATURED if s in products and in_stock(products[s])]
     for p in live:                      # top up if something on the list has sold
@@ -630,7 +697,9 @@ def category_tiles(members, live):
         if not items:
             continue
         # most valuable piece not already fronting another tile
-        ranked = sorted((p for p in items if thumb(p)), key=lambda p: -p["price"])
+        ranked = sorted((p for p in items if thumb(p)), key=lambda p: -bpp.worth(p))
+        # "face" pins a tile's picture: slabs carry no figure to rank by
+        ranked.sort(key=lambda p: p["slug"] != cat.get("face"))
         face = next((p for p in ranked if p["slug"] not in used), ranked[0] if ranked else None)
         if not face:
             continue
@@ -643,7 +712,7 @@ def category_tiles(members, live):
           </span>
         </a>''')
     # An "everything" tile squares the grid off and gives the shop page a door.
-    rest = sorted((p for p in live if thumb(p) and p["slug"] not in used), key=lambda p: -p["price"])
+    rest = sorted((p for p in live if thumb(p) and p["slug"] not in used), key=lambda p: -bpp.worth(p))
     if rest:
         tiles.append(f'''        <a class="cat-tile cat-tile--all" href="/shop">
           <img class="cat-tile__img" src="{thumb(rest[0])}" alt="{html.escape(rest[0].get("alt") or plain(rest[0]["name"]), quote=True)}" width="390" height="390" loading="lazy">
@@ -975,6 +1044,7 @@ def build():
     idx = region(idx, "legacy-links", legacy_links(products), "index.html")
     fan, fan_picks = hero_cards(products, live)
     idx = region(idx, "hero-cards", fan, "index.html")
+    idx = region(idx, "hero-rail", hero_rail(products, fan_picks), "index.html")
     idx = region(idx, "shorts", shorts_block(), "index.html")
     idx = region(idx, "rail-door", rail_door(products), "index.html")
     write("index.html", idx)

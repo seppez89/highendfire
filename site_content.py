@@ -158,8 +158,8 @@ GUIDES = {
         ("How PSA grades work",
          "PSA grades cards from 1 to 10. A 10 is Gem Mint and a 9 is Mint. Every slab carries a certification "
          "number on its label, which you can look up on PSA's website to confirm the card and grade."),
-        ("Why some slabs say Enquire",
-         "The top-end pieces are sold in conversation, not through the cart. You can ask for more photos or a video, "
+        ("Why slabs say Enquire",
+         "Every slab is sold in conversation, not through the cart. You can ask for more photos or a video, "
          "and payment and delivery are arranged with you directly."),
         ("Shipping and packaging in Australia",
          "Orders are dispatched within 1 business day of cleared payment. Australian orders go tracked with "
@@ -172,7 +172,11 @@ GUIDES = {
          "<a href=\"/sell-psa-slabs-adelaide\">how selling a slab works</a>."),
         ("Who graded cards suit",
          "A PSA slab suits a graded card collector who wants the grade and certification number on the "
-         "label. Top end pieces marked Enquire are sold in conversation, with more photos or a video on request."),
+         "label. Slabs are sold in conversation, with more photos or a video on request."),
+        ("Is your card worth grading?",
+         "It depends on the grade you expect, the grading fee and what the card sells for raw. Put your numbers into the "
+         "<a href=\"https://www.essetech.com.au/kits/free/card-grading-profit-calculator-australia/\" target=\"_blank\" "
+         "rel=\"noopener\">free card grading calculator</a> on the Essetech website. It works in Australian dollars."),
     ]),
     "japanese-pokemon-cards": ("Buying Japanese Pokemon cards", [
         ("Why collectors buy Japanese",
@@ -319,7 +323,7 @@ CATEGORY_FAQS = {
          "Adelaide. Each slab is photographed, and the grade and certification number are on the listing so you "
          "can check them on PSA's website."),
         ("How do I buy graded Pokemon cards from High End Fire?",
-         "Some slabs can be added to the cart. Top-end pieces marked Enquire are sold in conversation: ask for "
+         "Press Enquire on the slab you want. Every slab is sold in conversation: ask for "
          "more photos or a video, then payment and delivery are arranged with you directly."),
         ("Do you have PSA Pokemon cards for sale?",
          "Yes. Current PSA Pokemon slabs are listed above. Stock changes when a piece sells. Looking for a "

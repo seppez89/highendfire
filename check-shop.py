@@ -86,25 +86,38 @@ if not os.path.exists(cat_path):
     errors.append("catalogue.json missing (run build-catalogue-json.py)")
 else:
     cat = {r["slug"]: r for r in json.loads(rd("catalogue.json"))["products"]}
-    stale = [s for s in products if s not in cat or cat[s]["price"] != prices[s]
+    stale = [s for s in products if s not in cat
+             or cat[s]["price"] != (None if products[s]["enquiry"] else prices[s])
              or cat[s]["stock"] != products[s]["stock"]] + [s for s in cat if s not in products]
     if stale:
         errors.append(f"catalogue.json is stale for {len(stale)} product(s), e.g. {stale[0]} "
                       "(run build-catalogue-json.py)")
+
+# 5b. slabs are sold by enquiry, so none may show a price (Jonathon, 28 Dec 2026)
+for s, p in products.items():
+    slab = "graded" in p["tags"] or re.search(r"\b(PSA|BGS|CGC)\s?\d", f'{p["name"]} {p["condition"]}', re.I)
+    if slab and not p["enquiry"]:
+        errors.append(f"{s} is a slab with a price: add data-enquiry-only=\"1\" and \"Enquire for price\" in shop.html")
+    # nothing sold by enquiry may carry a figure, even in the page code
+    if p["price"] and (slab or p["enquiry"] or p["price"] > bpp.ENQUIRY_THRESHOLD):
+        errors.append(f"{s} is sold by enquiry but carries a figure: in shop.html take data-product-price out of its "
+                      "card, set data-enquiry-only=\"1\" and show \"Enquire for price\"")
+    if not slab and not p["enquiry"] and not p["price"]:
+        errors.append(f"{s} has no data-product-price, so it can't be sold")
 
 # 6. off-site copies
 story = os.path.join(HOME, "claude", "hef-story-sealed", "products.json")
 if os.path.exists(story):
     for row in json.load(open(story, encoding="utf-8")):
         s = row.get("slug")
-        if s in prices and row.get("price") != prices[s]:
+        if prices.get(s) and row.get("price") != prices[s]:
             warns.append(f"hef-story-sealed: {s} is ${row.get('price')} in the story, ${prices[s]} on the site "
                          "(run hef-story-sealed/sync-prices.py)")
 labels = os.path.join(HOME, "claude", "hef-labels", "cards-show.csv")
 if os.path.exists(labels):
     import html as _html
     words = lambda s: set(re.findall(r"[a-z0-9]+", _html.unescape(s).lower()))
-    by_name = {p["name"]: p["price"] for p in products.values()}
+    by_name = {p["name"]: p["price"] for p in products.values() if p["price"]}  # slabs have none
     with open(labels, newline="", encoding="utf-8") as f:
         for row in csv.reader(f):
             if len(row) < 2 or not row[0].strip().isdigit():

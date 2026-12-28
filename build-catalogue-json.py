@@ -41,7 +41,8 @@ def build():
             "section": p["section"],
             "set": p["set"],
             "condition": p["condition"],
-            "price": p["price"],          # what the customer is charged
+            # what the customer is charged; null when the shop says "Enquire for price"
+            "price": None if p["enquiry"] else p["price"],
             "rrp": p["rrp"] or None,       # regular price while on sale, else null
             "stock": p["stock"],
             "sold": p["stock"] == 0,

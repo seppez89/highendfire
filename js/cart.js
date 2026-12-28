@@ -67,10 +67,17 @@
   // script sits below every product card), so both the attribute and the swapped
   // buttons are in place before init() reads stock and before main.js binds
   // [data-enquire].
+  // Slabs are always enquiry-only, whatever they cost (Jonathon, 28 Dec 2026).
+  // Same test in api/_catalog.js and check-shop.py.
+  function isSlab(card) {
+    return /\bgraded\b/.test(card.getAttribute('data-tags') || '') ||
+      /\b(PSA|BGS|CGC)\s?\d/i.test(card.getAttribute('data-product-name') + ' ' + card.getAttribute('data-product-condition'));
+  }
+
   function applyEnquiryThreshold() {
     document.querySelectorAll('.product-card[data-product-id]').forEach(function (card) {
       var price = parseFloat(card.getAttribute('data-product-price'));
-      if (!isFinite(price) || price <= ENQUIRY_THRESHOLD) return;
+      if (!isSlab(card) && (!isFinite(price) || price <= ENQUIRY_THRESHOLD)) return;
 
       card.setAttribute('data-enquiry-only', '1');
 
@@ -85,7 +92,7 @@
       // A dollar figure next to an Enquire button reads as a price the buyer
       // can just pay — the point of enquiry-only is that they can't. Reuses the
       // --soon modifier already styled for "Prices TBA" cards.
-      card.querySelectorAll('.product-card__price').forEach(function (span) {
+      card.querySelectorAll('.product-card__price:not(.product-card__price--soon)').forEach(function (span) {
         span.classList.remove('price-shimmer');
         span.classList.add('product-card__price--soon');
         span.textContent = 'Enquire for price';

@@ -26,7 +26,11 @@ sig/
 # Build scripts and their cache — the site is static, nothing here runs on
 # Vercel, and unignored files are publicly readable.
 *.py
+*.sh
 __pycache__/
+
+# Newsletter shell, pasted into the email tool by hand. Not a page.
+email/template.html
 
 # Build-time config for the Merchant Center feed. Read by the Python scripts
 # locally and baked into the output, so nothing needs them at runtime.
