@@ -173,6 +173,10 @@ GUIDES = {
         ("Who graded cards suit",
          "A PSA slab suits a graded card collector who wants the grade and certification number on the "
          "label. Slabs are sold in conversation, with more photos or a video on request."),
+        ("Is your card worth grading?",
+         "It depends on the grade you expect, the grading fee and what the card sells for raw. Put your numbers into the "
+         "<a href=\"https://www.essetech.com.au/kits/free/card-grading-profit-calculator-australia/\" target=\"_blank\" "
+         "rel=\"noopener\">free card grading calculator</a> on the Essetech website. It works in Australian dollars."),
     ]),
     "japanese-pokemon-cards": ("Buying Japanese Pokemon cards", [
         ("Why collectors buy Japanese",
