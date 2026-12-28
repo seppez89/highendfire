@@ -167,14 +167,17 @@ GUIDES = {
          "message us and we'll add Extra Cover. Every order is tracked and packed properly. "
          "See the <a href=\"/#shipping\">shipping policy</a>."),
         ("Do you buy graded slabs?",
-         "Yes. I buy PSA, BGS and CGC slabs, any grade. Send the cert number and get a free written offer "
-         "within 24 hours. <a href=\"/sell\">Sell Pokemon cards in Adelaide</a> or see "
+         "Yes. I buy selected high-end PSA, BGS and CGC slabs, roughly $200+ AUD, at a set percentage. "
+         "Send the cert number for a free written offer within 24 hours. "
+         "<a href=\"/sell\">Sell high-end cards in Adelaide</a> or see "
          "<a href=\"/sell-psa-slabs-adelaide\">how selling a slab works</a>."),
         ("Who graded cards suit",
          "A PSA slab suits a graded card collector who wants the grade and certification number on the "
          "label. Slabs are sold in conversation, with more photos or a video on request."),
         ("Is your card worth grading?",
-         "It depends on the grade you expect, the grading fee and what the card sells for raw. Put your numbers into the "
+         "It depends on the grade you expect, the grading fee and what the card sells for raw. Check recent Australian "
+         "sold prices on <a href=\"https://fireprice.vercel.app\" target=\"_blank\" rel=\"noopener\">FirePrice</a>, "
+         "High End Fire's Australian Pokemon card price tracker, then put your numbers into the "
          "<a href=\"https://www.essetech.com.au/kits/free/card-grading-profit-calculator-australia/\" target=\"_blank\" "
          "rel=\"noopener\">free card grading calculator</a> on the Essetech website. It works in Australian dollars."),
     ]),
@@ -329,8 +332,9 @@ CATEGORY_FAQS = {
          "Yes. Current PSA Pokemon slabs are listed above. Stock changes when a piece sells. Looking for a "
          "specific graded card? <a href=\"/#contact\">Send an enquiry</a> and I'll keep an eye out."),
         ("Do you buy graded slabs?",
-         "Yes. I buy PSA, BGS and CGC slabs, any grade. Send the cert number for a free written offer within "
-         "24 hours. You can <a href=\"/sell\">sell Pokemon cards in Adelaide</a> or see "
+         "Yes. I buy selected high-end PSA, BGS and CGC slabs, roughly $200+ AUD, at a set percentage. "
+         "Send the cert number for a free written offer within 24 hours. You can "
+         "<a href=\"/sell\">sell high-end cards in Adelaide</a> or see "
          "<a href=\"/sell-psa-slabs-adelaide\">how selling a slab works</a>."),
         ("How are graded cards shipped in Australia?",
          "Australian orders ship tracked with Australia Post for $10 AUD and are dispatched within 1 business "
@@ -435,6 +439,22 @@ AKA = {
 # is longer. {slug: name}
 SEARCH_ALIAS = {
     "tohoku-pikachu-088-sm-p": "Tohoku Pikachu",
+}
+
+# Longer search-snippet leads for high-impression product pages whose
+# generated meta description was under 125 characters. Price and availability
+# are still filled in from shop.html. Do not invent ratings, reviews or stock.
+META_LEADS = {
+    "charizard-vmax-swsh261-promo":
+        "Charizard VMAX SWSH261 Black Star Promo from the Charizard Ultra-Premium Collection",
+    "rayquaza-vmax-tg20-silver-tempest":
+        "Rayquaza VMAX TG20/TG30 Silver Tempest Trainer Gallery, Hideki Ishikawa artwork",
+    "charizard-vstar-swsh262-promo":
+        "Charizard VSTAR SWSH262 Promo from the Charizard Ultra-Premium Collection",
+    "mewtwo-10-base-set":
+        "1999 Pokemon Base Set Mewtwo Holo 10/102, illustrated by Ken Sugimori",
+    "gengar-mimikyu-gx-53-team-up":
+        "Gengar and Mimikyu GX 53/181 Team Up, Mitsuhiro Arita TAG TEAM artwork",
 }
 
 # ---------------------------------------------------------------------------
