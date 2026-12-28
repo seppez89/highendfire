@@ -570,6 +570,8 @@ def meta_closers(p, hidden_price):
         return [
             f"{kind}. Ask Jonathon for photos, condition notes and delivery options.",
             "Ask Jonathon for photos, condition details and delivery options.",
+            "Ask Jonathon for photos and delivery options.",
+            "Sold by enquiry from High End Fire in Adelaide.",
         ]
     return [
         f"{kind} photographed in Adelaide. $10 tracked shipping Australia-wide.",
@@ -596,7 +598,9 @@ def product_meta_description(slug, p, desc_name, current, hidden_price, sc):
     characters using the listing name, availability, listed price and
     Adelaide tracked shipping. No invented ratings, reviews or stock hype."""
     leads = getattr(sc, "META_LEADS", {}) or {}
-    if slug not in leads and len(current) >= META_DESC_SHORT:
+    if slug not in leads and META_DESC_MIN <= len(current) <= META_DESC_MAX:
+        return current
+    if slug not in leads and len(current) >= META_DESC_SHORT and not hidden_price:
         return current
 
     name = leads.get(slug) or desc_name
@@ -615,11 +619,15 @@ def product_meta_description(slug, p, desc_name, current, hidden_price, sc):
     if good:
         return max(good, key=len)
 
-    text = max(options, key=len) if options else head
+    fitting = [t for t in options if len(t) <= META_DESC_MAX]
+    text = max(fitting, key=len) if fitting else (min(options, key=len) if options else head)
     for pad in (" Photographed in Adelaide.",
                 " High End Fire, Adelaide.",
                 " Ships from Adelaide.",
-                " Tracked shipping Australia-wide."):
+                " Tracked shipping Australia-wide.",
+                " Photos on request.",
+                " See the shop.",
+                " Adelaide."):
         if META_DESC_MIN <= len(text) <= META_DESC_MAX:
             return text
         if len(text) >= META_DESC_MIN:
@@ -956,7 +964,10 @@ def build():
 
         # Price stays off enquiry-only pages (and out of their meta description
         # and Offer). The figure is deliberately not shown on the page.
-        hidden_price = p["enquiry"] or p["price"] > ENQUIRY_THRESHOLD
+        hidden_price = (p["enquiry"] or p["price"] > ENQUIRY_THRESHOLD
+                        or "graded" in p["tags"]
+                        or bool(re.search(r"\b(PSA|BGS|CGC)\s?\d",
+                                          f'{p["name"]} {p["condition"]}', re.I)))
         if p["stock"] <= 0:
             availability = "Sold out"
             block = block.replace(">Unavailable<", ">Sold<")
@@ -1049,7 +1060,7 @@ def build():
         # Enquiry-only pieces show "Enquire for price" on the page. An Offer
         # with a price (or the og price tags) would hand search engines the
         # figure the page deliberately leaves out, so those pages carry neither.
-        price_hidden = p["enquiry"] or p["price"] > ENQUIRY_THRESHOLD
+        price_hidden = hidden_price
         if price_hidden:
             del product_ld["offers"]
         price_meta = "" if price_hidden else (

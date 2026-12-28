@@ -24,8 +24,9 @@ Email: jonathon@highendfire.com.au
 - [Shop](https://highendfire.com.au/shop): Everything currently listed
 - [Pokemon cards](https://highendfire.com.au/pokemon-cards): Vintage WOTC holos, Japanese exclusives, modern chase cards and sealed boxes
 - [Sealed Pokemon](https://highendfire.com.au/sealed-pokemon): Factory sealed booster boxes, Elite Trainer Boxes and bundles
-- [Graded cards](https://highendfire.com.au/graded-cards): PSA graded Pokemon, Dragon Ball and One Piece cards
+- [Graded cards](https://highendfire.com.au/graded-cards): PSA graded Pokemon, Dragon Ball and One Piece cards, sold by enquiry
 - [The slab rail](https://highendfire.com.au/slab-rail): PSA graded slabs in stock that can be opened and turned over in 3D, with a short guide to checking a PSA slab before buying
+- [FirePrice](https://fireprice.vercel.app): High End Fire's Australian Pokemon card price tracker, with recent sold prices in Australian dollars
 - [Japanese Pokemon cards](https://highendfire.com.au/japanese-pokemon-cards): Japanese cards and sealed boxes, including releases that never came out in English
 - [Vintage Pokemon cards](https://highendfire.com.au/vintage-pokemon-cards): Cards from 1996 to 2003, including the English Wizards of the Coast era
 - [Dragon Ball cards](https://highendfire.com.au/dragon-ball-cards): Dragon Ball Super Card Game Fusion World singles and PSA slabs

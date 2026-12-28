@@ -68,8 +68,8 @@ CATEGORIES = [
     dict(slug="graded-cards", chip="Graded", tile="PSA Graded",
          title="PSA Graded Cards Australia | PSA 10 Slabs | High End Fire",
          h1='PSA GRADED POKEMON CARDS <span class="gradient-text">FOR SALE</span> IN AUSTRALIA',
-         desc="PSA graded Pokemon, One Piece and Dragon Ball cards from Adelaide. Every slab photographed, tracked shipping across Australia. We also buy PSA slabs.",
-         intro="PSA graded Pokemon cards for sale in Australia, plus Dragon Ball and One Piece slabs. Every slab is photographed. Every slab is sold by enquiry, so you can ask for more photos or a video before you commit. Every slab carries a certification number on its label, which you can look up on PSA's website to confirm the card and grade, and Australian orders ship tracked for $10 AUD.",
+         desc="PSA graded Pokemon, One Piece and Dragon Ball slabs from Adelaide. Every slab photographed and sold by enquiry, with tracked Australian shipping.",
+         intro="PSA graded Pokemon cards for sale in Australia, plus Dragon Ball and One Piece slabs. Every slab is photographed. Every slab is sold by enquiry, so you can ask for more photos or a video before you commit. Every slab carries a certification number on its label, which you can look up on PSA's website to confirm the card and grade, and Australian orders ship tracked for $10 AUD. For recent Australian sold prices, use FirePrice, High End Fire's Pokemon card price tracker.",
          match=lambda p: "graded" in p["tags"]),
     dict(slug="japanese-pokemon-cards", chip="Japanese", tile="Japanese",
          title="Japanese Pokemon Cards Adelaide | High End Fire",
@@ -252,6 +252,74 @@ def faq_ld(slug):
     return '  <script type="application/ld+json">\n  %s\n  </script>' % dump
 
 
+def collection_graph_ld(cat, items, crumbs):
+    """Connected CollectionPage graph for a category listing."""
+    url = f"{SITE}/{cat['slug']}"
+    page_id, crumb_id = url + "#webpage", url + "#breadcrumb"
+    list_id, faq_id = url + "#itemlist", url + "#faq"
+    store = bpp.store_ld()
+    store.pop("@context", None)
+    faqs = bpp._content().CATEGORY_FAQS.get(cat["slug"], [])
+    plain = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t))
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            store,
+            {
+                "@type": "CollectionPage",
+                "@id": page_id,
+                "url": url,
+                "name": cat["title"],
+                "description": cat["desc"],
+                "inLanguage": "en-AU",
+                "dateModified": "2026-12-28",
+                "isPartOf": {"@id": f"{SITE}/#website"},
+                "about": {"@id": f"{SITE}/#store"},
+                "publisher": {"@id": f"{SITE}/#store"},
+                "breadcrumb": {"@id": crumb_id},
+                "mainEntity": {"@id": list_id},
+                "hasPart": {"@id": faq_id} if faqs else None,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": crumb_id,
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u}
+                    for i, (n, u) in enumerate(crumbs)
+                ],
+            },
+            {
+                "@type": "ItemList",
+                "@id": list_id,
+                "name": cat["tile"],
+                "url": url,
+                "numberOfItems": len(items),
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1,
+                     "url": f"{SITE}/products/{p['slug']}", "name": p["name"]}
+                    for i, p in enumerate(items)
+                ],
+            },
+        ],
+    }
+    if faqs:
+        graph["@graph"].append({
+            "@type": "FAQPage",
+            "@id": faq_id,
+            "url": url,
+            "isPartOf": {"@id": page_id},
+            "mainEntity": [
+                {"@type": "Question", "name": q,
+                 "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+                for q, a in faqs
+            ],
+        })
+    else:
+        graph["@graph"][1].pop("hasPart", None)
+    dump = json.dumps(graph, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    return '  <script type="application/ld+json">\n  %s\n  </script>' % dump
+
+
 def vintage_graph_ld(cat, items):
     """One connected @graph for /vintage-pokemon-cards only."""
     url = f"{SITE}/{cat['slug']}"
@@ -338,6 +406,9 @@ CATEGORY_PAGE = """<!DOCTYPE html>
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{og_image}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{desc}">
+  <meta name="twitter:image" content="{og_image}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -482,14 +553,18 @@ def category_page(cat, items, counts, header, footer):
             hero_extra = (f'      <p class="page-hero__updated"><time datetime="{html.escape(iso)}">'
                           f'{html.escape(label)}</time></p>\n')
     if cat["slug"] == "graded-cards" and any(p["slug"] in {s for _, s, _ in RAIL} for p in items):
-        hero_extra = '      <p style="margin:1.25rem 0 1.75rem;"><a class="btn btn--primary btn--lg" href="/slab-rail">See them on the rail</a></p>\n'
+        hero_extra = ('      <p style="margin:1.25rem 0 1.75rem;"><a class="btn btn--primary btn--lg" href="/slab-rail">See them on the rail</a> '
+                      '<a class="btn btn--outline btn--lg" href="https://fireprice.vercel.app" target="_blank" rel="noopener">FirePrice AUD prices</a></p>\n')
     return CATEGORY_PAGE.format(
         title=html.escape(cat["title"]), desc=html.escape(cat["desc"], quote=True),
         url=url, og_image=og, header=header, footer=footer,
         ld=(vintage_graph_ld(cat, items) if vintage else
+            collection_graph_ld(cat, items,
+                                [("Home", "/"), ("Shop", "/shop"), (cat["tile"], "/" + cat["slug"])])
+            if cat["slug"] == "graded-cards" else
             list_ld(cat["tile"], "/" + cat["slug"],
                     [("Home", "/"), ("Shop", "/shop"), (cat["tile"], "/" + cat["slug"])], items)),
-        faq_ld=("" if vintage else faq_ld(cat["slug"])),
+        faq_ld=("" if vintage or cat["slug"] == "graded-cards" else faq_ld(cat["slug"])),
         crumb=html.escape(cat["tile"]), h1=cat["h1"], intro=html.escape(cat["intro"]),
         hero_extra=hero_extra,
         filterbar=filterbar(cat["slug"], counts), guide=guide_block(cat["slug"]),
@@ -562,9 +637,76 @@ def rail_list(products):
 
 
 def rail_ld(products):
-    return list_ld("PSA graded slabs on the rail", "/slab-rail",
-                   [("Home", "/"), ("PSA Graded", "/graded-cards"), ("The Slab Rail", "/slab-rail")],
-                   [products[s] for _, s, _ in rail_items(products)])
+    items = [products[s] for _, s, _ in rail_items(products)]
+    url = SITE + "/slab-rail"
+    page_id, crumb_id, list_id, faq_id = url + "#webpage", url + "#breadcrumb", url + "#itemlist", url + "#faq"
+    store = bpp.store_ld()
+    store.pop("@context", None)
+    faqs = [
+        ("What is the slab rail?",
+         "The slab rail is a 3D view of PSA graded slabs currently listed by High End Fire. You can open a slab, turn it over and check the back before you enquire."),
+        ("How do I buy a slab from the rail?",
+         "Every slab is sold by enquiry. Open the slab page, ask for more photos or a video, then payment and delivery are arranged directly. No price is shown on the rail."),
+        ("How do I check a PSA slab before I buy?",
+         "Look up the certification number on PSA's website, compare the card and grade with the label, and ask for clear photos of both sides of the case."),
+        ("What is the difference between PSA 10 and PSA 9?",
+         "PSA 10 is Gem Mint, the top grade. PSA 9 is Mint, one step below. The full rules are on PSA's grading page."),
+    ]
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            store,
+            {
+                "@type": "CollectionPage",
+                "@id": page_id,
+                "url": url,
+                "name": "PSA Graded Slabs: Check Front and Back | High End Fire",
+                "description": "Open PSA graded slabs in 3D, turn them over and check the back. A plain guide to checking a PSA slab before you buy. Adelaide, tracked shipping.",
+                "inLanguage": "en-AU",
+                "dateModified": "2026-12-28",
+                "isPartOf": {"@id": f"{SITE}/#website"},
+                "about": {"@id": f"{SITE}/#store"},
+                "publisher": {"@id": f"{SITE}/#store"},
+                "breadcrumb": {"@id": crumb_id},
+                "mainEntity": {"@id": list_id},
+                "hasPart": {"@id": faq_id},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": crumb_id,
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "PSA Graded", "item": SITE + "/graded-cards"},
+                    {"@type": "ListItem", "position": 3, "name": "The Slab Rail", "item": url},
+                ],
+            },
+            {
+                "@type": "ItemList",
+                "@id": list_id,
+                "name": "PSA graded slabs on the rail",
+                "url": url,
+                "numberOfItems": len(items),
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1,
+                     "url": f"{SITE}/products/{p['slug']}", "name": p["name"]}
+                    for i, p in enumerate(items)
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "@id": faq_id,
+                "url": url,
+                "isPartOf": {"@id": page_id},
+                "mainEntity": [
+                    {"@type": "Question", "name": q,
+                     "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in faqs
+                ],
+            },
+        ],
+    }
+    dump = json.dumps(graph, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    return '  <script type="application/ld+json">\n  %s\n  </script>' % dump
 
 
 def rail_door(products):
