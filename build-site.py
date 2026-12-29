@@ -112,6 +112,7 @@ LEGACY_ANCHORS = {"pokemon": "/pokemon-cards", "dragonball": "/dragon-ball-cards
 # footer. Each is tagged firstdibs-<page> in Brevo. (table.html and review.html
 # are full-screen show-table pages with no site layout, so they're left out.)
 CHROME_SYNC = {"sell.html": "sell", "sell-psa-slabs-adelaide.html": "sell-psa-slabs",
+               "card-insurance-valuations.html": "card-insurance",
                "firelist.html": "firelist",
                "vendor-editing.html": "vendor-editing", "legal.html": "legal",
                "privacy.html": "privacy", "refund.html": "refund", "terms.html": "terms",
@@ -123,7 +124,7 @@ CHROME_SYNC = {"sell.html": "sell", "sell-psa-slabs-adelaide.html": "sell-psa-sl
                "blog/romance-dawn-blue-bottom-why-it-moved.html": "blog-blue-bottom"}
 
 # Hand-written pages whose menu links are kept in step with the master header.
-NAV_SYNC = ["sell.html", "sell-psa-slabs-adelaide.html", "firelist.html", "vendor-editing.html", "legal.html",
+NAV_SYNC = ["sell.html", "sell-psa-slabs-adelaide.html", "card-insurance-valuations.html", "firelist.html", "vendor-editing.html", "legal.html",
             "privacy.html", "refund.html", "terms.html", "about.html", "facts.html", "blog/index.html",
             "blog/japanese-vs-english-pokemon-cards.html",
             "blog/pokemon-30th-anniversary.html",
