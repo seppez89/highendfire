@@ -347,6 +347,12 @@ CATEGORY_FAQS = {
         ("Are PSA slabs genuine?",
          "A PSA slab carries PSA's own grade and certification number. You can look the cert number up on "
          "PSA's website to confirm the card and grade. High End Fire also inspects each slab before it is listed."),
+        ("How do I check a PSA slab is real?",
+         "Look up the certification number on the PSA label on PSA's website. The card and grade should match "
+         "the label. High End Fire also inspects each slab before it is listed."),
+        ("Do you write Pokemon card insurance valuations?",
+         "Yes. High End Fire writes Pokemon and trading card valuations for insurance claims in Adelaide and "
+         "South Australia. Details are on the <a href=\"/card-insurance-valuations\">card insurance valuations</a> page."),
     ],
     "japanese-pokemon-cards": [
         ("Can I buy Japanese Pokemon cards from Australia?",
@@ -414,6 +420,37 @@ VINTAGE_KEY_FACTS = [
      "High End Fire is an online seller based in Adelaide. Australian orders ship tracked for $10 AUD."),
     ("Selling cards",
      'You can <a href="/sell">sell Pokemon cards in Adelaide</a> or from anywhere in Australia. Send photos for a free written offer within 24 hours.'),
+]
+
+# Visible date and key facts on /graded-cards. Facts already published on that
+# page, the catalogue, the slab rail, sell pages, or the insurance valuation
+# page. No stock counts or invented prices.
+GRADED_UPDATED = ("2026-12-30", "Updated 30 December 2026")
+GRADED_KEY_FACTS_CAPTION = "PSA graded Pokemon cards at High End Fire: key facts"
+GRADED_KEY_FACTS = [
+    ("Graders held",
+     "PSA. Graded slabs listed for sale are PSA graded."),
+    ("Photos",
+     "Every slab is photographed."),
+    ("How to buy",
+     "Every slab is sold by enquiry. Ask for more photos or a video before you commit."),
+    ("Price",
+     "Enquire for price."),
+    ("PSA cert",
+     'Every slab carries a certification number on its label, which you can look up on '
+     '<a href="https://www.psacard.com/cert" target="_blank" rel="noopener">PSA\'s website</a> '
+     "to confirm the card and grade."),
+    ("Seller and shipping",
+     "High End Fire is an online seller based in Adelaide. Australian orders ship tracked for $10 AUD."),
+    ("Recent AU sold prices",
+     'For recent Australian sold prices, use <a href="https://fireprice.vercel.app" target="_blank" rel="noopener">FirePrice</a>, '
+     "High End Fire's Pokemon card price tracker."),
+    ("Selling slabs",
+     'High End Fire buys selected high-end PSA, BGS and CGC slabs, roughly $200+ AUD. See '
+     '<a href="/sell-psa-slabs-adelaide">how selling a slab works</a>.'),
+    ("Insurance valuations",
+     'Written Pokemon and trading card valuations for insurance claims are on the '
+     '<a href="/card-insurance-valuations">card insurance valuations</a> page.'),
 ]
 
 
