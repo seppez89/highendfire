@@ -66,10 +66,10 @@ CATEGORIES = [
          intro="Factory-sealed English and Japanese booster boxes, Elite Trainer Boxes and bundles. In stock in Adelaide and shipped tracked for $10 anywhere in Australia. Dispatched within 1 business day of cleared payment, with worldwide delivery from $50 AUD.",
          match=lambda p: p["section"] == "pokemon" and "sealed" in p["tags"]),
     dict(slug="graded-cards", chip="Graded", tile="PSA Graded",
-         title="PSA Graded Cards Australia | PSA 10 Slabs | High End Fire",
+         title="PSA Graded Pokemon Cards Australia | High End Fire",
          h1='PSA GRADED POKEMON CARDS <span class="gradient-text">FOR SALE</span> IN AUSTRALIA',
-         desc="PSA graded Pokemon, One Piece and Dragon Ball slabs from Adelaide. Every slab photographed and sold by enquiry, with tracked Australian shipping.",
-         intro="PSA graded Pokemon cards for sale in Australia, plus Dragon Ball and One Piece slabs. Every slab is photographed. Every slab is sold by enquiry, so you can ask for more photos or a video before you commit. Every slab carries a certification number on its label, which you can look up on PSA's website to confirm the card and grade, and Australian orders ship tracked for $10 AUD. For recent Australian sold prices, use FirePrice, High End Fire's Pokemon card price tracker.",
+         desc="PSA graded Pokemon cards for sale in Australia from Adelaide. Every slab photographed, sold by enquiry, PSA cert on the label, tracked shipping $10 AUD.",
+         intro="PSA graded Pokemon cards from High End Fire in Adelaide are sold by enquiry, plus Dragon Ball and One Piece slabs. Every slab is photographed, and you can ask for more photos or a video. Each PSA cert number on the label can be checked on PSA's website. Australian orders ship tracked for $10 AUD.",
          match=lambda p: "graded" in p["tags"]),
     dict(slug="japanese-pokemon-cards", chip="Japanese", tile="Japanese",
          title="Japanese Pokemon Cards Adelaide | High End Fire",
@@ -273,7 +273,7 @@ def collection_graph_ld(cat, items, crumbs):
                 "name": cat["title"],
                 "description": cat["desc"],
                 "inLanguage": "en-AU",
-                "dateModified": "2026-12-28",
+                "dateModified": bpp._content().GRADED_UPDATED[0],
                 "isPartOf": {"@id": f"{SITE}/#website"},
                 "about": {"@id": f"{SITE}/#store"},
                 "publisher": {"@id": f"{SITE}/#store"},
@@ -473,7 +473,8 @@ def guide_block(slug):
         f'          <h3>{html.escape(h)}</h3>\n'
         f'          <p>{text}</p>\n'
         f'        </div>' for h, text in parts)
-    extra = vintage_facts_block() if slug == "vintage-pokemon-cards" else ""
+    extra = (vintage_facts_block() if slug == "vintage-pokemon-cards" else
+             graded_facts_block() if slug == "graded-cards" else "")
     return f'''  <section class="listing-guide">
     <div class="container">
       <h2 class="listing-guide__title">{html.escape(title)}</h2>
@@ -485,10 +486,8 @@ def guide_block(slug):
 '''
 
 
-def vintage_facts_block():
-    """Key facts table for the vintage collection page. Copy lives in site_content.py."""
-    sc = bpp._content()
-    rows = getattr(sc, "VINTAGE_KEY_FACTS", None)
+def facts_table_block(rows, caption):
+    """HTML key-facts table. Detail cells may contain the same links as GUIDES."""
     if not rows:
         return ""
     body = "\n".join(
@@ -496,11 +495,9 @@ def vintage_facts_block():
         f'                <th scope="row">{html.escape(term)}</th>\n'
         f'                <td>{detail}</td>\n'
         f'              </tr>' for term, detail in rows)
-    caption = html.escape(getattr(sc, "VINTAGE_KEY_FACTS_CAPTION",
-                                  "Vintage Pokemon cards at High End Fire: key facts"))
     return f'''      <div class="facts-scroll">
         <table class="facts-table">
-          <caption>{caption}</caption>
+          <caption>{html.escape(caption)}</caption>
           <thead>
             <tr>
               <th scope="col">Fact</th>
@@ -513,6 +510,24 @@ def vintage_facts_block():
         </table>
       </div>
 '''
+
+
+def vintage_facts_block():
+    """Key facts table for the vintage collection page. Copy lives in site_content.py."""
+    sc = bpp._content()
+    return facts_table_block(
+        getattr(sc, "VINTAGE_KEY_FACTS", None),
+        getattr(sc, "VINTAGE_KEY_FACTS_CAPTION",
+                "Vintage Pokemon cards at High End Fire: key facts"))
+
+
+def graded_facts_block():
+    """Key facts table for the graded collection page. Copy lives in site_content.py."""
+    sc = bpp._content()
+    return facts_table_block(
+        getattr(sc, "GRADED_KEY_FACTS", None),
+        getattr(sc, "GRADED_KEY_FACTS_CAPTION",
+                "PSA graded Pokemon cards at High End Fire: key facts"))
 
 
 def faq_block(slug):
@@ -546,6 +561,7 @@ def category_page(cat, items, counts, header, footer):
     og = next((f"{SITE}/{p['image'].lstrip('/')}" for p in items if p["image"]),
               f"{SITE}/images/og/og-option-b.jpg")
     vintage = cat["slug"] == "vintage-pokemon-cards"
+    graded = cat["slug"] == "graded-cards"
     hero_extra = ""
     if vintage:
         updated = getattr(bpp._content(), "VINTAGE_UPDATED", None)
@@ -553,9 +569,16 @@ def category_page(cat, items, counts, header, footer):
             iso, label = updated
             hero_extra = (f'      <p class="page-hero__updated"><time datetime="{html.escape(iso)}">'
                           f'{html.escape(label)}</time></p>\n')
-    if cat["slug"] == "graded-cards" and any(p["slug"] in {s for _, s, _ in RAIL} for p in items):
-        hero_extra = ('      <p style="margin:1.25rem 0 1.75rem;"><a class="btn btn--primary btn--lg" href="/slab-rail">See them on the rail</a> '
-                      '<a class="btn btn--outline btn--lg" href="https://fireprice.vercel.app" target="_blank" rel="noopener">FirePrice AUD prices</a></p>\n')
+    if graded:
+        sc = bpp._content()
+        updated = getattr(sc, "GRADED_UPDATED", None)
+        if updated:
+            iso, label = updated
+            hero_extra += (f'      <p class="page-hero__updated"><time datetime="{html.escape(iso)}">'
+                           f'{html.escape(label)}</time></p>\n')
+        if any(p["slug"] in {s for _, s, _ in RAIL} for p in items):
+            hero_extra += ('      <p style="margin:1.25rem 0 1.75rem;"><a class="btn btn--primary btn--lg" href="/slab-rail">See them on the rail</a> '
+                           '<a class="btn btn--outline btn--lg" href="https://fireprice.vercel.app" target="_blank" rel="noopener">FirePrice AUD prices</a></p>\n')
     return CATEGORY_PAGE.format(
         title=html.escape(cat["title"]), desc=html.escape(cat["desc"], quote=True),
         url=url, og_image=og, header=header, footer=footer,
