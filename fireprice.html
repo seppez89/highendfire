@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FirePrice: Pokémon Card Scanner App in AUD | High End Fire</title>
+<meta name="description" content="Scan Pokémon cards with your iPhone and see what they’re worth in Australian dollars. 50,000+ English and Japanese cards, updated daily. Free to download.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://highendfire.com.au/fireprice">
+<meta name="apple-itunes-app" content="app-id=6853039405">
+<meta name="theme-color" content="#C2301C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="High End Fire">
+<meta property="og:title" content="What’s that card worth? FirePrice tells you in Australian dollars">
+<meta property="og:description" content="Scan Pokémon cards with your iPhone and see what they’re worth in Australian dollars. 50,000+ English and Japanese cards, updated daily. Free to download.">
+<meta property="og:url" content="https://highendfire.com.au/fireprice">
+<meta property="og:image" content="https://highendfire.com.au/images/fireprice/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jonathon from High End Fire scanning Pokémon cards at a card show, with prices from FirePrice">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+<link rel="preload" as="image" href="/images/fireprice/vendor.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#C2301C}
+:root{--red:#C2301C;--deep:#8F1F11;--cream:#FFF1DF;--ink:#1C0F0A;--gold:#FFCB5C;--disp:'Caprasimo',Georgia,serif;--out:cubic-bezier(.2,.8,.2,1);--gut:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.6 'DM Sans',system-ui,sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-underline-offset:.2em}
+ul{list-style:none;padding:0}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
+h1,h2,.big{font-family:var(--disp);font-weight:400;letter-spacing:-.025em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,76px)}
+h3{font-size:20px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gut)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--cream);color:var(--ink);padding:12px 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--cream);color:var(--ink);font-weight:650;text-decoration:none;white-space:nowrap;transition:transform .3s var(--out),background .3s}
+.btn:hover{transform:translateY(-2px);background:#fff}.btn:active{transform:none}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:clip;min-height:100svh;display:flex;flex-direction:column;padding-bottom:28px}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--gut);font-size:15px;font-weight:550}
+nav div{display:flex;gap:28px}nav div:last-child{justify-content:flex-end}
+nav a{text-decoration:none;padding:10px 0}nav div a:hover{text-decoration:underline}
+nav img{width:104px;background:var(--ink);padding:10px 12px;border-radius:14px}
+.geo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;fill:none;stroke:var(--cream);stroke-opacity:.2}
+.ghost{position:absolute;z-index:-1;inset:auto 0 4%;display:flex;justify-content:space-between;padding-inline:1vw;font:400 17vw/.8 var(--disp);letter-spacing:-.04em;color:var(--red);text-shadow:0 2px 1px rgba(255,190,160,.28),0 -2px 2px rgba(80,10,0,.42);pointer-events:none;user-select:none}
+.stage{--w:min(35vw,calc((100svh - 312px)*.86));flex:1;display:grid;grid-template-columns:1fr var(--w) 1fr;grid-template-rows:auto 1fr;column-gap:clamp(24px,3vw,48px);align-items:start;padding:6px var(--gut) 0}
+h1{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:subgrid;font-size:min(6.9vw,15.5svh);padding-top:min(5svh,44px)}
+h1 .l{grid-column:1;text-align:right}h1 .r{grid-column:3}
+h1 span span{display:block}
+h1 small{display:block;font:600 15px/1.4 'DM Sans',sans-serif;letter-spacing:0;margin-bottom:14px}
+.feats{grid-row:2;padding-top:26px;font-size:16px;font-weight:550;line-height:1.3;display:grid;gap:11px}
+.feats li i{font-style:normal;font-size:12px;font-weight:700;background:var(--gold);color:var(--ink);border-radius:5px;padding:2px 6px;margin-inline:7px}
+.feats.a{grid-column:1;text-align:right}.feats.b{grid-column:3}
+
+.slab{container-type:inline-size;grid-column:2;grid-row:1/3;position:relative;z-index:2;padding:12px;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.2) 40%,rgba(255,255,255,.34));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 0 0 6px rgba(255,255,255,.08),0 30px 60px -18px rgba(60,8,0,.6)}
+.label{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--cream);color:var(--ink);border-radius:15px;padding:11px 16px;margin-bottom:10px;line-height:1.25;font-size:13px}
+.label b{display:block;font-size:15px}
+.label div:last-child{text-align:right;white-space:nowrap}
+@container(max-width:400px){.label{font-size:12px;padding-inline:12px}.label b{font-size:13px;white-space:nowrap}.label output{font-size:22px}.read{font-size:12.5px}.read li{padding:7px 10px}}
+.label output{display:block;font:400 clamp(24px,2.3vw,32px)/1 var(--disp);color:var(--red);font-variant-numeric:tabular-nums}
+.win{position:relative;aspect-ratio:1;border-radius:15px;overflow:hidden;background:#8b8a80}
+.win video,.win>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.win polygon{fill:rgba(255,203,92,.22);stroke:var(--gold);stroke-width:.7;stroke-linejoin:round;opacity:0;transition:opacity .25s}
+.win polygon.on{opacity:1}
+.beam{position:absolute;left:47%;right:7%;top:75%;height:2px;background:var(--gold);box-shadow:0 0 18px 5px rgba(255,203,92,.65);opacity:0}
+.go .beam{animation:beam 2.6s ease-in-out}
+@keyframes beam{0%{opacity:0;top:74%}12%{opacity:1}88%{opacity:1}100%{opacity:0;top:98%}}
+.read{position:absolute;right:-26px;top:92px;width:min(56%,260px);display:grid;gap:6px;z-index:3;font-size:14px}
+.read li{display:flex;justify-content:space-between;gap:10px;background:var(--ink);border-radius:11px;padding:9px 13px;line-height:1.2;opacity:0;transform:translate(-14px,18px) scale(.94);transition:.5s var(--out)}
+.read li.on{opacity:1;transform:none}
+.read span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.read b{color:var(--gold);font-variant-numeric:tabular-nums}
+
+.foot{text-align:center;padding:22px var(--gut) 0;display:grid;justify-items:center;gap:16px;z-index:2}
+.foot p{max-width:58ch;font-size:18px;line-height:1.45}
+.fan{position:absolute;z-index:1;width:clamp(120px,12.5vw,190px);aspect-ratio:420/586;pointer-events:none}
+.fan img{position:absolute;inset:0;filter:drop-shadow(0 14px 18px rgba(60,8,0,.45));transform-origin:50% 130%;animation:deal 1.1s var(--out) both,sway 7s ease-in-out 1.2s infinite alternate}
+.fan.fl{left:-42px;bottom:-34px}.fan.fr{right:-36px;bottom:-30px}
+.fan img:nth-child(1){--r:-20deg}.fan img:nth-child(2){--r:2deg;animation-delay:.12s,1.4s}.fan img:nth-child(3){--r:24deg;animation-delay:.24s,1.7s}
+.fan.fr img:nth-child(1){--r:-30deg}.fan.fr img:nth-child(2){--r:-8deg}.fan.fr img:nth-child(3){--r:14deg}
+@keyframes deal{from{transform:translateY(70%) rotate(0)}to{transform:rotate(var(--r))}}
+@keyframes sway{from{transform:rotate(var(--r))}to{transform:rotate(calc(var(--r) + 4deg)) translateY(-6px)}}
+@media(prefers-reduced-motion:no-preference){
+.slab{animation:slab 1.1s var(--out) both}@keyframes slab{from{opacity:0;transform:translateY(60px) rotate(-3deg)}}
+h1 .l,h1 .r,.feats,.foot{animation:up .9s var(--out) .15s both}.feats{animation-delay:.35s}.foot{animation-delay:.45s}@keyframes up{from{opacity:0;transform:translateY(24px)}}}
+
+/* sections */
+section{padding-block:clamp(76px,10vw,144px)}
+.pale{background:var(--cream);color:var(--ink)}.dark{background:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.lead{font-size:clamp(19px,1.8vw,23px);line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(48px,6vw,80px);border-top:1.5px solid rgba(28,15,10,.18);padding-top:28px}
+.facts dt{font:400 clamp(28px,3vw,42px)/1 var(--disp);color:var(--red);margin-bottom:8px}.facts dd{line-height:1.4}
+.facts div{display:flex;flex-direction:column}
+
+.table{align-items:stretch}
+.photo{position:relative;border-radius:28px;overflow:hidden;min-height:560px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.table h2+p{margin:22px 0 30px;max-width:46ch}
+.pile{background:#2B1A13;border-radius:24px;padding:26px}
+.pile li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,241,223,.14);font-weight:600}
+.pile small{display:block;font-weight:400;font-size:14px;opacity:.75}
+.pile b,.sum b{font-variant-numeric:tabular-nums}
+.sum{display:flex;justify-content:space-between;padding:16px 0 20px}
+.pct{border:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pct legend{margin-bottom:10px;padding:0}
+.pct label{position:relative;cursor:pointer}
+.pct input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pct span{display:grid;place-items:center;min-height:48px;border-radius:14px;background:rgba(255,241,223,.1);font-weight:650;transition:.25s}
+.pct input:checked+span{background:var(--gold);color:var(--ink)}.pct input:focus-visible+span{outline:3px solid var(--cream);outline-offset:3px}
+.offer{display:flex;justify-content:space-between;align-items:end;margin-top:22px}
+.offer output{font:400 clamp(40px,4.4vw,60px)/1 var(--disp);color:var(--gold);font-variant-numeric:tabular-nums}
+.note{font-size:14px;line-height:1.5;opacity:.8;margin-top:16px}
+
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.phones article{background:var(--red);color:var(--cream);border-radius:28px;padding:28px 24px 0;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-height:560px}
+.phones article:nth-child(even){background:var(--ink)}
+.phones p{font-size:16px;line-height:1.45}
+.phones img{margin:auto auto -90px;width:88%;max-width:290px;border-radius:26px 26px 0 0;box-shadow:0 0 0 5px #0b0705,0 -10px 40px rgba(0,0,0,.25);transition:transform .7s var(--out)}
+.phones article:hover img{transform:translateY(-14px)}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px;margin-top:64px}
+.more p{line-height:1.5;margin-top:4px}
+
+.plans{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:48px}
+.plan{border-radius:28px;padding:clamp(26px,3.4vw,44px)}
+.plan.f{background:#fff}.plan.p{background:var(--ink);color:var(--cream)}
+.plan h3{font-size:22px}.plan .big{font-size:clamp(40px,4.6vw,62px);margin:12px 0 4px}
+.plan ul{margin:24px 0 28px;display:grid;gap:11px;line-height:1.4}
+.plan li{padding-left:28px;position:relative}
+.plan li:before{content:"";position:absolute;left:2px;top:.36em;width:14px;height:7px;border:solid var(--red);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.plan.p li:before{border-color:var(--gold)}
+
+.faq{grid-template-columns:.8fr 1.2fr;align-items:start}
+.faq>div:first-child{position:sticky;top:48px}
+.faq>div:first-child p{margin-top:20px;max-width:34ch}
+details{border-top:1.5px solid rgba(28,15,10,.18)}details:last-child{border-bottom:1.5px solid rgba(28,15,10,.18)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;min-height:60px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 28px/1 var(--disp);color:var(--red);flex:none}
+details[open] summary:after{content:"\2212"}
+details p{padding:0 40px 24px 0;max-width:62ch}
+
+.end{position:relative;overflow:clip;text-align:center;isolation:isolate}
+.end .cta{justify-content:center;margin-top:32px}.end p{max-width:48ch;margin:22px auto 0}
+.end .fan{width:clamp(130px,15vw,220px)}
+footer{background:var(--ink);font-size:15px;padding-block:44px}
+footer .wrap{display:grid;gap:22px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;padding:0;font-size:15px}
+footer p{opacity:.78;font-size:14px;max-width:92ch;line-height:1.55}
+
+@media(max-width:1000px){.phones{grid-template-columns:repeat(2,1fr)}.more{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){
+nav:not(footer nav){grid-template-columns:auto 1fr;padding-block:12px}nav>div:first-child{display:none}nav img{width:92px}
+.hero{padding-bottom:44px}
+.stage{display:contents}
+.hero>*{order:9}.hero>nav{order:0}
+h1{order:1;display:block;text-align:center;font-size:min(14vw,64px);padding:4px 16px 0}
+h1 .l,h1 .r{text-align:center;display:block}h1 span span{display:inline}
+h1 .l small{margin-bottom:8px;font-size:14px}h1 .r small{display:none}
+.slab{order:2;width:min(86vw,440px);margin:16px auto 0;padding:9px;border-radius:22px}
+.label{padding:9px 13px;margin-bottom:8px}.label output{font-size:25px}
+.read{right:-12px;top:78px;font-size:12.5px;width:59%;gap:4px}.read li{padding:7px 10px}
+.foot{order:3;padding-top:18px;gap:12px}.foot p{font-size:16.5px;order:2}.foot .cta{width:100%}.foot .btn{flex:1}
+.hero>.stage>.feats,.feats{order:4;padding:22px var(--gut) 0;text-align:center!important;gap:9px}.feats.b{padding-top:9px}
+.fan.fl,.fan.fr,.hero .ghost{display:none}
+.end .fan.fl,.end .fan.fr{display:block;width:104px;bottom:-46px}
+.two,.faq,.plans{grid-template-columns:1fr}.faq>div:first-child{position:static}
+.photo{min-height:0;aspect-ratio:4/5}
+.facts{grid-template-columns:1fr 1fr}
+.end{padding-bottom:180px}
+}
+@media(max-width:560px){.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}.phones article{flex:0 0 80%;scroll-snap-align:center;min-height:540px}.more{grid-template-columns:1fr;gap:24px}.offer{flex-wrap:wrap;gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.fan img{transform:rotate(var(--r))}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://highendfire.com.au/fireprice#webpage",
+   "url": "https://highendfire.com.au/fireprice",
+   "name": "FirePrice: Pokémon Card Scanner App in AUD | High End Fire",
+   "description": "Scan Pokémon cards with your iPhone and see what they’re worth in Australian dollars. 50,000+ English and Japanese cards, updated daily. Free to download.",
+   "inLanguage": "en-AU",
+   "dateModified": "2027-01-01",
+   "isPartOf": {
+    "@id": "https://highendfire.com.au/#website"
+   },
+   "about": {
+    "@id": "https://highendfire.com.au/fireprice#app"
+   },
+   "mainEntity": {
+    "@id": "https://highendfire.com.au/fireprice#app"
+   },
+   "breadcrumb": {
+    "@id": "https://highendfire.com.au/fireprice#breadcrumb"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://highendfire.com.au/images/fireprice/og.jpg",
+    "width": 1200,
+    "height": 630
+   }
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://highendfire.com.au/fireprice#app",
+   "name": "FirePrice: Card Price Tracker",
+   "alternateName": "FirePrice",
+   "url": "https://highendfire.com.au/fireprice",
+   "operatingSystem": "iOS",
+   "applicationCategory": "UtilitiesApplication",
+   "description": "FirePrice scans Pokémon cards with an iPhone camera and shows what they are worth in Australian dollars. It also tracks a collection’s value, checks trades and works out offers at card shows.",
+   "downloadUrl": "https://apps.apple.com/au/app/id6853039405",
+   "installUrl": "https://apps.apple.com/au/app/id6853039405",
+   "sameAs": [
+    "https://apps.apple.com/au/app/id6853039405",
+    "https://fireprice.vercel.app"
+   ],
+   "image": "https://highendfire.com.au/images/fireprice/og.jpg",
+   "screenshot": [
+    "https://highendfire.com.au/images/fireprice/app-scan.webp",
+    "https://highendfire.com.au/images/fireprice/app-collection.webp",
+    "https://highendfire.com.au/images/fireprice/app-trade.webp",
+    "https://highendfire.com.au/images/fireprice/app-card.webp",
+    "https://highendfire.com.au/images/fireprice/app-show.webp"
+   ],
+   "featureList": [
+    "10 card scans a day",
+    "Prices for 50,000+ English and Japanese cards, plus sealed",
+    "Collection value and profit",
+    "Trade checker",
+    "Set checklists",
+    "Home and Lock Screen widgets",
+    "Import from another app",
+    "Unlimited card scans (Pro)",
+    "Show mode: offers at the percentage you choose (Pro)",
+    "Price target and big move alerts (Pro)",
+    "Up to a year of price history (Pro)",
+    "Collection insights: winners and losers (Pro)",
+    "Filters and spreadsheet export (Pro)",
+    "New stock alerts from High End Fire (Pro)",
+    "Moving backgrounds and a Pro badge (Pro)"
+   ],
+   "isAccessibleForFree": true,
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "FirePrice",
+     "price": "0",
+     "priceCurrency": "AUD",
+     "url": "https://apps.apple.com/au/app/id6853039405"
+    },
+    {
+     "@type": "Offer",
+     "name": "FirePrice Pro, monthly",
+     "price": "4.99",
+     "priceCurrency": "AUD",
+     "url": "https://apps.apple.com/au/app/id6853039405"
+    },
+    {
+     "@type": "Offer",
+     "name": "FirePrice Pro, yearly",
+     "price": "39.00",
+     "priceCurrency": "AUD",
+     "url": "https://apps.apple.com/au/app/id6853039405"
+    }
+   ],
+   "author": {
+    "@id": "https://highendfire.com.au/#organization"
+   },
+   "publisher": {
+    "@id": "https://highendfire.com.au/#organization"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://highendfire.com.au/#organization",
+   "name": "High End Fire Collectables",
+   "url": "https://highendfire.com.au"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://highendfire.com.au/fireprice#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "High End Fire",
+     "item": "https://highendfire.com.au/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "FirePrice app",
+     "item": "https://highendfire.com.au/fireprice"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://highendfire.com.au/fireprice#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I find out what my Pokémon card is worth in Australia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open FirePrice on your iPhone, tap Scan and point the camera at the card. It names the card and shows its market price in Australian dollars. You can also search by card name, set or number. Check the printing and condition, because both change the value."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I scan a whole binder page at once?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Take one photo of the page and FirePrice reads each card in it, puts a price on each one and adds up the total. If it isn’t sure about a card, it asks you to pick from a few close matches instead of guessing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is FirePrice free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, FirePrice is free to download and use. Card prices, your collection, sets and the trade checker are free, with 10 card scans a day. FirePrice Pro is A$4.99 a month or A$39 a year and adds unlimited scans, Show mode, alerts and more."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do the prices come from?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Raw card prices are the TCGplayer market price, which is based on recent completed sales, mostly in the United States. FirePrice changes them into Australian dollars and updates them once a day. Local sold prices can be higher or lower, so treat the number as a guide."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does FirePrice price graded cards?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, when there are sales to go on. A graded card uses the middle of recent US eBay sales for that grade. If a grade hasn’t sold in the past year, FirePrice shows no price. You can still enter your own value."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with Japanese Pokémon cards?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. FirePrice covers more than 50,000 English and Japanese Pokémon cards, plus sealed products such as booster boxes and Elite Trainer Boxes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need an account, and what happens to my photos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You don’t need an account. Scan photos are read on your iPhone and never uploaded. Your collection is saved on your device, and you can make a backup code to move it to another one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there an Android version?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no Android app yet. On Android or a computer you can use FirePrice in your web browser at fireprice.vercel.app."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is FirePrice different from other card scanner apps?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is built in Australia by a card seller, shows prices in Australian dollars, and is made for the card show table as well as the binder at home. Show mode turns a scanned pile into an offer at the percentage you choose. It also shows how strong each price is, so you know when a card hardly ever sells."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who makes FirePrice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "FirePrice is made by High End Fire, a trading card seller in Adelaide, South Australia, run by Jonathon Battifuoco. It is not affiliated with Nintendo, The Pokémon Company or TCGplayer."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/js/source-tracking.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero" id="top">
+  <svg class="geo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 450H1440M720 0V900M360 0V900M1080 0V900"/><rect x="360" y="-60" width="720" height="1020" rx="60"/><rect x="0" y="-60" width="360" height="510" rx="30"/><rect x="1080" y="450" width="360" height="510" rx="30"/><circle cx="720" cy="450" r="360"/><circle cx="720" cy="450" r="560"/></svg>
+  <div class="ghost" aria-hidden="true"><span>High</span><span>Fire</span></div>
+  <nav aria-label="Main">
+    <div><a href="#show">At the table</a><a href="#features">Features</a><a href="#pro">Pro</a><a href="#faq">FAQ</a></div>
+    <a href="/" aria-label="High End Fire home"><img src="/images/logo-dark-sm.webp" alt="High End Fire Collectables"></a>
+    <div><a href="/shop">Shop cards</a><a href="https://apps.apple.com/au/app/id6853039405">Get the app</a></div>
+  </nav>
+  <div class="stage">
+    <h1><span class="l"><small>FirePrice, the Pokémon card scanner app</small><span>What’s</span> <span>that</span></span> <span class="r"><small>Made by High End Fire in Adelaide</small><span>card</span> <span>worth?</span></span></h1>
+    <div class="slab" id="slab">
+      <div class="label"><div><b>Jonathon, High End Fire</b>Sydney card show, May 2026</div><div><output id="total" aria-live="off">$698.61</output><span id="count">4 cards scanned</span></div></div>
+      <div class="win">
+        <video autoplay muted loop playsinline preload="metadata" poster="/images/fireprice/vendor.webp" width="1000" height="1000" aria-label="Jonathon at the High End Fire table at a card show, looking at his phone beside a case full of Pokémon cards"><source src="/images/fireprice/vendor.mp4" type="video/mp4"></video>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="54.84,87.75 61.67,87.81 61.43,91.1 54.28,91.05"/><polygon points="70.4,77.94 76.12,78.03 76.47,80.4 70.54,80.32"/><polygon points="56,80.66 62.1,80.74 61.9,83.41 55.55,83.33"/><polygon points="63.11,84.04 69.69,84.12 69.81,87.13 62.94,87.06"/></svg>
+        <span class="beam"></span>
+      </div>
+      <ul class="read" aria-label="Prices FirePrice read from the case"><li><span>Mew EX</span><b>$529.09</b></li><li><span>Rocket’s Mewtwo ex</span><b>$68.00</b></li><li><span>Pikachu Secret</span><b>$54.99</b></li><li><span>Hitmonchan</span><b>$46.53</b></li></ul>
+    </div>
+    <ul class="feats a" aria-label="Free features"><li>Scan one card or a whole page</li><li>Prices in Australian dollars</li><li>Track your collection’s value</li><li>Check a trade is fair</li></ul>
+    <ul class="feats b" aria-label="More features"><li>Tick off your sets</li><li>Widgets for your Home Screen</li><li>Work out an offer<i>Pro</i></li><li>Price alerts<i>Pro</i></li></ul>
+  </div>
+  <div class="foot">
+    <div class="cta"><a class="btn" href="https://apps.apple.com/au/app/id6853039405">Get the iPhone app</a><a class="btn line" href="https://fireprice.vercel.app">Use it on the web</a></div>
+    <p>Point your iPhone at a Pokémon card and see its price. Free to download, no account.</p>
+  </div>
+  <div class="fan fl" aria-hidden="true"><img class="" src="/images/fireprice/card-charizard.webp" width="420" height="586" alt="" decoding="async"><img class="" src="/images/fireprice/card-gyarados.webp" width="420" height="586" alt="" decoding="async"><img class="" src="/images/fireprice/card-mewtwo.webp" width="420" height="586" alt="" decoding="async"></div>
+  <div class="fan fr" aria-hidden="true"><img class="" src="/images/fireprice/card-greninja.webp" width="420" height="586" alt="" decoding="async"><img class="" src="/images/fireprice/card-rayquaza.webp" width="420" height="586" alt="" decoding="async"><img class="" src="/images/fireprice/card-gengar.webp" width="420" height="586" alt="" decoding="async"></div>
+</header>
+
+<main id="main">
+<section class="pale" id="what"><div class="wrap">
+  <div class="two"><h2>What is FirePrice?</h2>
+  <p class="lead">FirePrice is an iPhone app that scans Pokémon cards and shows what they’re worth in Australian dollars. Point the camera at one card or a whole binder page and each card gets its price. It’s made by High End Fire, a card seller in Adelaide.</p></div>
+  <dl class="facts"><div><dt>50,000+</dt><dd>English and Japanese cards, plus sealed products</dd></div><div><dt>Daily</dt><dd>price updates, shown in Australian dollars</dd></div><div><dt>10 a day</dt><dd>free card scans, or unlimited with Pro</dd></div><div><dt>No account</dt><dd>and your scan photos stay on your iPhone</dd></div></dl>
+</div></section>
+
+<section class="dark" id="show"><div class="wrap two table">
+  <div class="photo"><img src="/images/jonathon-at-table.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Jonathon from High End Fire reaching into a card case at his vendor table while customers look on"></div>
+  <div>
+    <h2>Someone puts their cards on your table</h2>
+    <p>Scan the pile and see what each card is worth. Pick the percentage you pay and Show mode gives you the offer, so you both look at the same number.</p>
+    <div class="pile">
+      <ul><li><span>Mew EX<small>Radiant Collection RC24</small></span><b>$529.09</b></li><li><span>Rocket’s Mewtwo ex<small>Destined Rivals 240</small></span><b>$68.00</b></li><li><span>Pikachu Secret<small>Crown Zenith 160</small></span><b>$54.99</b></li><li><span>Hitmonchan<small>Base Set 7</small></span><b>$46.53</b></li></ul>
+      <div class="sum"><span>Market value</span><b>$698.61</b></div>
+      <fieldset class="pct"><legend>What do you pay?</legend><label><input type="radio" name="p" value="70"><span>70%</span></label><label><input type="radio" name="p" value="80" checked><span>80%</span></label><label><input type="radio" name="p" value="90"><span>90%</span></label></fieldset>
+      <div class="offer"><span>Your offer</span><output id="offer">$558.89</output></div>
+    </div>
+    <p class="note">These four cards were in Jonathon’s case in Sydney. FirePrice read them from a frame of that video on 1 January 2027, and we drew the outlines on the video. Prices change daily. Show mode is part of Pro.</p>
+  </div>
+</div></section>
+
+<section class="pale" id="features"><div class="wrap">
+  <h2>From one card to the whole binder</h2>
+  <div class="phones">
+    <article><h3>Scan a page at once</h3><p>One photo, a price on every card, and a total. If it isn’t sure, it asks.</p><img src="/images/fireprice/app-scan.webp" width="600" height="1304" alt="FirePrice scanning six Pokémon cards in one photo with a price on each" loading="lazy" decoding="async"></article>
+    <article><h3>Know your collection’s value</h3><p>See what it’s worth today and how much you’re up on what you paid.</p><img src="/images/fireprice/app-collection.webp" width="600" height="1304" alt="FirePrice collection screen showing a total value in Australian dollars and a price chart" loading="lazy" decoding="async"></article>
+    <article><h3>Trade without the doubt</h3><p>Put in both sides and see who’s ahead, and the cash that evens it up.</p><img src="/images/fireprice/app-trade.webp" width="600" height="1304" alt="FirePrice trade checker comparing both sides of a Pokémon card trade" loading="lazy" decoding="async"></article>
+    <article><h3>See how solid a price is</h3><p>Every price has a strength, so you know when a card hardly ever sells.</p><img src="/images/fireprice/app-card.webp" width="600" height="1304" alt="FirePrice card page showing the market price of an Umbreon VMAX in Australian dollars" loading="lazy" decoding="async"></article>
+  </div>
+  <div class="more">
+    <div><h3>Set checklists</h3><p>Work through a set and see which cards you’re still missing.</p></div>
+    <div><h3>Home and Lock Screen widgets</h3><p>Your collection’s value, without opening the app.</p></div>
+    <div><h3>Bring your cards across</h3><p>Import a spreadsheet from another collection app.</p></div>
+    <div><h3>Alerts <span>(Pro)</span></h3><p>Hear when a card hits your price or makes a big move.</p></div>
+    <div><h3>A year of price history <span>(Pro)</span></h3><p>See where a card has been before you buy or sell it.</p></div>
+    <div><h3>New stock from High End Fire <span>(Pro)</span></h3><p>Find out when new cards land in <a href="/shop">our Adelaide shop</a>.</p></div>
+  </div>
+</div></section>
+
+<section class="pale" id="pro" style="padding-top:0"><div class="wrap">
+  <h2>Free, or Pro if you scan a lot</h2>
+  <div class="plans">
+    <div class="plan f"><h3>FirePrice</h3><p class="big">Free</p><p>No account needed</p><ul><li>10 card scans a day</li><li>Prices for 50,000+ English and Japanese cards, plus sealed</li><li>Collection value and profit</li><li>Trade checker</li><li>Set checklists</li><li>Home and Lock Screen widgets</li><li>Import from another app</li></ul><a class="btn" style="background:var(--ink);color:var(--cream)" href="https://apps.apple.com/au/app/id6853039405">Get the iPhone app</a></div>
+    <div class="plan p"><h3>FirePrice Pro</h3><p class="big">A$39 a year</p><p>or A$4.99 a month. Everything in free, plus:</p><ul><li>Unlimited card scans</li><li>Show mode: offers at the percentage you choose</li><li>Price target and big move alerts</li><li>Up to a year of price history</li><li>Collection insights: winners and losers</li><li>Filters and spreadsheet export</li><li>New stock alerts from High End Fire</li><li>Moving backgrounds and a Pro badge</li></ul><a class="btn" href="https://apps.apple.com/au/app/id6853039405">Get the app, then tap Get Pro</a></div>
+  </div>
+</div></section>
+
+<section class="pale" id="faq" style="padding-top:0"><div class="wrap two faq">
+  <div><h2>Questions collectors ask</h2><p>Want to sell instead? <a href="/sell">Send us photos</a> of your high-end cards and we’ll make you an offer.</p></div>
+  <div><details open><summary><h3>How do I find out what my Pokémon card is worth in Australia?</h3></summary><p>Open FirePrice on your iPhone, tap Scan and point the camera at the card. It names the card and shows its market price in Australian dollars. You can also search by card name, set or number. Check the printing and condition, because both change the value.</p></details><details><summary><h3>Can I scan a whole binder page at once?</h3></summary><p>Yes. Take one photo of the page and FirePrice reads each card in it, puts a price on each one and adds up the total. If it isn’t sure about a card, it asks you to pick from a few close matches instead of guessing.</p></details><details><summary><h3>Is FirePrice free?</h3></summary><p>Yes, FirePrice is free to download and use. Card prices, your collection, sets and the trade checker are free, with 10 card scans a day. FirePrice Pro is A$4.99 a month or A$39 a year and adds unlimited scans, Show mode, alerts and more.</p></details><details><summary><h3>Where do the prices come from?</h3></summary><p>Raw card prices are the TCGplayer market price, which is based on recent completed sales, mostly in the United States. FirePrice changes them into Australian dollars and updates them once a day. Local sold prices can be higher or lower, so treat the number as a guide.</p></details><details><summary><h3>Does FirePrice price graded cards?</h3></summary><p>Yes, when there are sales to go on. A graded card uses the middle of recent US eBay sales for that grade. If a grade hasn’t sold in the past year, FirePrice shows no price. You can still enter your own value.</p></details><details><summary><h3>Does it work with Japanese Pokémon cards?</h3></summary><p>Yes. FirePrice covers more than 50,000 English and Japanese Pokémon cards, plus sealed products such as booster boxes and Elite Trainer Boxes.</p></details><details><summary><h3>Do I need an account, and what happens to my photos?</h3></summary><p>You don’t need an account. Scan photos are read on your iPhone and never uploaded. Your collection is saved on your device, and you can make a backup code to move it to another one.</p></details><details><summary><h3>Is there an Android version?</h3></summary><p>There is no Android app yet. On Android or a computer you can use FirePrice in your web browser at <a href="https://fireprice.vercel.app">fireprice.vercel.app</a>.</p></details><details><summary><h3>How is FirePrice different from other card scanner apps?</h3></summary><p>It is built in Australia by a card seller, shows prices in Australian dollars, and is made for the card show table as well as the binder at home. Show mode turns a scanned pile into an offer at the percentage you choose. It also shows how strong each price is, so you know when a card hardly ever sells.</p></details><details><summary><h3>Who makes FirePrice?</h3></summary><p>FirePrice is made by High End Fire, a trading card seller in Adelaide, South Australia, run by Jonathon Battifuoco. It is not affiliated with Nintendo, The Pokémon Company or TCGplayer.</p></details></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Go find out what’s in your binder</h2>
+  <p>FirePrice is free on the App Store. On Android or a computer, use it in your browser.</p>
+  <div class="cta"><a class="btn" href="https://apps.apple.com/au/app/id6853039405">Get the iPhone app</a><a class="btn line" href="https://fireprice.vercel.app">Use it on the web</a></div>
+</div><div class="fan fl" aria-hidden="true"><img class="" src="/images/fireprice/card-charizard.webp" width="420" height="586" alt="" decoding="async"><img class="" src="/images/fireprice/card-gyarados.webp" width="420" height="586" alt="" decoding="async"><img class="" src="/images/fireprice/card-mewtwo.webp" width="420" height="586" alt="" decoding="async"></div><div class="fan fr" aria-hidden="true"><img class="" src="/images/fireprice/card-greninja.webp" width="420" height="586" alt="" decoding="async"><img class="" src="/images/fireprice/card-rayquaza.webp" width="420" height="586" alt="" decoding="async"><img class="" src="/images/fireprice/card-gengar.webp" width="420" height="586" alt="" decoding="async"></div></section>
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer"><a href="/">High End Fire</a><a href="/shop">Shop</a><a href="/sell">Sell your cards</a><a href="/firelist">FireList card lister</a><a href="https://fireprice.vercel.app/privacy">App privacy</a><a href="https://fireprice.vercel.app/terms">App terms</a></nav>
+  <p>Prices are based mostly on sales in the United States, changed into Australian dollars. They’re a guide, not an offer to buy. FirePrice is not affiliated with, endorsed by or sponsored by Nintendo, The Pokémon Company, Creatures, GAME FREAK or TCGplayer. Pokémon and card images belong to their owners.</p>
+</div></footer>
+<script>
+(()=>{
+const $=(s,r=document)=>[...r.querySelectorAll(s)],slab=document.getElementById('slab'),tot=document.getElementById('total'),cnt=document.getElementById('count');
+const rows=$('.read li',slab),box=$('polygon',slab),val=rows.map(r=>+r.querySelector('b').textContent.slice(1)),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const money=n=>'$'+n.toFixed(2),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const vid=slab.querySelector('video');
+rows.concat(box).forEach(e=>e.classList.add('on'));
+if(still){vid.removeAttribute('autoplay');vid.pause()}
+else{
+  let seen=true;new IntersectionObserver(e=>{seen=e[0].isIntersecting;seen?vid.play().catch(()=>{}):vid.pause()}).observe(slab);
+  const count=(a,b)=>{const t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/450));tot.textContent=money(a+(b-a)*(1-(1-k)**3));k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+  (async()=>{for(;;){
+    while(!seen||document.hidden)await wait(400);
+    rows.concat(box).forEach(e=>e.classList.remove('on'));slab.classList.remove('go');tot.textContent='$0.00';cnt.textContent='Scanning';
+    await wait(900);slab.classList.add('go');await wait(500);let s=0;
+    for(let i=0;i<rows.length;i++){box[i].classList.add('on');await wait(180);rows[i].classList.add('on');count(s,s+=val[i]);cnt.textContent=(i+1)+(i?' cards':' card')+' scanned';await wait(520)}
+    await wait(9000);
+  }})();
+}
+const sum=val.reduce((a,b)=>a+b,0),off=document.getElementById('offer');
+$('.pct input').forEach(i=>i.addEventListener('change',()=>off.textContent=money(sum*i.value/100)));
+})();
+</script>
+</body>
+</html>

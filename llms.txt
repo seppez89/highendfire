@@ -22,6 +22,7 @@ Email: jonathon@highendfire.com.au
 ## Pages
 
 - [Home](https://highendfire.com.au/): Online card shop in Adelaide for rare Pokemon cards, PSA slabs, sealed boxes, Dragon Ball and One Piece
+- [FirePrice app](https://highendfire.com.au/fireprice): Free iPhone app by High End Fire that scans Pokémon cards and shows market prices in Australian dollars. 50,000+ English and Japanese cards, collection value, trade checker. FirePrice Pro is A$4.99 a month or A$39 a year. App Store: https://apps.apple.com/au/app/id6853039405
 - [Facts](https://highendfire.com.au/facts): Who High End Fire is, what it sells, where it is, and how to buy
 - [Shop](https://highendfire.com.au/shop): Everything currently listed
 - [Pokemon cards](https://highendfire.com.au/pokemon-cards): Vintage WOTC holos, Japanese exclusives, modern chase cards and sealed boxes
