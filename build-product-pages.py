@@ -14,6 +14,7 @@ carrying one product card gets a working Add to Cart with no JS changes.
 Run from the repo root:  python3 build-product-pages.py
 """
 import json, os, re, sys, html
+from card_facts import CARD_FACTS
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://highendfire.com.au"
@@ -734,6 +735,49 @@ def who_suits_html(p, sc):
             '          </div>\n')
 
 
+def card_facts_text(slug, aka):
+    """One or two plain sentences saying what the card is, from card_facts.py."""
+    c = CARD_FACTS.get(slug)
+    if not c:
+        return ""
+    full = f"{c['name']} {c['number']}"
+    if c["rarity"] == "Promo":
+        kind = f"a Pokemon promo card, numbered {c['number']} in the {c['set']} series"
+        full = c["name"]
+    else:
+        noun = c["rarity"] if c["rarity"].endswith("Rare") else c["rarity"] + " card"
+        kind = f"{'an' if noun[0] in 'AEIOU' else 'a'} {noun} from Pokemon {c['set']}"
+    lead = f"{aka} is the collector nickname for {full}, {kind}." if aka else f"{full} is {kind}."
+    if c["released"]:
+        y, m, d = c["released"].split("-")
+        month = ("January February March April May June July August September October November December").split()[int(m) - 1]
+        lead += f" The English set came out on {int(d)} {month} {y}."
+    lead += f" The artwork is by {c['artist']}."
+    m = re.match(r"(\d+)/(\d+)$", c["number"])
+    if m and int(m[1]) > int(m[2]):
+        lead += f" Its number, {int(m[1])}, is higher than the {int(m[2])} cards in the main set, which marks it as a secret rare."
+    return lead
+
+
+def card_facts_html(p, sc):
+    c = CARD_FACTS.get(p["slug"])
+    if not c:
+        return ""
+    aka = sc.AKA.get(p["slug"])
+    esc = html.escape
+    rows = [("Card number", c["number"]), ("Set", c["set"]), ("Rarity", c["rarity"]), ("Artist", c["artist"])]
+    if c["hp"]:
+        rows.append(("HP", str(c["hp"])))
+    if c["type"]:
+        rows.append(("Energy type", c["type"].replace("/", " and ")))
+    dl = "\n".join(f'              <div class="spec__row"><dt>{k}</dt><dd>{esc(v)}</dd></div>' for k, v in rows)
+    return (f'          <div class="product-info__block product-info__block--wide" id="card-facts">\n'
+            f'            <h2 class="product-info__title">What is {esc(aka or (c["name"] + " " + c["number"]))}?</h2>\n'
+            f'            <p>{esc(card_facts_text(p["slug"], aka))}</p>\n'
+            f'            <dl class="spec">\n{dl}\n            </dl>\n'
+            f'          </div>\n')
+
+
 def info_block(p, sc, section_label, price_hidden):
     """Everything under the stage: details table, condition, the set, how
     buying works. Built only from the card's own data and site_content.py."""
@@ -795,7 +839,7 @@ def info_block(p, sc, section_label, price_hidden):
           <div class="product-info__block">
             <h2 class="product-info__title">Condition</h2>
 {cond}          </div>
-{about}{who_suits_html(p, sc)}          <div class="product-info__block product-info__block--wide">
+{about}{card_facts_html(p, sc)}{who_suits_html(p, sc)}          <div class="product-info__block product-info__block--wide">
             <h2 class="product-info__title">Buying from High End Fire</h2>
             <dl class="spec">
 {buy}
@@ -1050,13 +1094,19 @@ def build():
             "@context": "https://schema.org",
             "@type": "Product",
             "name": seo_heading,
-            "description": (schema_desc + " " + suits).strip(),
+            "description": " ".join(x for x in (schema_desc, card_facts_text(slug, aka), suits) if x).strip(),
             "image": [f"{SITE}/{i}" for i in imgs],
             "brand": {"@type": "Brand", "name": BRAND_BY_SECTION.get(section, "Pokemon")},
             "category": f"{section_label} Trading Cards",
             "sku": "HEF-" + slug.upper(),
             "offers": offer,
         }
+        if slug in CARD_FACTS:
+            c = CARD_FACTS[slug]
+            product_ld["additionalProperty"] = [
+                {"@type": "PropertyValue", "name": k, "value": v}
+                for k, v in (("Card number", c["number"]), ("Set", c["set"]),
+                             ("Rarity", c["rarity"]), ("Artist", c["artist"]))]
         # Enquiry-only pieces show "Enquire for price" on the page. An Offer
         # with a price (or the og price tags) would hand search engines the
         # figure the page deliberately leaves out, so those pages carry neither.

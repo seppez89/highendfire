@@ -3598,6 +3598,7 @@ section[id] { scroll-margin-top: 84px; }
   color: var(--text-secondary);
 }
 .product-info__block p + p { margin-top: 10px; }
+.product-info__block p + .spec { margin-top: 14px; }
 .product-info a,
 .listing-guide a { color: var(--primary-light); }
 .product-info a:hover,

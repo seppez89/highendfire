@@ -482,6 +482,8 @@ SEARCH_ALIAS = {
 # generated meta description was under 125 characters. Price and availability
 # are still filled in from shop.html. Do not invent ratings, reviews or stock.
 META_LEADS = {
+    "mew-ex-232":
+        "Bubble Mew: Mew ex 232/091 Special Illustration Rare, Paldean Fates",
     "charizard-vmax-swsh261-promo":
         "Charizard VMAX SWSH261 Black Star Promo from the Charizard Ultra-Premium Collection",
     "rayquaza-vmax-tg20-silver-tempest":
