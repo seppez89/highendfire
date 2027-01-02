@@ -18,6 +18,17 @@ from card_facts import CARD_FACTS
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://highendfire.com.au"
+
+# Our own copies of the two site fonts (Open Font License, licence text in
+# fonts/). Every generated page uses this block, and the hand-written pages
+# carry the same lines. Latin letters only; weights 300 to 900.
+FONTS_HEAD = """  <link rel="preload" href="/fonts/dm-sans-v17-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bebas-neue-v16-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Bebas Neue'; font-weight: 400; font-display: swap; src: url(/fonts/bebas-neue-v16-latin.woff2) format('woff2'); }
+    @font-face { font-family: 'DM Sans'; font-weight: 300 900; font-display: swap; src: url(/fonts/dm-sans-v17-latin.woff2) format('woff2'); }
+    @font-face { font-family: 'DM Sans'; font-style: italic; font-weight: 300 900; font-display: swap; src: url(/fonts/dm-sans-v17-latin-italic.woff2) format('woff2'); }
+  </style>"""
 OUTDIR = os.path.join(REPO, "products")
 
 BRAND_BY_SECTION = {
@@ -871,9 +882,7 @@ PAGE = """<!DOCTYPE html>
   <meta name="twitter:description" content="{meta_desc}">
   <meta name="twitter:image" content="{site}/{image}">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+{fonts_head}
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
@@ -1148,6 +1157,7 @@ def build():
                 + "\n".join(figures) + "\n        </div>\n")
 
         page = PAGE.format(
+            fonts_head=FONTS_HEAD,
             title_tag=html.escape(seo_title),
             seen_on=seen_on_block(slug, sc),
             firstdibs=firstdibs_block("firstdibs-product-" + slug),

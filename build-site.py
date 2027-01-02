@@ -411,9 +411,7 @@ CATEGORY_PAGE = """<!DOCTYPE html>
   <meta name="twitter:description" content="{desc}">
   <meta name="twitter:image" content="{og_image}">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+{fonts_head}
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
@@ -580,6 +578,7 @@ def category_page(cat, items, counts, header, footer):
             hero_extra += ('      <p style="margin:1.25rem 0 1.75rem;"><a class="btn btn--primary btn--lg" href="/slab-rail">See them on the rail</a> '
                            '<a class="btn btn--outline btn--lg" href="https://fireprice.vercel.app" target="_blank" rel="noopener">FirePrice AUD prices</a></p>\n')
     return CATEGORY_PAGE.format(
+        fonts_head=bpp.FONTS_HEAD,
         title=html.escape(cat["title"]), desc=html.escape(cat["desc"], quote=True),
         url=url, og_image=og, header=header, footer=footer,
         ld=(vintage_graph_ld(cat, items) if vintage else
@@ -905,7 +904,12 @@ def hero_cards(products, live):
     """Three real cards for the homepage hero fan: the first FEATURED pieces
     that are in stock and have a cut-out at images/hero/<slug>.webp. To add
     one, cut the card out of its photo (transparent background, about 760px
-    tall) and save it under that name."""
+    tall) and save it under that name, then make the three lighter copies the
+    page really loads:
+      cwebp -q 78 -m 6 -sharp_yuv X.webp -o X-760.webp
+      cwebp -q 78 -m 6 -sharp_yuv -resize 0 520 X.webp -o X-520.webp
+      cwebp -q 0 -alpha_q 70 -resize 0 380 X.webp -o X-mask.webp   (outline only)
+    Without the copies the page falls back to the full file."""
     order = [products[s] for s in FEATURED if s in products] + live
     picks = []
     for p in order:
@@ -927,11 +931,21 @@ def hero_cards(products, live):
             dims = f' width="{w}" height="{h}"'
         except Exception:
             pass
+        mask, srcset = src, ""
+        small = [src.replace(".webp", s + ".webp") for s in ("-520", "-760", "-mask")]
+        if dims and all(os.path.exists(os.path.join(REPO, f.lstrip("/"))) for f in small):
+            # sizes: the card's share of .hero__stage's height (style.css), times its shape
+            share = (0.66, 0.71) if pos == "c" else (0.54, 0.56)
+            k, d = share[0] * w / h, share[1] * w / h
+            mask, src = small[2], small[1]
+            srcset = (f' srcset="{small[0]} {round(520 * w / h)}w, {small[1]} {w}w"'
+                      f' sizes="(max-width: 960px) min({96 * k:.0f}vw, {470 * k:.0f}px),'
+                      f' clamp({400 * d:.0f}px, {41 * d:.0f}vw, {560 * d:.0f}px)"')
         name = html.escape(plain(p["title"]), quote=True)
         prio = ' fetchpriority="high"' if pos == "c" else ""
         out.append(f'''          <a class="hero-card hero-card--{pos}" href="/products/{p["slug"]}" aria-label="{name}">
-            <span class="hero-card__float" style="--mask:url({src})">
-              <img src="{src}" alt="{name}"{dims} loading="eager"{prio}>
+            <span class="hero-card__float" style="--mask:url({mask})">
+              <img src="{src}"{srcset} alt="{name}"{dims} loading="eager"{prio}>
             </span>
           </a>''')
     return "\n".join(out), picks
@@ -976,9 +990,7 @@ VIDEOS_PAGE = """<!DOCTYPE html>
   <meta property="og:image" content="{site}/images/jonathon-vendor-table.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+{fonts_head}
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
@@ -1038,6 +1050,7 @@ def videos_page(products, header, footer):
                                "url": f"https://www.youtube.com/shorts/{v}", "name": t}
                               for i, (v, t) in enumerate(allv)]}
     return VIDEOS_PAGE.format(
+        fonts_head=bpp.FONTS_HEAD,
         site=SITE, header=header, footer=footer, figs=figs,
         ld=json.dumps(ld, indent=2, ensure_ascii=False).replace("\n", "\n  "),
         youtube=sc.YOUTUBE, tiktok=sc.TIKTOK, instagram=sc.INSTAGRAM,

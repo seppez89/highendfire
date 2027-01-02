@@ -268,10 +268,13 @@
   <link rel="preload" href="css/style.css" as="style">
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/dm-sans-v17-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bebas-neue-v16-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Bebas Neue'; font-weight: 400; font-display: swap; src: url(/fonts/bebas-neue-v16-latin.woff2) format('woff2'); }
+    @font-face { font-family: 'DM Sans'; font-weight: 300 900; font-display: swap; src: url(/fonts/dm-sans-v17-latin.woff2) format('woff2'); }
+    @font-face { font-family: 'DM Sans'; font-style: italic; font-weight: 300 900; font-display: swap; src: url(/fonts/dm-sans-v17-latin-italic.woff2) format('woff2'); }
+  </style>
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -414,27 +417,27 @@
         <div class="hero__fan">
           <!-- BUILD:hero-cards -->
           <a class="hero-card hero-card--l" href="/products/mew-ex-232" aria-label="Mew ex #232 Pokemon Paldean Fates">
-            <span class="hero-card__float" style="--mask:url(/images/hero/mew-ex-232.webp)">
-              <img src="/images/hero/mew-ex-232.webp" alt="Mew ex #232 Pokemon Paldean Fates" width="548" height="760" loading="eager">
+            <span class="hero-card__float" style="--mask:url(/images/hero/mew-ex-232-mask.webp)">
+              <img src="/images/hero/mew-ex-232-760.webp" srcset="/images/hero/mew-ex-232-520.webp 375w, /images/hero/mew-ex-232-760.webp 548w" sizes="(max-width: 960px) min(37vw, 183px), clamp(162px, 17vw, 226px)" alt="Mew ex #232 Pokemon Paldean Fates" width="548" height="760" loading="eager">
             </span>
           </a>
           <a class="hero-card hero-card--r" href="/products/gengar-mimikyu-gx-53-team-up" aria-label="Gengar &amp; Mimikyu GX #53/181 Team Up">
-            <span class="hero-card__float" style="--mask:url(/images/hero/gengar-mimikyu-gx-53-team-up.webp)">
-              <img src="/images/hero/gengar-mimikyu-gx-53-team-up.webp" alt="Gengar &amp; Mimikyu GX #53/181 Team Up" width="545" height="760" loading="eager">
+            <span class="hero-card__float" style="--mask:url(/images/hero/gengar-mimikyu-gx-53-team-up-mask.webp)">
+              <img src="/images/hero/gengar-mimikyu-gx-53-team-up-760.webp" srcset="/images/hero/gengar-mimikyu-gx-53-team-up-520.webp 373w, /images/hero/gengar-mimikyu-gx-53-team-up-760.webp 545w" sizes="(max-width: 960px) min(37vw, 182px), clamp(161px, 16vw, 225px)" alt="Gengar &amp; Mimikyu GX #53/181 Team Up" width="545" height="760" loading="eager">
             </span>
           </a>
           <a class="hero-card hero-card--c" href="/products/charizard-092-stormfront-jp-psa10" aria-label="2008 Japanese Stormfront Charizard Holo #092 PSA 10">
-            <span class="hero-card__float" style="--mask:url(/images/hero/charizard-092-stormfront-jp-psa10.webp)">
-              <img src="/images/hero/charizard-092-stormfront-jp-psa10.webp" alt="2008 Japanese Stormfront Charizard Holo #092 PSA 10" width="469" height="760" loading="eager" fetchpriority="high">
+            <span class="hero-card__float" style="--mask:url(/images/hero/charizard-092-stormfront-jp-psa10-mask.webp)">
+              <img src="/images/hero/charizard-092-stormfront-jp-psa10-760.webp" srcset="/images/hero/charizard-092-stormfront-jp-psa10-520.webp 321w, /images/hero/charizard-092-stormfront-jp-psa10-760.webp 469w" sizes="(max-width: 960px) min(39vw, 191px), clamp(175px, 18vw, 245px)" alt="2008 Japanese Stormfront Charizard Holo #092 PSA 10" width="469" height="760" loading="eager" fetchpriority="high">
             </span>
           </a>
           <!-- /BUILD:hero-cards -->
         </div>
         <div class="hero__figurine" aria-hidden="true">
-          <video autoplay muted loop playsinline preload="auto" poster="images/figurine-wave-poster-sm.webp">
+          <video autoplay muted loop playsinline preload="auto" poster="images/figurine-wave-poster-450.webp">
             <source src="images/figurine-wave.mov" type="video/mp4; codecs=hvc1">
             <source src="images/figurine-wave.webm" type="video/webm">
-            <img src="images/figurine-wave-poster-sm.webp" alt="Mini figurine of Jonathon from High End Fire holding a graded card slab and waving" width="620" height="826">
+            <img src="images/figurine-wave-poster-450.webp" alt="Mini figurine of Jonathon from High End Fire holding a graded card slab and waving" width="620" height="826">
           </video>
         </div>
       </div>
