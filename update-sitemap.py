@@ -3,7 +3,8 @@
 
   1. <lastmod> for every URL = the date its own file last changed in git
      (today's date if the file has uncommitted edits), so Google is only told a
-     page changed when it did.
+     page changed when it did. Lines that only load fonts or the homepage hero
+     pictures don't count (see LOOKS_ONLY): they change no words on the page.
   2. Every product URL lists all of its gallery photos (js/lightbox.js) as
      <image:image> entries, next to the og:image entry that was already there.
      Existing image URLs are never removed or renamed (they carry the Lens and
@@ -23,6 +24,27 @@ NS_IMG = "http://www.google.com/schemas/sitemap-image/1.1"
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True).stdout.strip()
+
+
+LOOKS_ONLY = re.compile(r"/fonts/|fonts\.(?:googleapis|gstatic)\.com|^\s*</?style>\s*$"
+                        r"|/images/hero/|images/figurine-wave-poster")
+
+
+def content(text):
+    return [line for line in text.splitlines() if not LOOKS_ONLY.search(line)]
+
+
+def last_change(src, today):
+    """Date of the last commit that changed more than LOOKS_ONLY lines."""
+    now = content(open(os.path.join(REPO, src), encoding="utf-8").read())
+    if now != content(git("show", f"HEAD:{src}")):
+        return today
+    for entry in git("log", "--format=%H %cs", "--", src).splitlines():
+        sha, date = entry.split()
+        before = content(git("show", f"{sha}^:{src}"))
+        if before != now:
+            return date
+    return today
 
 
 def source_for(loc):
@@ -57,9 +79,6 @@ def main():
     path = os.path.join(REPO, "sitemap.xml")
     s = open(path, encoding="utf-8").read()
     today = datetime.date.today().isoformat()
-    dirty = set()
-    for line in git("status", "--porcelain").splitlines():
-        dirty.add(line[3:].strip())
     errors, seen_locs, seen_imgs = [], set(), set()
 
     def fix_url(m):
@@ -72,7 +91,7 @@ def main():
         if not os.path.exists(os.path.join(REPO, src)):
             errors.append(f"no source file for {loc} (expected {src})")
             return block
-        stamp = today if src in dirty else (git("log", "-1", "--format=%cs", "--", src) or today)
+        stamp = last_change(src, today)
         block = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{stamp}</lastmod>", block)
         if loc.startswith(SITE + "/products/"):
             have = set(re.findall(r"<image:loc>(.*?)</image:loc>", block))
